@@ -493,7 +493,6 @@
             <p class="main-subtitle">Spelling Bee Trainer · Pago Único sin Mensualidades · MXN</p>
           </div>
         </div>
-        <a href="https://wa.me/529971270514" target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp: 997-127-0514</a>
       </div>
     </header>
 
@@ -742,9 +741,10 @@
           <button type="submit" form="quote-form" class="btn btn-whatsapp" style="min-height:48px; font-size:0.8rem;">
             Enviar pedido por WhatsApp
           </button>
-          <button type="button" class="btn btn-primary" onclick="copyOrderSummary()" style="min-height:44px;">
+          <button type="button" class="btn" onclick="copyOrderSummary()" style="min-height:44px; border-color: color-mix(in srgb, var(--primary) 45%, transparent); color: var(--primary);">
             Copiar resumen de orden
           </button>
+          <button type="button" class="btn" onclick="sendEmailOrder()" style="min-height:42px;">Enviar por correo (contacto@joseluis.app)</button>
           <a href="demo.html" class="btn" style="min-height:42px;">Volver a la Demo (15 palabras)</a>
         </div>
 
@@ -752,7 +752,7 @@
 
         <div style="border-top:var(--hairline); padding-top:0.85rem; font-size:0.8rem; color:var(--on-surface-variant); display:grid; gap:0.35rem;">
           <div><strong style="color:var(--on-surface);">Activación:</strong> En menos de 24 h tras confirmar transferencia.</div>
-          <div><strong style="color:var(--on-surface);">Atención directa:</strong> Lic. José Luis Sánchez · WhatsApp 997-127-0514</div>
+          <div><strong style="color:var(--on-surface);">Atención y cotizaciones:</strong> contacto@joseluis.app · <strong style="color:var(--on-surface);">Soporte:</strong> soporte@joseluis.app</div>
         </div>
       </aside>
     </div>
@@ -784,7 +784,11 @@
 
     let selectedPlanId = 'campeon';
     let extraBlocks = 0;
-    const folioId = 'SBT-2027-' + Math.floor(1000 + Math.random() * 9000);
+    function generateFolio() {
+      const n = Math.floor(1000 + Math.random() * 9000);
+      return 'SBT-2027-' + n;
+    }
+    let folioId = generateFolio();
 
     function formatMXN(n) {
       return '$' + Number(n).toLocaleString('es-MX') + ' MXN';
@@ -899,6 +903,13 @@
       window.open(url, '_blank', 'noopener');
     }
 
+    function sendEmailOrder() {
+      const t = computeTotals();
+      const subject = 'Cotización ' + folioId + ' · ' + t.plan.name;
+      const body = buildOrderMessage();
+      window.location.href = 'mailto:contacto@joseluis.app?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    }
+
     function copyOrderSummary() {
       const msg = buildOrderMessage();
       const fb = document.getElementById('copy-feedback');
@@ -918,12 +929,25 @@
       try { localStorage.setItem('sbt-demo-theme', next); } catch (e) {}
     }
 
-    (function init() {
+    function initQuotePage() {
+      if (!folioId || folioId.indexOf('XXXX') !== -1) {
+        folioId = generateFolio();
+      }
       const params = new URLSearchParams(window.location.search);
       const qPlan = params.get('plan');
       if (qPlan && PLANS[qPlan]) selectedPlanId = qPlan;
       selectPlan(selectedPlanId);
-    })();
+      const savedTheme = (function () { try { return localStorage.getItem('sbt-demo-theme'); } catch (e) { return null; } })();
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        document.getElementById('theme-toggle-btn').textContent = savedTheme === 'dark' ? 'Modo Claro' : 'Modo Oscuro';
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initQuotePage);
+    } else {
+      initQuotePage();
+    }
   </script>
 </body>
 </html>
