@@ -1767,6 +1767,36 @@
       window.speechSynthesis.onvoiceschanged = function () { pickNaturalEnglishVoice(); };
     }
 
+    function playAdamStrict(text, rate, onEnd) {
+      stopAdamAudio();
+      if (typeof window !== `undefined` && `speechSynthesis` in window && window.speechSynthesis.speaking) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      const done = function () { if (typeof onEnd === `function`) onEnd(); };
+      const src = getAdamAudioSrc(text);
+      if (!src) {
+        done();
+        return;
+      }
+      try {
+        const audio = new Audio(src);
+        adamCurrentAudio = audio;
+        if (rate) audio.playbackRate = rate;
+        audio.onended = function () {
+          if (adamCurrentAudio === audio) adamCurrentAudio = null;
+          done();
+        };
+        audio.onerror = function () {
+          if (adamCurrentAudio === audio) adamCurrentAudio = null;
+          done();
+        };
+        const p = audio.play();
+        if (p && typeof p.catch === `function`) p.catch(done);
+      } catch (e) {
+        done();
+      }
+    }
+
     function getAdamAudioSrc(text) {
       if (!text) return null;
       const clean = text.trim();
@@ -2285,8 +2315,38 @@
     function speakFlashcardFullProtocol() {
       const w = getCurrentFlashcard();
       const tokens = tokenizeOfficial(w.word);
-      const seq = [w.word].concat(tokens.map(function (t) { return t.speak; })).concat([w.word]).join(`, `);
-      speakText(seq, 0.88);
+      const queue = [w.word].concat(tokens.map(function (t) { return t.speak; })).concat([w.word]);
+      const currentRun = ++spellRunId;
+
+      function playNext(idx) {
+        if (currentRun !== spellRunId) return;
+        if (idx >= queue.length) return;
+        const item = queue[idx];
+        const src = getAdamAudioSrc(item);
+        if (!src) {
+          playNext(idx + 1);
+          return;
+        }
+        stopAdamAudio();
+        try {
+          const audio = new Audio(src);
+          adamCurrentAudio = audio;
+          audio.playbackRate = 0.92;
+          const advance = function () {
+            if (adamCurrentAudio === audio) adamCurrentAudio = null;
+            if (currentRun !== spellRunId) return;
+            setTimeout(function () { playNext(idx + 1); }, 130);
+          };
+          audio.onended = advance;
+          audio.onerror = advance;
+          const p = audio.play();
+          if (p && typeof p.catch === `function`) p.catch(advance);
+        } catch (e) {
+          playNext(idx + 1);
+        }
+      }
+
+      playNext(0);
     }
 
     function flipFlashcard() {
@@ -2301,7 +2361,7 @@
       const out = document.getElementById(`fc-wildcard-output`);
       if (kind === `repeat`) {
         if (out) out.textContent = `Pronunciador: "${w.word}" (comodín usado en esta ronda)`;
-        speakText(w.word, 0.85, null, `word`, w.id);
+        playAdamStrict(w.word, 0.85);
       } else if (kind === `sentence`) {
         if (out) out.textContent = `Oración: "${w.example}"`;
         speakText(w.example, 0.9, null, `sentence`, w.id);
@@ -2313,6 +2373,8 @@
     }
 
     function moveFlashcard(delta) {
+      spellRunId++;
+      stopAdamAudio();
       fcIndex = (fcIndex + delta + fcOrder.length) % fcOrder.length;
       fcFlipped = false;
       fcWildcardUsed = false;
