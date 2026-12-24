@@ -2387,24 +2387,20 @@
         const trimmed = (item || ``).trim();
         const capMatch = /^capital letter ([a-zA-Z])$/i.exec(trimmed);
         const lower = capMatch ? capMatch[1].toLowerCase() : trimmed.toLowerCase();
-        const candidates = [];
-        if (capMatch) {
-          // Si existe audio/letters/capital-letter.mp3 se reproduce antes; si no, va directo a la letra
-          candidates.push(`audio/letters/capital-letter.mp3`);
-        }
+        const letterCandidates = [];
         if (/^[a-zA-Z]$/.test(lower)) {
           if (lower === `y`) {
-            candidates.push(`audio/letters/why.mp3`, `audio/letters/y.mp3`);
+            letterCandidates.push(`audio/letters/why.mp3`, `audio/letters/y.mp3`);
           } else {
-            candidates.push(`audio/letters/${lower}.mp3`);
+            letterCandidates.push(`audio/letters/${lower}.mp3`);
           }
         } else {
           const match = WORDS_BANK.find(function (w) { return w.word.toLowerCase() === lower; });
           if (match && match.audioSrc) {
-            candidates.push(match.audioSrc);
+            letterCandidates.push(match.audioSrc);
           } else {
             const src = getAdamAudioSrc(item);
-            if (src) candidates.push(src);
+            if (src) letterCandidates.push(src);
           }
         }
 
@@ -2414,15 +2410,16 @@
           setTimeout(function () { playNext(idx + 1); }, 130);
         };
 
-        function tryCandidate(cIdx) {
+        function tryCandidateList(list, cIdx, onDone, onAllFail) {
           if (currentRun !== spellRunId) return;
-          if (cIdx >= candidates.length) {
-            speakLetterFallback(item, advance);
+          if (cIdx >= list.length) {
+            if (typeof onAllFail === `function`) onAllFail();
+            else onDone();
             return;
           }
           stopAdamAudio();
           try {
-            const audio = new Audio(candidates[cIdx]);
+            const audio = new Audio(list[cIdx]);
             adamCurrentAudio = audio;
             audio.playbackRate = 0.92;
             let doneOnce = false;
@@ -2430,23 +2427,34 @@
               if (doneOnce) return;
               doneOnce = true;
               if (adamCurrentAudio === audio) adamCurrentAudio = null;
-              tryCandidate(cIdx + 1);
+              tryCandidateList(list, cIdx + 1, onDone, onAllFail);
             };
             audio.onended = function () {
               if (doneOnce) return;
               doneOnce = true;
               if (adamCurrentAudio === audio) adamCurrentAudio = null;
-              advance();
+              onDone();
             };
             audio.onerror = fail;
             const p = audio.play();
             if (p && typeof p.catch === `function`) p.catch(fail);
           } catch (e) {
-            tryCandidate(cIdx + 1);
+            tryCandidateList(list, cIdx + 1, onDone, onAllFail);
           }
         }
 
-        tryCandidate(0);
+        const playMainLetter = function () {
+          if (currentRun !== spellRunId) return;
+          tryCandidateList(letterCandidates, 0, advance, function () {
+            speakLetterFallback(capMatch ? capMatch[1] : item, advance);
+          });
+        };
+
+        if (capMatch) {
+          tryCandidateList([`audio/letters/capital-letter.mp3`], 0, playMainLetter, playMainLetter);
+        } else {
+          playMainLetter();
+        }
       }
 
       playNext(0);
