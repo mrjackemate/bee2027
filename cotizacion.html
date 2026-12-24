@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cotización y solicitud de licencias para Spelling Bee Trainer 2027 - Nivel Secundaria">
+  <title>Cotización de Licencias · Spelling Bee Trainer 2027</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Ccircle cx='32' cy='32' r='29' stroke='%23d9b45b' stroke-width='2'/%3E%3Cline x1='29.5' y1='18.5' x2='25.5' y2='12' stroke='%23d9b45b' stroke-width='1.75' stroke-linecap='round'/%3E%3Cline x1='34.5' y1='18.5' x2='38.5' y2='12' stroke='%23d9b45b' stroke-width='1.75' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='22' r='4' stroke='%23d9b45b' stroke-width='1.75'/%3E%3Cpath d='M27.2 29 C16.5 22 12.5 31.5 21 35 C24 36.2 26.5 34 27.2 32' stroke='%23d9b45b' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M36.8 29 C47.5 22 51.5 31.5 43 35 C40 36.2 37.5 34 36.8 32' stroke='%23d9b45b' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cellipse cx='32' cy='37.5' rx='6.5' ry='11' stroke='%23d9b45b' stroke-width='1.75'/%3E%3Cline x1='25.7' y1='34.5' x2='38.3' y2='34.5' stroke='%23d9b45b' stroke-width='1.75'/%3E%3Cline x1='25.8' y1='40.5' x2='38.2' y2='40.5' stroke='%23d9b45b' stroke-width='1.75'/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #121212;
+      --surface-container-low: #18181b;
+      --surface-container: #1e1e22;
+      --surface-container-high: #27272d;
+      --on-surface: #e8e5de;
+      --on-surface-variant: #a6a298;
+      --outline: #574e38;
+      --outline-variant: #2f2d27;
+      --primary: #d9b45b;
+      --on-primary: #121212;
+      --primary-container: #2a2417;
+      --on-primary-container: #f0dba6;
+      --positive: #6ec498;
+      --warning: #e0a954;
+      --error: #e57a74;
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+      --rounded: 0.375rem;
+      --rounded-lg: 0.625rem;
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --brass-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 14%, transparent);
+      --brass-glow: radial-gradient(circle at 50% 0%, rgba(217, 180, 91, 0.08), transparent 58%);
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --background: #f6f2e8;
+      --surface-container-low: #efe9da;
+      --surface-container: #ffffff;
+      --surface-container-high: #e6dfd0;
+      --on-surface: #1c1a16;
+      --on-surface-variant: #575247;
+      --outline: #9e8240;
+      --outline-variant: #dcd3be;
+      --primary: #936b19;
+      --on-primary: #ffffff;
+      --primary-container: #f5ebd2;
+      --on-primary-container: #4d3708;
+      --positive: #1f7a4c;
+      --warning: #a1660a;
+      --error: #b83b35;
+      --brass-glow: radial-gradient(circle at 50% 0%, rgba(147, 107, 25, 0.08), transparent 58%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font-family: inherit; }
+
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    /* Header */
+    .hero-header {
+      background-color: var(--surface-container-low);
+      background-image: var(--brass-glow);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: 1.5rem 2rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+    .header-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .demo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: 0.25rem 0.6rem;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0 1rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .btn:hover { background: var(--surface-container-high); border-color: var(--primary); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--on-primary-container); color: var(--on-primary); }
+    .btn-whatsapp {
+      background: #1f7a4c;
+      color: #ffffff;
+      border-color: #258d58;
+    }
+    .btn-whatsapp:hover { background: #258d58; border-color: #6ec498; }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .brand-emblem { width: 64px; height: 64px; color: var(--primary); flex-shrink: 0; }
+    .main-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.9rem, 1.4rem + 1.5vw, 2.5rem);
+      font-weight: 500;
+      line-height: 1.1;
+    }
+    .main-title .accent { font-style: italic; color: var(--primary); }
+    .main-subtitle {
+      margin: 0.35rem 0 0;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    /* Trust KPI bar */
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .trust-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 0.85rem 1rem;
+    }
+    .trust-val {
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .trust-lbl {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    /* Main Layout */
+    .quote-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: 1.5rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      border-bottom: var(--hairline);
+      padding-bottom: 0.75rem;
+    }
+    .step-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 500;
+    }
+    .step-num {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Category headers */
+    .cat-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0.25rem 0 0.5rem;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .plan-card {
+      text-align: left;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 1rem;
+      cursor: pointer;
+      color: var(--on-surface);
+      display: grid;
+      gap: 0.4rem;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .plan-card:hover { border-color: var(--outline); background: var(--surface-container-low); }
+    .plan-card.selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .plan-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .plan-name {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+    .plan-price {
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .plan-meta {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+    .plan-desc {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+    }
+    .badge {
+      display: inline-flex;
+      width: fit-content;
+      padding: 2px 7px;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .badge-ok {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 40%, transparent);
+    }
+
+    /* Upgrades */
+    .upgrade-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.85rem 1rem;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      flex-wrap: wrap;
+    }
+    .upgrade-info { flex: 1 1 220px; }
+    .upgrade-info strong { display: block; font-size: 0.92rem; }
+    .upgrade-info span { font-size: 0.8rem; color: var(--on-surface-variant); }
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qty-val {
+      min-width: 24px;
+      text-align: center;
+      font-family: var(--font-label);
+      font-weight: 600;
+    }
+
+    /* Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+    .field-group {
+      display: grid;
+      gap: 0.3rem;
+    }
+    .field-group.full { grid-column: 1 / -1; }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .input-control {
+      min-height: 44px;
+      padding: 0.55rem 0.85rem;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      width: 100%;
+    }
+    textarea.input-control { min-height: 76px; resize: vertical; }
+
+    /* Summary Sticky Panel */
+    .summary-sticky {
+      position: sticky;
+      top: 1.25rem;
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      padding: 0.35rem 0;
+      border-bottom: var(--hairline);
+    }
+    .summary-line.total {
+      border-bottom: none;
+      padding-top: 0.75rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-family: var(--font-label);
+    }
+    .folio-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+    }
+    .notice-box {
+      background: var(--background);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: 0.75rem 1rem;
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+    .cfdi-fields {
+      display: none;
+      gap: 0.75rem;
+      padding-top: 0.5rem;
+      border-top: var(--hairline);
+    }
+    .cfdi-fields.visible { display: grid; }
+
+    .site-footer {
+      margin-top: 1rem;
+      padding-top: 1.25rem;
+      border-top: var(--hairline);
+      text-align: center;
+      color: var(--primary);
+      display: grid;
+      gap: 0.25rem;
+    }
+    .footer-line-1 { margin: 0; font-size: 0.9rem; font-weight: 600; }
+    .footer-line-2 {
+      margin: 0;
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      color: color-mix(in srgb, var(--primary) 80%, var(--on-surface-variant));
+    }
+
+    @media (max-width: 920px) {
+      .quote-layout { grid-template-columns: 1fr; }
+      .summary-sticky { position: static; }
+      .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .plans-grid, .form-grid { grid-template-columns: 1fr; }
+      .hero-header { padding: 1.25rem; }
+      .trust-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="hero-header">
+      <div class="header-top-row">
+        <span class="demo-pill">Cotización Comercial 2027 · Nivel Secundaria</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="demo.html" class="btn">← Probar Demo</a>
+          <a href="index.html" class="btn">Inicio</a>
+          <button type="button" class="btn" onclick="toggleTheme()" id="theme-toggle-btn">Modo Claro</button>
+        </div>
+      </div>
+      <div class="brand-block">
+        <div class="brand-left">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor">
+              <circle cx="32" cy="32" r="29" stroke-width="1.75"/>
+              <line x1="29.5" y1="18.5" x2="25.5" y2="12" stroke-width="1.6" stroke-linecap="round"/>
+              <line x1="34.5" y1="18.5" x2="38.5" y2="12" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="32" cy="22" r="4" stroke-width="1.6"/>
+              <path d="M27.2 29 C16.5 22 12.5 31.5 21 35 C24 36.2 26.5 34 27.2 32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M36.8 29 C47.5 22 51.5 31.5 43 35 C40 36.2 37.5 34 36.8 32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <ellipse cx="32" cy="37.5" rx="6.5" ry="11" stroke-width="1.6"/>
+              <line x1="25.7" y1="34.5" x2="38.3" y2="34.5" stroke-width="1.6"/>
+              <line x1="25.8" y1="40.5" x2="38.2" y2="40.5" stroke-width="1.6"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="main-title">Cotización de Licencias <span class="accent">2027</span></h1>
+            <p class="main-subtitle">Spelling Bee Trainer · Pago Único sin Mensualidades · MXN</p>
+          </div>
+        </div>
+        <a href="https://wa.me/529971270514" target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp: 997-127-0514</a>
+      </div>
+    </header>
+
+    <!-- TRUST STRIP -->
+    <section class="trust-strip" aria-label="Respaldo y garantías">
+      <div class="trust-card">
+        <div class="trust-val">250 Palabras</div>
+        <div class="trust-lbl">Banco oficial Fase Escuela + voz humana real</div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-val">0 Datos de Menores</div>
+        <div class="trust-lbl">Códigos anónimos con NIP individual (Base VIII)</div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-val">CFDI 4.0 · SAT</div>
+        <div class="trust-lbl">Clave 43232402 · Opinión 32-D positiva</div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-val">Garantía PROFECO</div>
+        <div class="trust-lbl">5 días hábiles si el NIP no ha sido activado</div>
+      </div>
+    </section>
+
+    <!-- MAIN QUOTE WORKSPACE -->
+    <div class="quote-layout">
+      <!-- LEFT: PLAN SELECTOR + UPGRADES + FORM -->
+      <div style="display:grid; gap:1.5rem;">
+        <!-- STEP 1: PLANS -->
+        <section class="panel" aria-label="Selección de paquete">
+          <div class="step-header">
+            <h2 class="step-title">Elige tu paquete base</h2>
+            <span class="step-num">Paso 1 de 3</span>
+          </div>
+
+          <div>
+            <div class="cat-label">01 · Planes Individuales (1 Alumno · Pago único al 30 jun 2027)</div>
+            <div class="plans-grid">
+              <button type="button" class="plan-card" data-plan="audio-guia" onclick="selectPlan('audio-guia')">
+                <div class="plan-top">
+                  <span class="plan-name">Audio-Guía</span>
+                  <span class="plan-price">$100 MXN</span>
+                </div>
+                <span class="plan-meta">1 alumno · Acceso esencial</span>
+                <p class="plan-desc">250 palabras con pronunciación en voz humana, deletreo letra por letra, ejemplos y alertas oficiales.</p>
+              </button>
+
+              <button type="button" class="plan-card selected" data-plan="campeon" onclick="selectPlan('campeon')">
+                <span class="badge">Más popular</span>
+                <div class="plan-top">
+                  <span class="plan-name">Plan Campeón</span>
+                  <span class="plan-price">$150 MXN</span>
+                </div>
+                <span class="plan-meta">1 alumno · 5 herramientas completas</span>
+                <p class="plan-desc">Todo lo de Audio-Guía + Flashcards, Listening Challenge, Simulador Oral 30s y registro de rachas.</p>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="cat-label">02 · Paquetes Docentes por Salón (Incluye Urna Digital)</div>
+            <div class="plans-grid">
+              <button type="button" class="plan-card" data-plan="docente-1" onclick="selectPlan('docente-1')">
+                <div class="plan-top">
+                  <span class="plan-name">Paquete 1 Salón</span>
+                  <span class="plan-price">$400 MXN</span>
+                </div>
+                <span class="plan-meta">5 alumnos + 1 docente · Hasta 30 jun 2027</span>
+                <p class="plan-desc">Acceso completo a las 5 herramientas, códigos anónimos con NIP y Urna Digital para proyectar en clase.</p>
+              </button>
+
+              <button type="button" class="plan-card" data-plan="docente-2" onclick="selectPlan('docente-2')">
+                <div class="plan-top">
+                  <span class="plan-name">Paquete 2 Salones</span>
+                  <span class="plan-price">$700 MXN</span>
+                </div>
+                <span class="plan-meta">10 alumnos + docentes · Hasta 30 jun 2027</span>
+                <p class="plan-desc">Entrena dos grupos o grados en paralelo con Urna Digital, códigos NIP y seguimiento de rachas.</p>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="cat-label">03 · Licencias Escolares Institucionales</div>
+            <div class="plans-grid">
+              <button type="button" class="plan-card" data-plan="temporada" onclick="selectPlan('temporada')">
+                <div class="plan-top">
+                  <span class="plan-name">Licencia Temporada</span>
+                  <span class="plan-price">$1,000 MXN</span>
+                </div>
+                <span class="plan-meta">20 alumnos + docentes · Ene–Jun ($50/alumno)</span>
+                <p class="plan-desc">Enlace dedicado del plantel, tablero de avance privado, 20 códigos NIP y Urna Digital.</p>
+              </button>
+
+              <button type="button" class="plan-card" data-plan="ciclo-completo" onclick="selectPlan('ciclo-completo')">
+                <span class="badge badge-ok">Recomendado escuelas</span>
+                <div class="plan-top">
+                  <span class="plan-name">Ciclo Escolar Completo</span>
+                  <span class="plan-price">$1,450 MXN</span>
+                </div>
+                <span class="plan-meta">20 alumnos + docentes · Sep–Jun (10 meses)</span>
+                <p class="plan-desc">Actualización gratuita en febrero + 50% de descuento en Pase de Fase Avanzada o Zona incluida.</p>
+              </button>
+
+              <button type="button" class="plan-card" data-plan="generacion" onclick="selectPlan('generacion')">
+                <div class="plan-top">
+                  <span class="plan-name">Generación / Turno</span>
+                  <span class="plan-price">$3,200 MXN</span>
+                </div>
+                <span class="plan-meta">Hasta 150 alumnos · Ciclo completo (Sep–Jun)</span>
+                <p class="plan-desc">Cobertura institucional para un turno o generación completa con códigos por grupo y docentes.</p>
+              </button>
+
+              <button type="button" class="plan-card" data-plan="plantel" onclick="selectPlan('plantel')">
+                <div class="plan-top">
+                  <span class="plan-name">Plantel Completo</span>
+                  <span class="plan-price">$4,800 MXN</span>
+                </div>
+                <span class="plan-meta">200 a 600 alumnos · Cotización según matrícula</span>
+                <p class="plan-desc">Rango $4,800–$6,000 MXN según matrícula (1°A, 1°B, 2°A...). Incluye todos los docentes y beneficio de fase.</p>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 2: UPGRADES -->
+        <section class="panel" aria-label="Expansiones y mejoras opcionales">
+          <div class="step-header">
+            <h2 class="step-title">Expansiones opcionales (Upgrades)</h2>
+            <span class="step-num">Paso 2 de 3</span>
+          </div>
+
+          <div class="upgrade-row">
+            <div class="upgrade-info">
+              <strong>Bloque de +10 Códigos Extra (+$400 MXN c/u)</strong>
+              <span>Suma más participantes a tu Licencia Escolar actual.</span>
+            </div>
+            <div class="qty-control">
+              <button type="button" class="qty-btn" onclick="changeExtraBlocks(-1)" aria-label="Quitar bloque de 10 códigos">−</button>
+              <span class="qty-val" id="extra-blocks-val">0</span>
+              <button type="button" class="qty-btn" onclick="changeExtraBlocks(1)" aria-label="Agregar bloque de 10 códigos">+</button>
+            </div>
+          </div>
+
+          <div class="upgrade-row">
+            <div class="upgrade-info">
+              <strong>Pase de Fase Avanzada (Zona / Estatal)</strong>
+              <span id="phase-discount-note">Carga y audios de la nueva lista oficial en 24–48 h.</span>
+            </div>
+            <select class="input-control" style="width:auto; min-width:220px;" id="phase-pass-select" onchange="updateSummary()">
+              <option value="none">Sin pase adicional ($0)</option>
+              <option value="individual">Pase Individual · 1 clasificado ($150)</option>
+              <option value="escolar">Pase Escolar · hasta 2 + docente ($300)</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- STEP 3: CUSTOMER FORM -->
+        <section class="panel" aria-label="Datos del solicitante">
+          <div class="step-header">
+            <h2 class="step-title">Datos para tu pedido / cotización formal</h2>
+            <span class="step-num">Paso 3 de 3</span>
+          </div>
+
+          <form class="form-grid" id="quote-form" onsubmit="event.preventDefault(); sendWhatsAppOrder();">
+            <div class="field-group">
+              <label class="field-label" for="client-name">Nombre completo *</label>
+              <input class="input-control" id="client-name" type="text" required placeholder="Ej. Prof. Ana María López">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="client-role">Rol / Perfil *</label>
+              <select class="input-control" id="client-role" required>
+                <option value="Docente de Inglés">Docente de Inglés</option>
+                <option value="Director(a) / Subdirector(a)">Director(a) / Subdirector(a)</option>
+                <option value="Padre / Madre / Tutor">Padre / Madre / Tutor</option>
+                <option value="Sociedad de Padres / Comité">Sociedad de Padres / Comité</option>
+                <option value="Supervisor(a) / ATP">Supervisor(a) / ATP</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="client-school">Escuela / Plantel (opcional)</label>
+              <input class="input-control" id="client-school" type="text" placeholder="Ej. Sec. Estatal #77">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="client-city">Municipio y Estado</label>
+              <input class="input-control" id="client-city" type="text" placeholder="Ej. Peto, Yucatán">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="client-email">Correo para entrega de accesos *</label>
+              <input class="input-control" id="client-email" type="email" required placeholder="nombre@ejemplo.com">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="client-phone">Teléfono / WhatsApp</label>
+              <input class="input-control" id="client-phone" type="tel" placeholder="10 dígitos">
+            </div>
+            <div class="field-group full">
+              <label class="field-label" style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+                <input type="checkbox" id="need-cfdi" onchange="toggleCfdiFields()">
+                Requiero factura electrónica CFDI 4.0 (Clave SAT 43232402)
+              </label>
+            </div>
+
+            <div class="field-group full cfdi-fields" id="cfdi-box">
+              <div class="form-grid">
+                <div class="field-group">
+                  <label class="field-label" for="cfdi-rfc">RFC</label>
+                  <input class="input-control" id="cfdi-rfc" type="text" placeholder="RFC con homoclave">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="cfdi-cp">Código Postal Fiscal</label>
+                  <input class="input-control" id="cfdi-cp" type="text" maxlength="5" placeholder="Ej. 97930">
+                </div>
+                <div class="field-group full">
+                  <label class="field-label" for="cfdi-razon">Razón Social</label>
+                  <input class="input-control" id="cfdi-razon" type="text" placeholder="Nombre o razón social tal como aparece en constancia SAT">
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group full">
+              <label class="field-label" for="client-notes">Comentarios o matrícula exacta (opcional)</label>
+              <textarea class="input-control" id="client-notes" placeholder="Ej. Necesito cotización en hoja membretada para Dirección, o tenemos 320 alumnos en turno matutino."></textarea>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- RIGHT: LIVE SUMMARY -->
+      <aside class="panel summary-sticky" aria-label="Resumen de cotización">
+        <div class="step-header">
+          <h2 class="step-title">Resumen de tu orden</h2>
+          <span class="badge" id="summary-plan-badge">Plan Campeón</span>
+        </div>
+
+        <div class="folio-box">
+          <span style="color:var(--on-surface-variant);">FOLIO ESTIMADO</span>
+          <strong id="folio-code" style="color:var(--primary);">SBT-2027-XXXX</strong>
+        </div>
+
+        <div id="summary-lines"></div>
+
+        <div class="notice-box" id="plantel-note" style="display:none;">
+          En <strong>Plantel Completo</strong> (200 a 600 alumnos) el precio base estimado inicia en <strong>$4,800 MXN</strong> y puede llegar a <strong>$6,000 MXN</strong> según matrícula exacta.
+        </div>
+
+        <div style="display:grid; gap:0.65rem;">
+          <button type="submit" form="quote-form" class="btn btn-whatsapp" style="min-height:48px; font-size:0.8rem;">
+            Enviar pedido por WhatsApp
+          </button>
+          <button type="button" class="btn btn-primary" onclick="copyOrderSummary()" style="min-height:44px;">
+            Copiar resumen de orden
+          </button>
+          <a href="demo.html" class="btn" style="min-height:42px;">Volver a la Demo (15 palabras)</a>
+        </div>
+
+        <div id="copy-feedback" style="font-size:0.8rem; color:var(--positive); text-align:center; min-height:18px;"></div>
+
+        <div style="border-top:var(--hairline); padding-top:0.85rem; font-size:0.8rem; color:var(--on-surface-variant); display:grid; gap:0.35rem;">
+          <div><strong style="color:var(--on-surface);">Activación:</strong> En menos de 24 h tras confirmar transferencia.</div>
+          <div><strong style="color:var(--on-surface);">Atención directa:</strong> Lic. José Luis Sánchez · WhatsApp 997-127-0514</div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <p class="footer-line-1">© 2026–2027 Spelling Bee Trainer · Lic. José Luis Sánchez. Todos los derechos reservados.</p>
+      <p class="footer-line-2">Plataforma web y banco de audios protegidos · Uso educativo autorizado · Precios en MXN</p>
+    </footer>
+  </div>
+
+  <script>
+    const PLANS = {
+      'audio-guia':     { name: 'Audio-Guía (1 alumno)', price: 100, discountPhase: false },
+      'campeon':        { name: 'Plan Campeón (1 alumno)', price: 150, discountPhase: false },
+      'docente-1':      { name: 'Paquete 1 Salón (5 alumnos + 1 docente)', price: 400, discountPhase: false },
+      'docente-2':      { name: 'Paquete 2 Salones (10 alumnos + docentes)', price: 700, discountPhase: false },
+      'temporada':      { name: 'Licencia Temporada (20 alumnos + docentes)', price: 1000, discountPhase: false },
+      'ciclo-completo': { name: 'Ciclo Escolar Completo (20 alumnos + docentes)', price: 1450, discountPhase: true },
+      'generacion':     { name: 'Generación / Turno (hasta 150 alumnos)', price: 3200, discountPhase: true },
+      'plantel':        { name: 'Plantel Completo (200–600 alumnos)', price: 4800, discountPhase: true }
+    };
+
+    const PHASE_PRICES = { none: 0, individual: 150, escolar: 300 };
+    const PHASE_LABELS = {
+      none: 'Sin pase adicional',
+      individual: 'Pase de Fase Individual (1 clasificado)',
+      escolar: 'Pase de Fase Escolar (hasta 2 + docente)'
+    };
+
+    let selectedPlanId = 'campeon';
+    let extraBlocks = 0;
+    const folioId = 'SBT-2027-' + Math.floor(1000 + Math.random() * 9000);
+
+    function formatMXN(n) {
+      return '$' + Number(n).toLocaleString('es-MX') + ' MXN';
+    }
+
+    function selectPlan(id) {
+      if (!PLANS[id]) return;
+      selectedPlanId = id;
+      document.querySelectorAll('.plan-card').forEach(function (card) {
+        card.classList.toggle('selected', card.dataset.plan === id);
+      });
+      updateSummary();
+    }
+
+    function changeExtraBlocks(delta) {
+      extraBlocks = Math.max(0, Math.min(20, extraBlocks + delta));
+      document.getElementById('extra-blocks-val').textContent = String(extraBlocks);
+      updateSummary();
+    }
+
+    function toggleCfdiFields() {
+      const checked = document.getElementById('need-cfdi').checked;
+      document.getElementById('cfdi-box').classList.toggle('visible', checked);
+    }
+
+    function computeTotals() {
+      const plan = PLANS[selectedPlanId];
+      const extrasCost = extraBlocks * 400;
+      const phaseKey = document.getElementById('phase-pass-select').value;
+      const rawPhaseCost = PHASE_PRICES[phaseKey] || 0;
+      const phaseDiscount = (plan.discountPhase && rawPhaseCost > 0) ? rawPhaseCost * 0.5 : 0;
+      const finalPhaseCost = rawPhaseCost - phaseDiscount;
+      const total = plan.price + extrasCost + finalPhaseCost;
+      return { plan, extrasCost, phaseKey, rawPhaseCost, phaseDiscount, finalPhaseCost, total };
+    }
+
+    function updateSummary() {
+      const t = computeTotals();
+      document.getElementById('summary-plan-badge').textContent = t.plan.name.split(' (')[0];
+      document.getElementById('folio-code').textContent = folioId;
+
+      const phaseNote = document.getElementById('phase-discount-note');
+      phaseNote.textContent = t.plan.discountPhase
+        ? 'Beneficio activo: 50% de descuento en Pase de Fase Avanzada por incluir Ciclo Completo / Plantel.'
+        : 'Carga y audios de la nueva lista oficial en 24–48 h.';
+
+      document.getElementById('plantel-note').style.display = selectedPlanId === 'plantel' ? 'block' : 'none';
+
+      let html = '';
+      html += '<div class="summary-line"><span>' + t.plan.name + '</span><strong>' + formatMXN(t.plan.price) + '</strong></div>';
+      if (extraBlocks > 0) {
+        html += '<div class="summary-line"><span>' + extraBlocks + '× Bloque de +10 códigos extra</span><strong>' + formatMXN(t.extrasCost) + '</strong></div>';
+      }
+      if (t.phaseKey !== 'none') {
+        html += '<div class="summary-line"><span>' + PHASE_LABELS[t.phaseKey] + '</span><strong>' + formatMXN(t.rawPhaseCost) + '</strong></div>';
+        if (t.phaseDiscount > 0) {
+          html += '<div class="summary-line" style="color:var(--positive);"><span>Descuento 50% Fase Avanzada</span><strong>−' + formatMXN(t.phaseDiscount) + '</strong></div>';
+        }
+      }
+      html += '<div class="summary-line total"><span>Total estimado</span><span>' + formatMXN(t.total) + '</span></div>';
+      document.getElementById('summary-lines').innerHTML = html;
+    }
+
+    function buildOrderMessage() {
+      const t = computeTotals();
+      const name = (document.getElementById('client-name').value || 'Sin especificar').trim();
+      const role = document.getElementById('client-role').value;
+      const school = (document.getElementById('client-school').value || 'No especificado').trim();
+      const city = (document.getElementById('client-city').value || 'No especificado').trim();
+      const email = (document.getElementById('client-email').value || 'No especificado').trim();
+      const phone = (document.getElementById('client-phone').value || 'No especificado').trim();
+      const needCfdi = document.getElementById('need-cfdi').checked;
+      const notes = (document.getElementById('client-notes').value || '').trim();
+
+      let lines = [
+        'SOLICITUD DE COTIZACIÓN · SPELLING BEE TRAINER 2027',
+        'Folio: ' + folioId,
+        '',
+        '— PAQUETE SELECCIONADO —',
+        '• Plan base: ' + t.plan.name + ' (' + formatMXN(t.plan.price) + ')'
+      ];
+      if (extraBlocks > 0) {
+        lines.push('• Extras: ' + extraBlocks + ' bloque(s) de +10 códigos (' + formatMXN(t.extrasCost) + ')');
+      }
+      if (t.phaseKey !== 'none') {
+        lines.push('• ' + PHASE_LABELS[t.phaseKey] + ': ' + formatMXN(t.finalPhaseCost) + (t.phaseDiscount > 0 ? ' (50% desc. incluido)' : ''));
+      }
+      lines.push('• TOTAL ESTIMADO: ' + formatMXN(t.total) + (selectedPlanId === 'plantel' ? ' (rango $4,800–$6,000 según matrícula)' : ''));
+      lines.push('', '— DATOS DEL SOLICITANTE —');
+      lines.push('Nombre: ' + name);
+      lines.push('Perfil: ' + role);
+      lines.push('Escuela: ' + school);
+      lines.push('Municipio/Estado: ' + city);
+      lines.push('Correo entrega: ' + email);
+      lines.push('Teléfono: ' + phone);
+      if (needCfdi) {
+        lines.push('Factura CFDI 4.0: SÍ');
+        lines.push('RFC: ' + (document.getElementById('cfdi-rfc').value || 'Pendiente'));
+        lines.push('CP Fiscal: ' + (document.getElementById('cfdi-cp').value || 'Pendiente'));
+        lines.push('Razón Social: ' + (document.getElementById('cfdi-razon').value || 'Pendiente'));
+      } else {
+        lines.push('Factura CFDI 4.0: No');
+      }
+      if (notes) lines.push('Notas: ' + notes);
+      return lines.join('
+');
+    }
+
+    function sendWhatsAppOrder() {
+      const msg = buildOrderMessage();
+      const url = 'https://wa.me/529971270514?text=' + encodeURIComponent(msg);
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function copyOrderSummary() {
+      const msg = buildOrderMessage();
+      const fb = document.getElementById('copy-feedback');
+      navigator.clipboard.writeText(msg).then(function () {
+        fb.textContent = '✓ Resumen copiado al portapapeles';
+        setTimeout(function () { fb.textContent = ''; }, 3000);
+      }).catch(function () {
+        fb.textContent = 'No se pudo copiar automáticamente; usa Enviar por WhatsApp.';
+      });
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', next);
+      document.getElementById('theme-toggle-btn').textContent = next === 'dark' ? 'Modo Claro' : 'Modo Oscuro';
+      try { localStorage.setItem('sbt-demo-theme', next); } catch (e) {}
+    }
+
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const qPlan = params.get('plan');
+      if (qPlan && PLANS[qPlan]) selectedPlanId = qPlan;
+      selectPlan(selectedPlanId);
+    })();
+  </script>
+</body>
+</html>
