@@ -1775,7 +1775,7 @@
       const done = function () { if (typeof onEnd === `function`) onEnd(); };
       const src = getAdamAudioSrc(text);
       if (!src) {
-        done();
+        speakText(text, rate || 0.9, done);
         return;
       }
       try {
@@ -1805,8 +1805,6 @@
         if (lower === `y`) return `audio/letters/why.mp3`;
         return `audio/letters/${lower}.mp3`;
       }
-      const match = WORDS_BANK.find(function (w) { return w.word.toLowerCase() === clean.toLowerCase(); });
-      if (match) return `audio/${String(match.id).padStart(3, `0`)}.mp3`;
       return null;
     }
 
@@ -2363,9 +2361,6 @@
           } else {
             candidates.push(`audio/letters/${lower}.mp3`);
           }
-        } else {
-          const src = getAdamAudioSrc(item);
-          if (src) candidates.push(src);
         }
 
         const advance = function () {
@@ -2377,11 +2372,7 @@
         function tryCandidate(cIdx) {
           if (currentRun !== spellRunId) return;
           if (cIdx >= candidates.length) {
-            if (/^[a-zA-Z]$/.test(lower)) {
-              speakLetterFallback(item, advance);
-            } else {
-              advance();
-            }
+            speakLetterFallback(item, advance);
             return;
           }
           stopAdamAudio();
