@@ -116,7 +116,10 @@
       scroll-behavior: smooth;
       -webkit-font-smoothing: antialiased;
     }
-    header { position: static !important; }
+    section[id],
+    .hero[id] {
+      scroll-margin-top: 88px;
+    }
     img, svg { display: block; max-width: 100%; }
     button, input, select, textarea { font-family: inherit; }
 
@@ -312,9 +315,13 @@
       padding: var(--space-xs) var(--space-md);
     }
 
-    /* Header Navigation */
+    /* Header Navigation (fijo al hacer scroll) */
     .site-header {
-      background: var(--surface-container-low);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: color-mix(in srgb, var(--surface-container-low) 92%, transparent);
+      backdrop-filter: blur(10px);
       border-bottom: var(--hairline);
       padding-block: var(--space-md);
     }
@@ -1150,11 +1157,10 @@
 </head>
 <body>
 
-  <!-- Menú superior (sin enlace a Autor) -->
+  <!-- Menú superior fijo -->
   <header class="site-header">
     <div class="container nav-bar">
       <a href="#portada" class="brand-link">
-        <!-- Logotipo 09: un solo círculo fino dorado con abeja minimalista en trazo fino dorado, sin ningún número 9 -->
         <svg class="brand-logo" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="1.5"/>
           <path d="M29 19 C27 14 23 13 21 15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
@@ -1235,7 +1241,7 @@
               <p class="coord-label" style="margin: 0;">Especificaciones Técnicas</p>
               <h2 class="subhead" style="margin-top: 2px;">Ficha Técnica · Ciclo 2026–2027</h2>
             </div>
-            <span class="badge badge-brass">SEGEY / PRONI</span>
+            <span class="badge badge-brass">Nivel Secundaria</span>
           </div>
 
           <div class="ficha-grid">
@@ -1378,7 +1384,7 @@
                 <div class="flashcard-stage">
                   <div class="flashcard-meta">
                     <span class="badge" id="flash-id">FICHA #069</span>
-                    <span class="badge badge-brass" id="flash-rule">Definición oficial SEGEY</span>
+                    <span class="badge badge-brass" id="flash-rule">Definición oficial Fase Escuela</span>
                   </div>
 
                   <div>
@@ -1581,7 +1587,6 @@
         </div>
 
         <div class="packages-grid">
-          <!-- 1. Audio-Guía -->
           <article class="package-card">
             <div>
               <span class="badge">Individual · Audio</span>
@@ -1596,7 +1601,6 @@
             <button type="button" class="btn btn-secondary" onclick="selectPackageForQuote('audio-guia')">Cotizar Audio-Guía</button>
           </article>
 
-          <!-- 2. Plan Campeón -->
           <article class="package-card">
             <div>
               <span class="badge badge-brass">Individual · Completo</span>
@@ -1611,7 +1615,6 @@
             <button type="button" class="btn btn-secondary" onclick="selectPackageForQuote('plan-campeon')">Cotizar Plan Campeón</button>
           </article>
 
-          <!-- 3. Docente 1 Salón -->
           <article class="package-card is-featured">
             <div>
               <span class="badge badge-brass">Más solicitado · Docente</span>
@@ -1626,7 +1629,6 @@
             <button type="button" class="btn btn-primary" onclick="selectPackageForQuote('docente-1')">Cotizar Docente 1 Salón</button>
           </article>
 
-          <!-- 4. Docente 2 Salones -->
           <article class="package-card">
             <div>
               <span class="badge">Docente · Multi-grupo</span>
@@ -1641,7 +1643,6 @@
             <button type="button" class="btn btn-secondary" onclick="selectPackageForQuote('docente-2')">Cotizar Docente 2 Salones</button>
           </article>
 
-          <!-- 5. Licencia Temporada Ene-Jun -->
           <article class="package-card">
             <div>
               <span class="badge">Temporada · Semestral</span>
@@ -1656,7 +1657,6 @@
             <button type="button" class="btn btn-secondary" onclick="selectPackageForQuote('temporada-ene-jun')">Cotizar Temporada Ene–Jun</button>
           </article>
 
-          <!-- 6. Ciclo Escolar Sep-Jun -->
           <article class="package-card">
             <div>
               <span class="badge">Anual · Departamento</span>
@@ -1665,13 +1665,12 @@
             <p class="package-price">$1,450<span>MXN</span></p>
             <ul class="package-list">
               <li><i data-lucide="check" width="16" height="16" aria-hidden="true"></i><span>Hasta 40 códigos anónimos (4 grupos) durante todo el ciclo septiembre–junio.</span></li>
-              <li><i data-lucide="check" width="16" height="16" aria-hidden="true"></i><span>Carga prioritaria de listas oficiales enviadas por Coordinación Estatal.</span></li>
+              <li><i data-lucide="check" width="16" height="16" aria-hidden="true"></i><span>Carga prioritaria de listas oficiales enviadas por la coordinación estatal.</span></li>
               <li><i data-lucide="check" width="16" height="16" aria-hidden="true"></i><span>Vigencia al 30 de junio de 2027.</span></li>
             </ul>
             <button type="button" class="btn btn-secondary" onclick="selectPackageForQuote('ciclo-sep-jun')">Cotizar Ciclo Sep–Jun</button>
           </article>
 
-          <!-- 7. Plan Escolar Todo Incluido -->
           <article class="package-card is-featured">
             <div>
               <span class="badge badge-mint">Plantel Completo</span>
@@ -1793,7 +1792,7 @@
               <i data-lucide="chevron-down" width="18" height="18" aria-hidden="true"></i>
             </button>
             <div class="faq-panel" id="faq-a-2" hidden>
-              El sistema parte del banco base de 250 palabras de entrenamiento progresivo para nivel secundaria (incluyendo términos con mayúscula inicial y dobles letras). Conforme la Coordinación General Estatal de Inglés (CEI–SEGEY) envía por correo institucional los listados correspondientes a cada fase (Escuela en marzo, Zona en abril, Modalidad en mayo y Estatal en junio), las licencias escolares y docentes pueden actualizar el vocabulario de trabajo sin perder su historial.
+              El sistema parte del banco base de 250 palabras de entrenamiento progresivo para nivel secundaria (incluyendo términos con mayúscula inicial y dobles letras). Conforme la coordinación estatal correspondiente envía por correo institucional los listados de cada fase (Escuela en marzo, Zona en abril, Modalidad en mayo y Estatal en junio), las licencias escolares y docentes pueden actualizar el vocabulario de trabajo sin perder su historial.
             </div>
           </div>
 
@@ -1842,7 +1841,6 @@
         </div>
 
         <div class="quote-grid">
-          <!-- Entradas -->
           <div class="panel" style="display: grid; gap: var(--space-md);">
             <div class="field-group">
               <span class="field-label">Escenarios rápidos</span>
@@ -1915,7 +1913,6 @@
             </div>
           </div>
 
-          <!-- Salida en vivo -->
           <div class="panel" style="display: grid; gap: var(--space-md);">
             <div class="quote-total-box">
               <div>
@@ -1947,7 +1944,7 @@
       </div>
     </section>
 
-    <!-- Acerca del autor (mención discreta antes del pie de página) -->
+    <!-- Acerca del autor -->
     <section class="author-band" aria-label="Acerca del autor">
       <div class="container author-card">
         <div class="author-bio">
@@ -2347,7 +2344,6 @@
       if (el) el.textContent = `Dominadas: ` + masteredIds.length + ` / ` + SAMPLE_WORDS.length;
     }
 
-    /* Listening Challenge */
     function renderChallengeState() {
       const badge = document.getElementById(`challenge-badge`);
       if (badge && challengeWord) {
@@ -2465,7 +2461,6 @@
       }
     }
 
-    /* Urna / Sorteo */
     function drawFromUrn() {
       if (urnPool.length === 0) {
         const res = document.getElementById(`urn-result`);
@@ -2545,7 +2540,6 @@
       renderUrnHistory();
     }
 
-    /* FAQ */
     function toggleFaq(btn) {
       const panelId = btn.getAttribute(`aria-controls`);
       const panel = panelId ? document.getElementById(panelId) : null;
@@ -2554,7 +2548,6 @@
       if (panel) panel.hidden = isExpanded;
     }
 
-    /* Quote Calculator */
     function setQuoteMode(mode) {
       quoteMode = mode;
       const newBtn = document.getElementById(`q-mode-new`);
