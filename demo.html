@@ -1398,7 +1398,7 @@
             <div class="urna-balls" id="urna-balls-grid"></div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
               <label style="display:inline-flex; align-items:center; gap:var(--space-xs); font-size:0.85rem; color:var(--on-surface-variant); cursor:pointer;">
-                <input type="checkbox" id="urna-blind-toggle" onchange="renderUrnaStage()">
+                <input type="checkbox" id="urna-blind-toggle" onchange="handleUrnaBlindToggle(this)">
                 Modo Pronunciador (ocultar palabra al concursante)
               </label>
               <button type="button" class="btn btn-primary" id="urna-draw-btn" onclick="drawFromUrna()">Sacar ficha aleatoria</button>
@@ -2320,7 +2320,7 @@
       a: `ay`, b: `bee`, c: `see`, d: `dee`, e: `ee`, f: `ef`, g: `gee`,
       h: `aitch`, i: `eye`, j: `jay`, k: `kay`, l: `el`, m: `em`, n: `en`,
       o: `oh`, p: `pee`, q: `cue`, r: `ar`, s: `ess`, t: `tee`, u: `you`,
-      v: `vee`, w: `double u`, x: `ex`, y: `why`, z: `zee`
+      v: `vee`, w: `double u`, x: `ex`, y: `waai`, z: `zee`
     };
 
     function speakFlashcardFullProtocol() {
@@ -2331,7 +2331,7 @@
 
       function speakLetterFallback(item, onDone) {
         const lower = (item || ``).trim().toLowerCase();
-        const spoken = LETTER_SPOKEN_NAMES[lower] || item;
+        const spoken = lower === `y` ? `waai` : (LETTER_SPOKEN_NAMES[lower] || item);
         if (typeof window === `undefined` || !(`speechSynthesis` in window)) {
           onDone();
           return;
@@ -2341,8 +2341,9 @@
           const utter = new SpeechSynthesisUtterance(spoken);
           const voice = pickNaturalEnglishVoice();
           if (voice) utter.voice = voice;
-          utter.lang = voice && voice.lang ? voice.lang : `en-US`;
-          utter.rate = 0.92;
+          utter.lang = `en-US`;
+          utter.rate = lower === `y` ? 0.85 : 0.92;
+          utter.pitch = lower === `y` ? 0.92 : 1.0;
           utter.onend = onDone;
           utter.onerror = onDone;
           window.speechSynthesis.speak(utter);
@@ -2359,8 +2360,8 @@
         const candidates = [];
         if (/^[a-zA-Z]$/.test(lower)) {
           if (lower === `y`) {
-            candidates.push(`audio/letters/why.mp3`, `audio/letters/y.mp3`);
-          } else {
+            // En TTS "why" suele sonar como "ai" (i); forzamos fallback fonético en inglés
+          } else if (false) {
             candidates.push(`audio/letters/${lower}.mp3`);
           }
         } else {
@@ -2849,8 +2850,14 @@
     }
 
     function revealUrnaWord() {
-      appState.urnaState.revealed = !appState.urnaState.revealed;
+      const blindEl = document.getElementById(`urna-blind-toggle`);
+      const nextState = !appState.urnaState.revealed;
+      appState.urnaState.revealed = nextState;
+      if (blindEl) {
+        blindEl.checked = !nextState;
+      }
       renderUrnaStage();
+      persistState();
     }
 
     function speakUrnaWord() {
@@ -2903,6 +2910,13 @@
       renderUrnaTimer();
     }
 
+    function handleUrnaBlindToggle(checkbox) {
+      const isBlind = !!(checkbox && checkbox.checked);
+      appState.urnaState.revealed = !isBlind;
+      renderUrnaStage();
+      persistState();
+    }
+
     function renderUrnaStage() {
       const u = appState.urnaState;
       const badge = document.getElementById(`urna-round-badge`);
@@ -2953,7 +2967,7 @@
       const alerts = getRuleMeta(w);
       const alertsText = alerts.length > 0 ? alerts.map(function (a) { return a.badge; }).join(` · `) : `Sin alertas especiales`;
 
-      if (isBlind) {
+      if (!u.revealed) {
         content.innerHTML = `
           <span class="badge badge-gold" style="margin:0 auto;">${numLabel} · ${w.levelLabel}</span>
           <h3 class="urna-drawn-word">[Palabra oculta al concursante]</h3>
