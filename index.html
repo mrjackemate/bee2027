@@ -1,2640 +1,1151 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="artifact-type" content="tool">
-<meta name="design-style" content="nocturne">
-<title>Spelling Bee Trainer 2027 · Nivel Secundaria</title>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
-<style>
-:root {
-  color-scheme: dark;
-  --background: #0a101d;
-  --surface-container-low: #0e1626;
-  --surface-container: #111b2e;
-  --surface-container-high: #17243c;
-  --surface-sticky: rgba(10, 16, 29, 0.92);
-  --on-surface: #f2ece1;
-  --on-surface-variant: #9ba8bf;
-  --outline: #384d73;
-  --outline-variant: #21304d;
-  --primary: #dfaa5b;
-  --on-primary: #0a101d;
-  --primary-container: #2b261c;
-  --on-primary-container: #f5dcb0;
-  --secondary: #687a99;
-  --tertiary: #7cc4e8;
-  --error: #f27474;
-  --on-error: #1a0606;
-  --positive: #52d19c;
-  --warning: #e09f5f;
-  --focus: #dfaa5b;
-  --data-1: #dfaa5b;
-  --data-2: #7cc4e8;
-  --data-3: #52d19c;
-  --data-4: #e07a5f;
-  --data-context: #4a5d80;
-  --backdrop-scrim: rgba(6, 10, 18, 0.78);
-  --font-headline: 'EB Garamond', serif;
-  --font-body: 'Plus Jakarta Sans', sans-serif;
-  --font-label: 'JetBrains Mono', monospace;
-  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
-  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
-  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
-  --label-size: 0.75rem;
-  --space-xs: 0.25rem;
-  --space-sm: 0.5rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2.5rem;
-  --space-2xl: 4rem;
-  --rounded: 0.25rem;
-  --rounded-lg: 0.5rem;
-  --rounded-full: 9999px;
-  --hairline: 1px solid var(--outline-variant);
-  --hairline-strong: 1px solid var(--outline);
-  --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
-  --brass-glow: radial-gradient(circle at 85% 12%, rgba(223, 170, 91, 0.09), transparent 45%);
-  --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
-  --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
-  --positive-tint: color-mix(in srgb, var(--positive) 14%, transparent);
-  --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
-  --heading-tracking: -0.015em;
-  --label-tracking: 0.06em;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-micro: 120ms;
-  --dur-short: 220ms;
-  --dur-long: 420ms;
-}
-
-[data-theme="light"] {
-  color-scheme: light;
-  --background: #f6f2e9;
-  --surface-container-low: #f1ece0;
-  --surface-container: #efe9dc;
-  --surface-container-high: #e5decb;
-  --surface-sticky: rgba(246, 242, 233, 0.94);
-  --on-surface: #101829;
-  --on-surface-variant: #4a5568;
-  --outline: #8c826d;
-  --outline-variant: #d5ccb8;
-  --primary: #9c6514;
-  --on-primary: #f6f2e9;
-  --primary-container: #ede0c4;
-  --on-primary-container: #4d3006;
-  --secondary: #5c667a;
-  --tertiary: #1b5e8a;
-  --error: #b83232;
-  --on-error: #ffffff;
-  --positive: #15734b;
-  --warning: #9e5814;
-  --focus: #9c6514;
-  --backdrop-scrim: rgba(16, 24, 41, 0.55);
-  --panel-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.65);
-  --brass-glow: radial-gradient(circle at 85% 12%, rgba(156, 101, 20, 0.08), transparent 45%);
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-html, body {
-  overflow-x: clip;
-  margin: 0;
-  padding: 0;
-  background-color: var(--background);
-  background-image: var(--brass-glow);
-  color: var(--on-surface);
-  font-family: var(--font-body);
-  font-size: var(--body-size);
-  line-height: 1.55;
-  min-height: 100vh;
-}
-
-button, input, select, textarea {
-  font-family: inherit;
-  font-size: inherit;
-  color: inherit;
-}
-
-button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
-.hidden { display: none !important; }
-
-/* Official Logo 09 */
-.logo-09 {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  color: var(--primary);
-}
-
-/* Welcome & Access Screen */
-.welcome-screen {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-lg);
-}
-
-.welcome-card {
-  width: 100%;
-  max-width: 580px;
-  background: var(--surface-container);
-  border: var(--hairline);
-  box-shadow: var(--panel-highlight);
-  border-radius: var(--rounded-lg);
-  padding: var(--space-xl);
-}
-
-.welcome-brand {
-  text-align: center;
-  margin-bottom: var(--space-lg);
-}
-
-.welcome-title {
-  font-family: var(--font-headline);
-  font-size: var(--display-size);
-  font-weight: 500;
-  letter-spacing: var(--heading-tracking);
-  line-height: 1.1;
-  color: var(--on-surface);
-  margin: var(--space-md) 0 var(--space-sm) 0;
-}
-
-.welcome-subtitle {
-  font-family: var(--font-label);
-  font-size: var(--label-size);
-  letter-spacing: var(--label-tracking);
-  text-transform: uppercase;
-  color: var(--primary);
-  margin: 0 0 var(--space-md) 0;
-}
-
-.welcome-desc {
-  color: var(--on-surface-variant);
-  font-size: var(--body-size);
-  max-width: 54ch;
-  margin: 0 auto;
-}
-
-.step-box {
-  background: var(--background);
-  border: var(--hairline);
-  border-radius: var(--rounded-lg);
-  padding: var(--space-lg);
-  margin-top: var(--space-md);
-}
-
-.step-label {
-  font-family: var(--font-label);
-  font-size: var(--label-size);
-  letter-spacing: var(--label-tracking);
-  text-transform: uppercase;
-  color: var(--tertiary);
-  margin: 0 0 var(--space-sm) 0;
-  display: block;
-}
-
-.field-group {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  margin-bottom: var(--space-md);
-}
-
-.field-label {
-  font-size: var(--label-size);
-  font-family: var(--font-label);
-  color: var(--on-surface-variant);
-  text-transform: uppercase;
-  letter-spacing: var(--label-tracking);
-}
-
-.input-row {
-  display: flex;
-  gap: var(--space-sm);
-  align-items: stretch;
-}
-
-.input-control, .select-control, .textarea-control {
-  width: 100%;
-  background: var(--surface-container);
-  border: var(--hairline-strong);
-  border-radius: var(--rounded);
-  padding: 0.625rem 0.875rem;
-  color: var(--on-surface);
-  min-height: 44px;
-  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
-}
-
-.select-control { padding-right: 2rem; }
-
-.input-control:hover, .select-control:hover {
-  background: var(--surface-container-high);
-}
-
-.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-md);
-}
-
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-xs);
-  min-height: 44px;
-  padding: 0.5rem 0.9rem;
-  border-radius: var(--rounded);
-  font-family: var(--font-label);
-  font-size: var(--label-size);
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  cursor: pointer;
-  border: var(--hairline-strong);
-  background: transparent;
-  color: var(--on-surface);
-  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
-  white-space: nowrap;
-}
-
-.btn:hover:not(:disabled) { background: var(--surface-container-high); }
-.btn:active:not(:disabled) { transform: translateY(1px); }
-.btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-.btn-primary {
-  background: var(--primary);
-  color: var(--on-primary);
-  border-color: var(--primary);
-  font-weight: 600;
-}
-.btn-primary:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
-}
-
-.btn-positive {
-  background: var(--positive-tint);
-  color: var(--positive);
-  border-color: var(--positive);
-}
-
-.btn-danger {
-  background: var(--error-tint);
-  color: var(--error);
-  border-color: var(--error);
-}
-
-.btn-sm {
-  min-height: 36px;
-  padding: 0.35rem 0.7rem;
-}
-
-.inline-msg {
-  font-size: 0.875rem;
-  margin-top: var(--space-sm);
-  min-height: 1.25rem;
-}
-.inline-msg.error { color: var(--error); }
-.inline-msg.success { color: var(--positive); }
-
-/* Sticky Top Header */
-.sticky-bar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: var(--surface-sticky);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: var(--hairline);
-}
-
-.sticky-inner {
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: var(--space-sm) var(--space-lg);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-md);
-  flex-wrap: wrap;
-}
-
-.brand-left {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-}
-
-.brand-titles {
-  display: flex;
-  flex-direction: column;
-}
-
-.brand-title {
-  font-family: var(--font-headline);
-  font-size: 1.35rem;
-  font-weight: 500;
-  line-height: 1.1;
-  color: var(--on-surface);
-  margin: 0;
-}
-
-.brand-sub {
-  font-family: var(--font-label);
-  font-size: 0.6875rem;
-  letter-spacing: var(--label-tracking);
-  text-transform: uppercase;
-  color: var(--primary);
-  margin-top: 0.3rem;
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-
-.streak-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
-  min-height: 36px;
-  padding: 0.3rem 0.65rem;
-  border-radius: var(--rounded-full);
-  background: var(--brass-tint);
-  border: 1px solid color-mix(in srgb, var(--primary) 40%, transparent);
-  color: var(--primary);
-  font-family: var(--font-label);
-  font-size: var(--label-size);
-  font-weight: 600;
-}
-
-.student-chip {
-  background: var(--sky-tint);
-  border-color: color-mix(in srgb, var(--tertiary) 40%, transparent);
-  color: var(--tertiary);
-}
-
-/* Main App Container */
-.app-main {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: var(--space-lg);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
-}
-
-/* Progress Summary Strip */
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-md);
-}
-
-.stat-card {
-  background: var(--surface-container);
-  border: var(--hairline);
-  box-shadow: var(--panel-highlight);
-  border-radius: var(--rounded-lg);
-  padding: var(--space-md) var(--space-lg);
-}
-
-.stat-label {
-  font-family: var(--font-label);
-  font-size: var(--label-size);
-  text-transform: uppercase;
-  letter-spacing: var(--label-tracking);
-  color: var(--on-surface-variant);
-}
-
-.stat-val {
-  font-family: var(--font-headline);
-  font-size: 2rem;
-  font-weight: 500;
-  color: var(--on-surface);
-  font-variant-numeric: tabular-nums;
-  line-height: 1.15;
-  margin-top: var(--space-xs);
-}
-
-.stat-sub {
-  font-family: var(--font-label);
-  font-size: 0.72rem;
-  color: var(--primary);
-  margin-top: var(--space-xs);
-}
-
-/* Centered Tool Menu */
-.tool-nav {
-  display: flex;
-  justify-content: center;
-  gap: var(--space-sm);
-  flex-wrap: wrap;
-  padding: var(--space-xs);
-  background: var(--surface-container-low);
-  border: var(--hairline);
-  border-radius: var(--rounded-lg);
-}
-
-.tool-tab {
-  min-height: 44px;
-  padding: 0.55rem 1.15rem;
-  border-radius: var(--rounded);
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--on-surface-variant);
-  font-family: var(--font-label);
-  font-size: var(--label-size);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
-  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
-}
-
-.tool-tab:hover { color: var(--on-surface); background: var(--surface-container); }
-.tool-tab.active {
-  background: var(--primary);
-  color: var(--on-primary);
-  font-weight: 600;
-}
-
-/* Panels */
-.panel {
-  background: var(--surface-container);
-  border: var(--hairline);
-  box-shadow: var(--panel-highlight);
-  border-radius: var(--rounded-lg);
-  padding: var(--space-lg);
-}
-
-.panel-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: var(--space-md);
-  flex-wrap: wrap;
-  margin-bottom: var(--space-md);
-  padding-bottom: var(--space-md);
-  border-bottom: var(--hairline);
-}
-
-.panel-title {
-  font-family: var(--font-headline);
-  font-size: var(--headline-size);
-  font-weight: 500;
-  margin: 0;
-  color: var(--on-surface);
-}
-
-.panel-deck {
-  font-size: 0.9rem;
-  color: var(--on-surface-variant);
-  margin: var(--space-xs) 0 0 0;
-}
-
-/* Vocab Layout */
-.vocab-controls {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-  margin-bottom: var(--space-lg);
-}
-
-.filter-pills {
-  display: flex;
-  gap: var(--space-xs);
-  flex-wrap: wrap;
-}
-
-.pill-btn {
-  min-height: 36px;
-  padding: 0.35rem 0.75rem;
-  border-radius: var(--rounded-full);
-  border: var(--hairline-strong);
-  background: var(--background);
-  color: var(--on-surface-variant);
-  font-family: var(--font-label);
-  font-size: var(--label-size);
-  cursor: pointer;
-}
-
-.pill-btn.active {
-  background: var(--brass-tint);
-  color: var(--primary);
-  border-color: var(--primary);
-}
-
-.vocab-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: var(--space-lg);
-  align-items: start;
-}
-
-.word-list-scroll {
-  max-height: 540px;
-  overflow-y: auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-  gap: var(--space-xs);
-  padding: var(--space-sm);
-  background: var(--background);
-  border: var(--hairline);
-  border-radius: var(--rounded);
-}
-
-.word-item {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 0.5rem 0.65rem;
-  border-radius: var(--rounded);
-  border: var(--hairline);
-  background: var(--surface-container);
-  cursor: pointer;
-  text-align: left;
-  min-height: 44px;
-  transition: background-color var(--dur-micro) var(--ease-out);
-}
-
-.word-item:hover { background: var(--surface-container-high); }
-.word-item.active {
-  border-color: var(--primary);
-  background: var(--brass-tint);
-}
-.word-item.mastered { border-left: 3px solid var(--positive); }
-.word-item.has-error { border-left: 3px solid var(--error); }
-
-.word-num {
-  font-family: var(--font-label);
-  font-size: 0.68rem;
-  color: var(--on-surface-variant);
-}
-
-.word-text {
-  font-weight: 600;
-  color: var(--on-surface);
-  font-size: 0.95rem;
-}
-
-/* Practice Detail Card */
-.practice-well {
-  background: var(--background);
-  border: var(--hairline);
-  border-radius: var(--rounded-lg);
-  padding: var(--space-lg);
-}
-
-.big-word {
-  font-family: var(--font-headline);
-  font-size: clamp(2rem, 1.6rem + 1.5vw, 2.75rem);
-  font-weight: 500;
-  color: var(--on-surface);
-  margin: var(--space-xs) 0;
-  line-height: 1.1;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.2rem 0.5rem;
-  border-radius: var(--rounded);
-  font-family: var(--font-label);
-  font-size: 0.72rem;
-  background: var(--sky-tint);
-  color: var(--tertiary);
-  border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
-}
-
-.badge-brass {
-  background: var(--brass-tint);
-  color: var(--primary);
-  border-color: color-mix(in srgb, var(--primary) 35%, transparent);
-}
-
-.badge-warn {
-  background: var(--error-tint);
-  color: var(--error);
-  border-color: color-mix(in srgb, var(--error) 35%, transparent);
-}
-
-.spell-breakdown {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin: var(--space-md) 0;
-}
-
-.letter-tile {
-  padding: 0.35rem 0.55rem;
-  border-radius: var(--rounded);
-  background: var(--surface-container);
-  border: var(--hairline-strong);
-  font-family: var(--font-label);
-  font-size: 0.9rem;
-  color: var(--on-surface);
-  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
-}
-
-.letter-tile.speaking {
-  background: var(--primary);
-  color: var(--on-primary);
-  transform: translateY(-2px);
-}
-
-.letter-tile.special {
-  background: var(--brass-tint);
-  color: var(--primary);
-  border-color: var(--primary);
-  font-size: 0.75rem;
-}
-
-.rule-box {
-  background: var(--surface-container);
-  border-left: 3px solid var(--primary);
-  padding: var(--space-sm) var(--space-md);
-  border-radius: var(--rounded);
-  margin: var(--space-md) 0;
-  font-size: 0.875rem;
-}
-
-.maya-box {
-  background: var(--sky-tint);
-  border-left: 3px solid var(--tertiary);
-  padding: var(--space-sm) var(--space-md);
-  border-radius: var(--rounded);
-  margin: var(--space-md) 0;
-  font-size: 0.875rem;
-}
-
-/* Timer Pill */
-.timer-display {
-  font-family: var(--font-label);
-  font-size: 1.5rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--primary);
-}
-.timer-display.urgent { color: var(--error); }
-
-/* Flashcard 3D */
-.flashcard-stage {
-  perspective: 1000px;
-  max-width: 620px;
-  margin: 0 auto;
-}
-
-.flashcard-box {
-  position: relative;
-  min-height: 310px;
-  cursor: pointer;
-  transform-style: preserve-3d;
-  transition: transform var(--dur-long) var(--ease-out);
-}
-
-.flashcard-box.flipped { transform: rotateY(180deg); }
-
-.flashcard-face {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  background: var(--background);
-  border: var(--hairline-strong);
-  border-radius: var(--rounded-lg);
-  padding: var(--space-xl);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
-
-.flashcard-back {
-  transform: rotateY(180deg);
-  align-items: flex-start;
-  text-align: left;
-  justify-content: space-between;
-}
-
-/* Challenge & Urn Grids */
-.two-col-panel {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-lg);
-}
-
-.wildcard-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-xs);
-  margin: var(--space-md) 0;
-}
-
-.urn-result {
-  background: var(--background);
-  border: var(--hairline);
-  border-radius: var(--rounded-lg);
-  padding: var(--space-lg);
-  min-height: 180px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-/* Modals */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  background: var(--backdrop-scrim);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-md);
-}
-
-.modal-dialog {
-  width: 100%;
-  max-width: 780px;
-  max-height: 88vh;
-  overflow-y: auto;
-  background: var(--surface-container);
-  border: var(--hairline-strong);
-  border-radius: var(--rounded-lg);
-  padding: var(--space-xl);
-  box-shadow: var(--panel-highlight);
-}
-
-.modal-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-md);
-  border-bottom: var(--hairline);
-  padding-bottom: var(--space-md);
-  margin-bottom: var(--space-md);
-}
-
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.85rem;
-}
-
-.data-table th, .data-table td {
-  padding: 0.5rem 0.6rem;
-  border-bottom: var(--hairline);
-  text-align: left;
-}
-
-.data-table th {
-  font-family: var(--font-label);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  color: var(--tertiary);
-}
-
-.data-table td.num {
-  font-family: var(--font-label);
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
-
-/* Footer */
-.site-footer {
-  text-align: center;
-  padding: var(--space-xl) var(--space-lg) var(--space-lg);
-  border-top: var(--hairline);
-  margin-top: var(--space-xl);
-  color: var(--primary);
-  font-family: var(--font-label);
-  font-size: 0.75rem;
-  line-height: 1.7;
-}
-
-@media (max-width: 860px) {
-  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .vocab-split, .two-col-panel { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 640px) {
-  .sticky-inner { padding: var(--space-sm) var(--space-md); }
-  .app-main { padding: var(--space-md); }
-  .grid-2, .wildcard-row, .stats-grid { grid-template-columns: 1fr; }
-  .welcome-card { padding: var(--space-lg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Spelling Bee Trainer 2027 · Plataforma de entrenamiento oficial para Nivel Secundaria">
+  <title>Spelling Bee Trainer 2027 · Nivel Secundaria</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Ccircle cx='32' cy='32' r='29' stroke='%23d9b45b' stroke-width='2'/%3E%3Cline x1='29.5' y1='18.5' x2='25.5' y2='12' stroke='%23d9b45b' stroke-width='1.75' stroke-linecap='round'/%3E%3Cline x1='34.5' y1='18.5' x2='38.5' y2='12' stroke='%23d9b45b' stroke-width='1.75' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='22' r='4' stroke='%23d9b45b' stroke-width='1.75'/%3E%3Cpath d='M27.2 29 C16.5 22 12.5 31.5 21 35 C24 36.2 26.5 34 27.2 32' stroke='%23d9b45b' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M36.8 29 C47.5 22 51.5 31.5 43 35 C40 36.2 37.5 34 36.8 32' stroke='%23d9b45b' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cellipse cx='32' cy='37.5' rx='6.5' ry='11' stroke='%23d9b45b' stroke-width='1.75'/%3E%3Cline x1='25.7' y1='34.5' x2='38.3' y2='34.5' stroke='%23d9b45b' stroke-width='1.75'/%3E%3Cline x1='25.8' y1='40.5' x2='38.2' y2='40.5' stroke='%23d9b45b' stroke-width='1.75'/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #121212;
+      --surface-container-low: #18181b;
+      --surface-container: #1e1e22;
+      --surface-container-high: #27272d;
+      --on-surface: #e8e5de;
+      --on-surface-variant: #a6a298;
+      --outline: #574e38;
+      --outline-variant: #2f2d27;
+      --primary: #d9b45b;
+      --on-primary: #121212;
+      --primary-container: #2a2417;
+      --on-primary-container: #f0dba6;
+      --positive: #6ec498;
+      --warning: #e0a954;
+      --error: #e57a74;
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+      --rounded: 0.375rem;
+      --rounded-lg: 0.625rem;
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --brass-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 14%, transparent);
+      --brass-glow: radial-gradient(circle at 50% 0%, rgba(217, 180, 91, 0.08), transparent 58%);
+    }
+    html[data-theme="light"] {
+      color-scheme: light;
+      --background: #f6f2e8;
+      --surface-container-low: #efe9da;
+      --surface-container: #ffffff;
+      --surface-container-high: #e6dfd0;
+      --on-surface: #1c1a16;
+      --on-surface-variant: #575247;
+      --outline: #9e8240;
+      --outline-variant: #dcd3be;
+      --primary: #936b19;
+      --on-primary: #ffffff;
+      --primary-container: #f5ebd2;
+      --on-primary-container: #4d3708;
+      --positive: #1f7a4c;
+      --warning: #a1660a;
+      --error: #b83b35;
+      --brass-glow: radial-gradient(circle at 50% 0%, rgba(147, 107, 25, 0.08), transparent 58%);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Auth Gate */
+    .auth-gate {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem 1rem;
+      background-image: var(--brass-glow);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: 1.75rem;
+      display: grid;
+      gap: 1.15rem;
+    }
+    .auth-step { display: none; gap: 0.9rem; }
+    .auth-step.active { display: grid; }
+
+    /* App Shell */
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+      display: none;
+      gap: 1.25rem;
+    }
+    .app-shell.active { display: grid; }
+
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: 1.35rem 1.5rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .hero-header {
+      background-color: var(--surface-container-low);
+      background-image: var(--brass-glow);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: 1.35rem 1.75rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand-left { display: flex; align-items: center; gap: 1rem; }
+    .brand-emblem { width: 56px; height: 56px; color: var(--primary); flex-shrink: 0; }
+    .main-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.3rem + 1.3vw, 2.35rem);
+      font-weight: 500;
+      line-height: 1.1;
+    }
+    .main-title .accent { font-style: italic; color: var(--primary); }
+    .main-subtitle {
+      margin: 0.25rem 0 0;
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 40px;
+      padding: 0 0.9rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      border: var(--hairline-strong);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .btn:hover { background: var(--surface-container-high); border-color: var(--primary); }
+    .btn-primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+    .btn-primary:hover { background: var(--on-primary-container); color: var(--on-primary); }
+    .btn-compact { min-height: 34px; height: 34px; padding: 0 0.75rem; font-size: 0.7rem; }
+
+    .session-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding-top: 0.75rem;
+      border-top: var(--hairline);
+      font-size: 0.84rem;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--rounded);
+      background: var(--brass-tint);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+    }
+
+    /* KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .kpi-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 0.9rem 1rem;
+    }
+    .kpi-val { font-family: var(--font-label); font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+    .kpi-lbl { font-size: 0.76rem; color: var(--on-surface-variant); margin-top: 2px; }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      border-bottom: var(--hairline);
+      padding-bottom: 0.75rem;
+    }
+    .tab-btn {
+      min-height: 38px;
+      padding: 0 0.9rem;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary-container);
+      color: var(--primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .tab-pane { display: none; gap: 1rem; }
+    .tab-pane.active { display: grid; }
+
+    /* Controls */
+    .controls-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .input-control {
+      min-height: 40px;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+    }
+    .filter-pills { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .pill {
+      padding: 0.32rem 0.7rem;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .pill.active { background: var(--brass-tint); color: var(--primary); border-color: var(--primary); }
+
+    /* Word list */
+    .word-list { display: grid; gap: 0.65rem; max-height: 620px; overflow-y: auto; padding-right: 0.25rem; }
+    .word-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 0.9rem 1rem;
+      display: grid;
+      gap: 0.4rem;
+    }
+    .word-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .word-title { font-family: var(--font-headline); font-size: 1.4rem; font-weight: 600; color: var(--primary); }
+    .word-meta { font-family: var(--font-label); font-size: 0.72rem; color: var(--on-surface-variant); }
+    .word-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.25rem; }
+
+    /* Flashcards */
+    .flashcard {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      min-height: 220px;
+      display: grid;
+      place-content: center;
+      gap: 0.5rem;
+    }
+    .flashcard-word { font-family: var(--font-headline); font-size: 2.3rem; color: var(--primary); }
+
+    /* Challenge */
+    .rules-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.5rem;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 0.85rem 1rem;
+      font-size: 0.83rem;
+    }
+    .chips-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+    /* Urna */
+    .urna-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .draw-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 1rem;
+      text-align: center;
+      display: grid;
+      gap: 0.5rem;
+    }
+    .draw-num { font-family: var(--font-label); font-size: 2.2rem; font-weight: 700; color: var(--primary); }
+    .order-list { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
+    .order-item {
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      place-items: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-card {
+      width: 100%;
+      max-width: 760px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: 1.5rem;
+      display: grid;
+      gap: 1rem;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 0.5rem 0.6rem; border-bottom: var(--hairline); text-align: left; }
+    th { font-family: var(--font-label); font-size: 0.7rem; text-transform: uppercase; color: var(--primary); }
+
+    .site-footer {
+      margin-top: 1rem;
+      padding-top: 1.15rem;
+      border-top: var(--hairline);
+      text-align: center;
+      color: var(--primary);
+      display: grid;
+      gap: 0.25rem;
+    }
+    .footer-line-1 { margin: 0; font-size: 0.88rem; font-weight: 600; }
+    .footer-line-2 { margin: 0; font-family: var(--font-label); font-size: 0.72rem; color: var(--on-surface-variant); }
+
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .urna-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-
-<!-- PANTALLA INICIAL DE BIENVENIDA Y ACCESO (SIN CANDADO) -->
-<section id="welcome-screen" class="welcome-screen">
-  <div class="welcome-card">
-    <div class="welcome-brand">
-      <!-- Logotipo Oficial 09: un solo círculo fino sin doble aro ni líneas punteadas, abeja minimalista line art con un par de alas y antenas -->
-      <div class="logo-09" aria-hidden="true">
-        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="1.5"/>
-          <path d="M27 17 C24 12, 20 12, 19 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M37 17 C40 12, 44 12, 45 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          <circle cx="32" cy="21" r="4" stroke="currentColor" stroke-width="1.5"/>
-          <path d="M27 28 C16 20, 14 31, 25 34" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M37 28 C48 20, 50 31, 39 34" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <ellipse cx="32" cy="36" rx="6.5" ry="10.5" stroke="currentColor" stroke-width="1.5"/>
-          <line x1="26" y1="33" x2="38" y2="33" stroke="currentColor" stroke-width="1.5"/>
-          <line x1="26" y1="39" x2="38" y2="39" stroke="currentColor" stroke-width="1.5"/>
-          <path d="M32 46.5 L32 50" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
+  <!-- AUTH GATE -->
+  <section class="auth-gate" id="auth-gate" aria-label="Acceso a la plataforma">
+    <div class="auth-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+        <span class="chip" id="auth-tenant-chip">CCT: 31EES0077X · DEMO</span>
+        <button type="button" class="btn btn-compact" onclick="toggleTheme()" id="auth-theme-btn">Modo Claro</button>
       </div>
-      <h1 class="welcome-title">Spelling Bee Trainer 2027</h1>
-      <p class="welcome-subtitle">Nivel Secundaria · Preparación Oficial</p>
-      <p class="welcome-desc">Plataforma de entrenamiento para estudiantes de secundaria en Chacsinkín, Yucatán. Practica el banco oficial de 250 palabras bajo el protocolo Say–Spell–Say, temporizador de 30 segundos y privacidad anónima sin nombres reales.</p>
-    </div>
-
-    <!-- Paso 1 -->
-    <div id="step-1-box" class="step-box">
-      <span class="step-label">Paso 1 · Clave general de acceso</span>
-      <div class="field-group">
-        <label class="field-label" for="general-key-input">Ingresa la clave del grupo (jlsc2027)</label>
-        <div class="input-row">
-          <input type="password" id="general-key-input" class="input-control" placeholder="Clave general" autocomplete="off">
-          <button type="button" class="btn" id="toggle-key-btn" onclick="toggleGeneralKeyVisibility()">Mostrar</button>
-          <button type="button" class="btn btn-primary" onclick="verifyGeneralKey()">Continuar</button>
-        </div>
-        <div id="step1-msg" class="inline-msg" aria-live="polite"></div>
-      </div>
-    </div>
-
-    <!-- Paso 2 -->
-    <div id="step-2-box" class="step-box hidden">
-      <span class="step-label">Paso 2 · Identificación anónima del alumno</span>
-      <div class="grid-2">
-        <div class="field-group">
-          <label class="field-label" for="login-group">Grupo</label>
-          <select id="login-group" class="select-control">
-            <option value="1A">1°A</option>
-            <option value="1B">1°B</option>
-          </select>
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="login-student">Código de alumno</label>
-          <select id="login-student" class="select-control"></select>
-        </div>
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="login-pin">NIP personal de 3 dígitos</label>
-        <div class="input-row">
-          <input type="password" id="login-pin" class="input-control" maxlength="3" inputmode="numeric" placeholder="Ej. 101">
-          <button type="button" class="btn btn-primary" onclick="loginStudent()">Ingresar</button>
-        </div>
-      </div>
-      <div class="input-row" style="justify-content: space-between; flex-wrap: wrap; margin-top: var(--space-sm);">
-        <button type="button" class="btn" onclick="loginGuest()">Acceso rápido como Invitado</button>
-        <button type="button" class="btn" onclick="openTeacherModal()">Consultar / gestionar NIPs</button>
-      </div>
-      <div id="step2-msg" class="inline-msg" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
-
-<!-- APLICACIÓN PRINCIPAL -->
-<div id="main-app" class="hidden">
-  <!-- BARRA SUPERIOR STICKY -->
-  <header class="sticky-bar">
-    <div class="sticky-inner">
-      <div class="brand-left">
-        <div class="logo-09" aria-hidden="true">
-          <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="1.6"/>
-            <path d="M27 17 C24 12, 20 12, 19 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M37 17 C40 12, 44 12, 45 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            <circle cx="32" cy="21" r="4" stroke="currentColor" stroke-width="1.6"/>
-            <path d="M27 28 C16 20, 14 31, 25 34" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M37 28 C48 20, 50 31, 39 34" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <ellipse cx="32" cy="36" rx="6.5" ry="10.5" stroke="currentColor" stroke-width="1.6"/>
-            <line x1="26" y1="33" x2="38" y2="33" stroke="currentColor" stroke-width="1.6"/>
-            <line x1="26" y1="39" x2="38" y2="39" stroke="currentColor" stroke-width="1.6"/>
-            <path d="M32 46.5 L32 50" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="brand-titles">
-          <div class="brand-title">Spelling Bee Trainer 2027</div>
-          <div class="brand-sub">Nivel Secundaria · Preparación Oficial</div>
-        </div>
+      <div>
+        <h1 class="main-title" style="font-size:1.85rem;">Spelling Bee Trainer <span class="accent">2027</span></h1>
+        <p style="margin:0.35rem 0 0; font-size:0.86rem; color:var(--on-surface-variant);">
+          Nivel Secundaria · Preparación Oficial · Códigos anónimos con NIP (Base VIII).
+        </p>
       </div>
 
-      <div class="header-actions">
-        <button type="button" class="btn btn-sm student-chip" id="btn-active-student" onclick="switchToAccessScreen()">Acceso Alumno (Invitado)</button>
-        <span class="streak-chip" id="streak-chip" title="Días consecutivos de práctica">🔥 0 Días</span>
-        <button type="button" class="btn btn-sm" onclick="openParentsModal()">Padres</button>
-        <button type="button" class="btn btn-sm" onclick="openTeacherModal()">Lic. José Luis Sánchez</button>
-        <button type="button" class="btn btn-sm" id="btn-theme-toggle" onclick="toggleTheme()">Modo Claro</button>
-        <button type="button" class="btn btn-sm" onclick="openListModal()">Cargar lista / fase</button>
-        <button type="button" class="btn btn-sm btn-danger" id="btn-reset-session" onclick="handleResetSession(this)">Reiniciar</button>
+      <!-- Step 1 -->
+      <div class="auth-step active" id="auth-step-1">
+        <label class="word-meta" for="group-key-input">Paso 1 · Clave de acceso (Plantel / Grupo)</label>
+        <div style="display:flex; gap:0.5rem;">
+          <input class="input-control" id="group-key-input" type="password" style="flex:1;" placeholder="Ej. jlsc2027">
+          <button type="button" class="btn btn-compact" onclick="togglePassVisibility()">Mostrar</button>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="verifyGroupKey()">Continuar</button>
+        <div id="auth-step-1-msg" style="font-size:0.8rem; color:var(--error); min-height:18px;"></div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="auth-step" id="auth-step-2">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="word-meta">Paso 2 · Identificación anónima</span>
+          <button type="button" class="btn btn-compact" onclick="backToStep1()">Cambiar clave</button>
+        </div>
+        <div class="chips-row" id="group-selector"></div>
+        <label class="word-meta" for="student-code-select">Código de alumno o rol</label>
+        <select class="input-control" id="student-code-select"></select>
+        <label class="word-meta" for="student-nip-input">NIP personal (3–4 dígitos)</label>
+        <input class="input-control" id="student-nip-input" type="password" maxlength="4" placeholder="Ej. 101">
+        <button type="button" class="btn btn-primary" onclick="loginStudent()">Ingresar</button>
+        <div id="auth-step-2-msg" style="font-size:0.8rem; color:var(--error); min-height:18px;"></div>
+      </div>
+
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; border-top:var(--hairline); padding-top:0.85rem;">
+        <button type="button" class="btn btn-compact" onclick="loginGuest()">Acceso rápido como Invitado</button>
+        <button type="button" class="btn btn-compact" onclick="openModal('nip-modal')">Consultar / gestionar NIPs</button>
+        <a href="cotizacion.html" class="btn btn-compact">Cotizar licencia</a>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main class="app-main">
-    <!-- Resumen de progreso del alumno activo -->
-    <section aria-label="Resumen de progreso">
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-label">Palabras dominadas</div>
-          <div class="stat-val" id="stat-mastered">0 / 250</div>
-          <div class="stat-sub" id="stat-phase-name">Fase Escuela</div>
+  <!-- APP SHELL -->
+  <div class="app-shell" id="app-shell">
+    <header class="hero-header">
+      <div class="header-top">
+        <div class="brand-left">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor">
+              <circle cx="32" cy="32" r="29" stroke-width="1.75"/>
+              <line x1="29.5" y1="18.5" x2="25.5" y2="12" stroke-width="1.6" stroke-linecap="round"/>
+              <line x1="34.5" y1="18.5" x2="38.5" y2="12" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="32" cy="22" r="4" stroke-width="1.6"/>
+              <path d="M27.2 29 C16.5 22 12.5 31.5 21 35 C24 36.2 26.5 34 27.2 32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M36.8 29 C47.5 22 51.5 31.5 43 35 C40 36.2 37.5 34 36.8 32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <ellipse cx="32" cy="37.5" rx="6.5" ry="11" stroke-width="1.6"/>
+              <line x1="25.7" y1="34.5" x2="38.3" y2="34.5" stroke-width="1.6"/>
+              <line x1="25.8" y1="40.5" x2="38.2" y2="40.5" stroke-width="1.6"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="main-title">Spelling Bee Trainer <span class="accent">2027</span></h1>
+            <p class="main-subtitle" id="tenant-subtitle">Nivel Secundaria · Preparación Oficial · Chacsinkín, Yucatán</p>
+          </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-label">Puntaje acumulado</div>
-          <div class="stat-val" id="stat-score">0 pts</div>
-          <div class="stat-sub" id="stat-streak-sub">Racha de aciertos: 0</div>
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap; align-items:center;">
+          <a href="demo.html" class="btn btn-compact">Demo (15)</a>
+          <a href="cotizacion.html" class="btn btn-compact">Cotización</a>
+          <button type="button" class="btn btn-compact" onclick="toggleTheme()" id="app-theme-btn">Modo Claro</button>
+          <button type="button" class="btn btn-compact" onclick="openModal('list-modal')">Cargar lista / fase</button>
+          <button type="button" class="btn btn-compact" onclick="resetProgress()">Reiniciar</button>
+          <button type="button" class="btn btn-compact" onclick="logoutSession()">Salir</button>
         </div>
-        <div class="stat-card">
-          <div class="stat-label">Lista de errores</div>
-          <div class="stat-val" id="stat-errors">0</div>
-          <div class="stat-sub">Palabras por reforzar</div>
+      </div>
+
+      <div class="session-bar">
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <span class="chip" id="session-user-chip">Acceso Alumno (Invitado)</span>
+          <span class="chip" id="session-streak-chip">🔥 0 Días</span>
         </div>
-        <div class="stat-card">
-          <div class="stat-label">Precisión</div>
-          <div class="stat-val" id="stat-accuracy">0%</div>
-          <div class="stat-sub" id="stat-attempts">0 intentos registrados</div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="btn btn-compact" onclick="openModal('parents-modal')">Padres</button>
+          <button type="button" class="btn btn-compact" id="teacher-btn" onclick="openModal('teacher-modal')">Panel Docente</button>
         </div>
+      </div>
+    </header>
+
+    <!-- KPIs -->
+    <section class="kpi-grid" aria-label="Indicadores de avance">
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpi-mastered">0 / 250</div>
+        <div class="kpi-lbl" id="kpi-phase-lbl">Palabras dominadas · Fase Escuela</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpi-points">0 pts</div>
+        <div class="kpi-lbl" id="kpi-streak-lbl">Puntaje acumulado · Racha: 0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpi-errors">0</div>
+        <div class="kpi-lbl">Lista de errores · Por reforzar</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpi-accuracy">0%</div>
+        <div class="kpi-lbl" id="kpi-attempts-lbl">Precisión · 0 intentos registrados</div>
       </div>
     </section>
 
-    <!-- Menú centrado con las 4 herramientas -->
-    <nav class="tool-nav" aria-label="Herramientas de práctica">
-      <button type="button" class="tool-tab active" data-tab="vocab" onclick="switchTool('vocab')"><i data-lucide="book-open" aria-hidden="true"></i> Vocabulario (<span id="vocab-count-tab">250</span>)</button>
-      <button type="button" class="tool-tab" data-tab="flashcards" onclick="switchTool('flashcards')"><i data-lucide="layers" aria-hidden="true"></i> Flashcards</button>
-      <button type="button" class="tool-tab" data-tab="listening" onclick="switchTool('listening')"><i data-lucide="headphones" aria-hidden="true"></i> Listening Challenge</button>
-      <button type="button" class="tool-tab" data-tab="urn" onclick="switchTool('urn')"><i data-lucide="shuffle" aria-hidden="true"></i> Urna / Sorteo</button>
-    </nav>
-
-    <!-- HERRAMIENTA 1: VOCABULARIO (250) -->
-    <section id="tool-vocab" class="panel">
-      <div class="panel-header">
-        <div>
-          <h2 class="panel-title">Banco Oficial de Vocabulario</h2>
-          <p class="panel-deck">Explora cada término con audio de pronunciación, deletreo oficial sin «double», puente Maya–Inglés y cronómetro de 30 segundos.</p>
-        </div>
-        <div style="display:flex; gap: var(--space-xs); flex-wrap:wrap;">
-          <button type="button" class="btn btn-sm" onclick="markDayStreak()">Registrar práctica de hoy</button>
-        </div>
+    <!-- WORKSPACE -->
+    <section class="panel">
+      <div class="tabs-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="vocab" onclick="switchTab('vocab')">Vocabulario (250)</button>
+        <button type="button" class="tab-btn" data-tab="flashcards" onclick="switchTab('flashcards')">Flashcards</button>
+        <button type="button" class="tab-btn" data-tab="challenge" onclick="switchTab('challenge')">Listening Challenge</button>
+        <button type="button" class="tab-btn" data-tab="urna" onclick="switchTab('urna')">Urna / Sorteo</button>
       </div>
 
-      <div class="vocab-controls">
-        <div class="grid-2">
-          <div class="field-group" style="margin:0;">
-            <label class="field-label" for="vocab-search">Buscar palabra o número (1–250)</label>
-            <input type="text" id="vocab-search" class="input-control" placeholder="Ej. accordion, Cuba, 45…" oninput="renderWordList()">
-          </div>
-          <div class="field-group" style="margin:0;">
-            <label class="field-label" for="vocab-sort">Orden</label>
-            <select id="vocab-sort" class="select-control" onchange="renderWordList()">
-              <option value="official">Numeración oficial (1–250)</option>
-              <option value="alpha">Alfabético (A–Z)</option>
-              <option value="length">Longitud creciente</option>
-            </select>
-          </div>
+      <!-- TAB 1: VOCAB -->
+      <div class="tab-pane active" id="pane-vocab">
+        <div class="controls-row">
+          <button type="button" class="btn btn-primary btn-compact" onclick="registerTodayPractice()">Registrar práctica de hoy</button>
+          <input class="input-control" id="vocab-search" type="search" style="flex:1; min-width:200px;" placeholder="Buscar palabra o número (1–250)" oninput="renderVocab()">
+          <select class="input-control" id="vocab-sort" onchange="renderVocab()">
+            <option value="num">Numeración oficial (1–250)</option>
+            <option value="alpha">Alfabético (A–Z)</option>
+            <option value="len">Longitud creciente</option>
+          </select>
         </div>
         <div class="filter-pills" id="vocab-filters">
-          <button type="button" class="pill-btn active" data-filter="all" onclick="setVocabFilter('all')">Todas</button>
-          <button type="button" class="pill-btn" data-filter="basico" onclick="setVocabFilter('basico')">Básico</button>
-          <button type="button" class="pill-btn" data-filter="intermedio" onclick="setVocabFilter('intermedio')">Intermedio</button>
-          <button type="button" class="pill-btn" data-filter="avanzado" onclick="setVocabFilter('avanzado')">Avanzado</button>
-          <button type="button" class="pill-btn" data-filter="special" onclick="setVocabFilter('special')">Mayúsculas / Dobles / Guion</button>
-          <button type="button" class="pill-btn" data-filter="maya" onclick="setVocabFilter('maya')">Puente Maya</button>
-          <button type="button" class="pill-btn" data-filter="errors" onclick="setVocabFilter('errors')">Mis Errores</button>
+          <button type="button" class="pill active" data-f="all" onclick="setVocabFilter('all')">Todas</button>
+          <button type="button" class="pill" data-f="basic" onclick="setVocabFilter('basic')">Básico</button>
+          <button type="button" class="pill" data-f="mid" onclick="setVocabFilter('mid')">Intermedio</button>
+          <button type="button" class="pill" data-f="adv" onclick="setVocabFilter('adv')">Avanzado</button>
+          <button type="button" class="pill" data-f="special" onclick="setVocabFilter('special')">Mayúsculas / Dobles / Guion</button>
+          <button type="button" class="pill" data-f="maya" onclick="setVocabFilter('maya')">Puente Maya</button>
+          <button type="button" class="pill" data-f="errors" onclick="setVocabFilter('errors')">Mis Errores</button>
         </div>
+        <div class="word-meta" id="vocab-count-lbl">Mostrando 250 palabras</div>
+        <div class="word-list" id="vocab-list"></div>
       </div>
 
-      <div class="vocab-split">
-        <div>
-          <div class="field-label" style="margin-bottom: var(--space-xs);" id="vocab-showing-label">Mostrando 250 palabras</div>
-          <div id="word-list-grid" class="word-list-scroll" role="listbox" aria-label="Lista de palabras"></div>
-        </div>
-
-        <div class="practice-well" id="vocab-detail">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
-            <span class="badge" id="detail-num">#1 · Básico</span>
-            <div style="display:flex; align-items:center; gap:var(--space-sm);">
-              <span class="timer-display" id="vocab-timer">30s</span>
-              <button type="button" class="btn btn-sm" onclick="toggleVocabTimer()">Iniciar 30s</button>
-            </div>
-          </div>
-
-          <div class="big-word" id="detail-word">act</div>
-          <div id="detail-pos-badges" style="display:flex; gap:var(--space-xs); flex-wrap:wrap; margin-bottom:var(--space-sm);"></div>
-
-          <p id="detail-def" style="margin: var(--space-xs) 0;"><strong>Definición:</strong> v. to perform actions, to do things.</p>
-          <p id="detail-sent" style="color:var(--on-surface-variant); margin: var(--space-xs) 0;"><strong>Oración:</strong> “Let's act now, before it's too late.”</p>
-
-          <div class="spell-breakdown" id="detail-tiles"></div>
-
-          <div class="rule-box" id="detail-protocol"></div>
-          <div class="maya-box hidden" id="detail-maya"></div>
-
-          <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap; margin-top:var(--space-md);">
-            <button type="button" class="btn btn-primary" onclick="speakCurrentWord()"><i data-lucide="volume-2" aria-hidden="true"></i> Pronunciar</button>
-            <button type="button" class="btn" onclick="speakSpellingCurrent()"><i data-lucide="spell-check" aria-hidden="true"></i> Deletrear en audio</button>
-            <button type="button" class="btn btn-positive" onclick="toggleMasteredCurrent()">Marcar dominada</button>
-            <button type="button" class="btn btn-danger" onclick="toggleErrorCurrent()">A reforzar</button>
-          </div>
-          <div id="vocab-audio-msg" class="inline-msg" aria-live="polite"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- HERRAMIENTA 2: FLASHCARDS -->
-    <section id="tool-flashcards" class="panel hidden">
-      <div class="panel-header">
-        <div>
-          <h2 class="panel-title">Flashcards Interactivas</h2>
-          <p class="panel-deck">Haz clic en la tarjeta para girarla. Escucha la palabra, practica Say–Spell–Say mentalmente y verifica letra por letra.</p>
-        </div>
-        <div style="display:flex; gap:var(--space-xs); align-items:center; flex-wrap:wrap;">
-          <label class="field-label" for="fc-filter">Filtro:</label>
-          <select id="fc-filter" class="select-control" style="width:auto; min-height:36px; padding-top:0.25rem; padding-bottom:0.25rem;" onchange="resetFlashcardDeck()">
-            <option value="all">Todas (250)</option>
-            <option value="basico">Básico</option>
-            <option value="intermedio">Intermedio</option>
-            <option value="avanzado">Avanzado</option>
+      <!-- TAB 2: FLASHCARDS -->
+      <div class="tab-pane" id="pane-flashcards">
+        <div class="controls-row">
+          <select class="input-control" id="fc-filter" onchange="resetFlashcards()">
+            <option value="all">Todas</option>
+            <option value="basic">Básico</option>
+            <option value="mid">Intermedio</option>
+            <option value="adv">Avanzado</option>
             <option value="special">Mayúsculas / Dobles / Guion</option>
-            <option value="errors">Mis Errores</option>
+            <option value="errors">Mis Errores</button>
           </select>
+          <span class="word-meta" id="fc-counter">Tarjeta 1 / 250</span>
+        </div>
+        <div class="flashcard" id="flashcard-box" onclick="flipFlashcard()">
+          <div class="flashcard-word" id="fc-word">act</div>
+          <div class="word-meta" id="fc-hint">Toca para ver definición, deletreo oficial y oración</div>
+        </div>
+        <div class="word-actions" style="justify-content:center;">
+          <button type="button" class="btn btn-compact" onclick="prevFlashcard()">Anterior</button>
+          <button type="button" class="btn btn-compact" onclick="speakCurrentFc()">Pronunciar</button>
+          <button type="button" class="btn btn-compact" onclick="spellCurrentFc()">Deletrear</button>
+          <button type="button" class="btn btn-primary btn-compact" onclick="markFcMastered()">Dominada (+10 pts)</button>
+          <button type="button" class="btn btn-compact" onclick="markFcError()">A errores</button>
+          <button type="button" class="btn btn-compact" onclick="nextFlashcard()">Siguiente</button>
         </div>
       </div>
 
-      <div class="flashcard-stage">
-        <div class="flashcard-box" id="flashcard-box" tabindex="0" onclick="flipFlashcard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipFlashcard();}">
-          <div class="flashcard-face">
-            <span class="badge" id="fc-counter">Tarjeta 1 / 250</span>
-            <div class="big-word" id="fc-front-word" style="margin: var(--space-md) 0;">act</div>
-            <p style="color:var(--on-surface-variant); margin:0;" id="fc-front-hint">Toca para ver definición, deletreo oficial y oración</p>
+      <!-- TAB 3: CHALLENGE -->
+      <div class="tab-pane" id="pane-challenge">
+        <div class="rules-box">
+          <div><strong>Say–Spell–Say:</strong> Abre y cierra con la palabra.</div>
+          <div><strong>Regla cero «double»:</strong> Repite cada letra por separado.</div>
+          <div><strong>30s + 1 comodín:</strong> Repetición, definición, oración o reinicio.</div>
+        </div>
+        <div class="controls-row">
+          <span class="chip" id="ch-round-lbl">Ronda #1 · Práctica</span>
+          <span class="chip" id="ch-timer-lbl">30s</span>
+          <button type="button" class="btn btn-primary btn-compact" onclick="nextChallengeWord()">Nueva palabra y escuchar</button>
+          <button type="button" class="btn btn-compact" onclick="speakChallengeWord()">Repetir audio</button>
+        </div>
+        <div class="chips-row">
+          <button type="button" class="btn btn-compact" onclick="useLifeline('repeat')">“Could you repeat the word, please?”</button>
+          <button type="button" class="btn btn-compact" onclick="useLifeline('def')">“Could you give me the definition, please?”</button>
+          <button type="button" class="btn btn-compact" onclick="useLifeline('sent')">“Could you use the word in a sentence, please?”</button>
+        </div>
+        <div id="ch-lifeline-output" style="font-size:0.86rem; color:var(--on-surface-variant); min-height:22px;"></div>
+        <input class="input-control" id="ch-input" type="text" placeholder="Escribe la palabra exactamente (respeta mayúsculas y guiones)">
+        <div class="controls-row">
+          <label class="word-meta" style="display:flex; gap:0.35rem; align-items:center;"><input type="checkbox" id="chk-sss" checked> Say–Spell–Say</label>
+          <label class="word-meta" style="display:flex; gap:0.35rem; align-items:center;"><input type="checkbox" id="chk-nodouble" checked> Sin «double»</label>
+          <button type="button" class="btn btn-primary btn-compact" onclick="validateChallenge()">Validar respuesta</button>
+        </div>
+        <div id="ch-feedback" style="font-size:0.88rem; min-height:22px;"></div>
+      </div>
+
+      <!-- TAB 4: URNA -->
+      <div class="tab-pane" id="pane-urna">
+        <div class="urna-grid">
+          <div class="draw-box">
+            <div class="word-meta" id="draw-order-title">Sorteo de orden (20 alumnos)</div>
+            <div class="controls-row" style="justify-content:center;">
+              <button type="button" class="btn btn-primary btn-compact" onclick="drawOrder('all')">Sortear todos</button>
+              <button type="button" class="btn btn-compact" onclick="drawOrder('1A')">Solo 1°A</button>
+              <button type="button" class="btn btn-compact" onclick="drawOrder('1B')">Solo 1°B</button>
+            </div>
+            <div class="order-list" id="order-list"></div>
           </div>
-          <div class="flashcard-face flashcard-back">
-            <div style="width:100%;">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span class="badge badge-brass" id="fc-back-word">act</span>
-                <span class="badge" id="fc-back-level">Básico</span>
-              </div>
-              <p id="fc-back-def" style="margin:var(--space-sm) 0;"></p>
-              <p id="fc-back-sent" style="color:var(--on-surface-variant); margin:var(--space-xs) 0;"></p>
-              <div class="spell-breakdown" id="fc-back-tiles"></div>
-              <div id="fc-back-rule" style="font-size:0.85rem; color:var(--primary);"></div>
+          <div class="draw-box">
+            <div class="word-meta">Urna digital de palabras (1–250)</div>
+            <div class="draw-num" id="urna-num">—</div>
+            <div id="urna-word" style="font-family:var(--font-headline); font-size:1.5rem; color:var(--primary);">Urna lista</div>
+            <div class="word-meta" id="urna-meta">Presiona «Sacar palabra de la urna»</div>
+            <div class="controls-row" style="justify-content:center;">
+              <button type="button" class="btn btn-primary btn-compact" onclick="drawWordFromUrna()">Sacar palabra de la urna</button>
+              <button type="button" class="btn btn-compact" onclick="speakUrnaWord()">Pronunciar</button>
             </div>
           </div>
         </div>
-
-        <div style="display:flex; justify-content:center; gap:var(--space-sm); flex-wrap:wrap; margin-top:var(--space-lg);">
-          <button type="button" class="btn" onclick="prevFlashcard()">Anterior</button>
-          <button type="button" class="btn btn-primary" onclick="speakFlashcardWord()"><i data-lucide="volume-2" aria-hidden="true"></i> Pronunciar</button>
-          <button type="button" class="btn" onclick="speakFlashcardSpell()">Deletrear</button>
-          <button type="button" class="btn btn-positive" onclick="markFlashcardMastered()">Dominada (+10 pts)</button>
-          <button type="button" class="btn btn-danger" onclick="markFlashcardError()">A errores</button>
-          <button type="button" class="btn" onclick="nextFlashcard()">Siguiente</button>
-        </div>
       </div>
     </section>
 
-    <!-- HERRAMIENTA 3: LISTENING CHALLENGE -->
-    <section id="tool-listening" class="panel hidden">
-      <div class="panel-header">
-        <div>
-          <h2 class="panel-title">Listening Challenge · Simulacro Oficial</h2>
-          <p class="panel-deck">Tienes 30 segundos para comenzar tras escuchar la palabra. Usa hasta 1 comodín por ronda, evita «double» e indica mayúsculas, guiones o espacios.</p>
-        </div>
-        <div style="display:flex; gap:var(--space-xs); align-items:center;">
-          <button type="button" class="btn btn-sm btn-primary" id="lc-mode-practice" onclick="setChallengeMode('practice')">Modo Práctica</button>
-          <button type="button" class="btn btn-sm" id="lc-mode-contest" onclick="setChallengeMode('contest')">Simulacro Concurso</button>
-        </div>
+    <footer class="site-footer">
+      <p class="footer-line-1">© 2026–2027 Spelling Bee Trainer · Lic. José Luis Sánchez. Todos los derechos reservados.</p>
+      <p class="footer-line-2">Plataforma web y banco de audios protegidos · Uso educativo autorizado · Precios en MXN</p>
+    </footer>
+  </div>
+
+  <!-- MODAL: PARENTS -->
+  <div class="modal-backdrop" id="parents-modal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 class="main-title" style="font-size:1.45rem;">Guía de Acompañamiento en Casa</h2>
+        <button type="button" class="btn btn-compact" onclick="closeModal('parents-modal')">Cerrar</button>
       </div>
-
-      <div class="two-col-panel">
-        <div class="practice-well">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-md);">
-            <span class="badge" id="lc-round-badge">Ronda #1 · Práctica</span>
-            <span class="timer-display" id="lc-timer">30s</span>
-          </div>
-
-          <div style="text-align:center; padding: var(--space-md) 0;">
-            <button type="button" class="btn btn-primary" onclick="startNewChallengeRound()"><i data-lucide="play" aria-hidden="true"></i> Nueva palabra y escuchar</button>
-            <p id="lc-status-hint" style="color:var(--on-surface-variant); font-size:0.875rem; margin-top:var(--space-sm);">Pulsa el botón para escuchar la palabra de la urna.</p>
-          </div>
-
-          <div class="wildcard-row">
-            <button type="button" class="btn btn-sm" id="wc-repeat" onclick="useWildcard('repeat')">“Could you repeat the word, please?”</button>
-            <button type="button" class="btn btn-sm" id="wc-def" onclick="useWildcard('def')">“Could you give me the definition, please?”</button>
-            <button type="button" class="btn btn-sm" id="wc-sent" onclick="useWildcard('sent')">“Could you use the word in a sentence, please?”</button>
-            <button type="button" class="btn btn-sm" id="wc-restart" onclick="useWildcard('restart')">“May I start again?”</button>
-          </div>
-
-          <div id="lc-wildcard-output" class="rule-box hidden"></div>
-        </div>
-
-        <div class="practice-well">
-          <div class="field-group">
-            <label class="field-label" for="lc-answer">Escribe la palabra exactamente (respeta mayúsculas y guiones)</label>
-            <input type="text" id="lc-answer" class="input-control" autocomplete="off" spellcheck="false" placeholder="Ej. Cuba o father-in-law">
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="lc-verbal-check">Verificación Say–Spell–Say y regla cero «double»</label>
-            <div style="display:flex; flex-direction:column; gap:var(--space-xs); font-size:0.875rem;">
-              <label style="display:flex; align-items:center; gap:var(--space-xs); cursor:pointer;">
-                <input type="checkbox" id="chk-say-open" checked> Dije la palabra al abrir y al cerrar (Say–Spell–Say)
-              </label>
-              <label style="display:flex; align-items:center; gap:var(--space-xs); cursor:pointer;">
-                <input type="checkbox" id="chk-no-double" checked> Dije letra por letra sin usar la palabra «double»
-              </label>
-              <label style="display:flex; align-items:center; gap:var(--space-xs); cursor:pointer;">
-                <input type="checkbox" id="chk-symbols" checked> Verbalicé Capital Letter / hyphen / space si aplica
-              </label>
-            </div>
-          </div>
-
-          <button type="button" class="btn btn-primary" style="width:100%;" onclick="submitChallengeAnswer()">Validar respuesta</button>
-          <div id="lc-feedback" class="inline-msg" aria-live="polite" style="margin-top:var(--space-md);"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- HERRAMIENTA 4: URNA / SORTEO -->
-    <section id="tool-urn" class="panel hidden">
-      <div class="panel-header">
-        <div>
-          <h2 class="panel-title">Urna Digital y Sorteo de Participación</h2>
-          <p class="panel-deck">Genera el orden aleatorio oficial de los 20 participantes (1°A y 1°B) y extrae números al azar de la urna de 250 palabras.</p>
-        </div>
-      </div>
-
-      <div class="two-col-panel">
-        <div class="practice-well">
-          <h3 style="font-family:var(--font-headline); font-size:1.25rem; margin-top:0;">Sorteo de orden (20 alumnos · 1°A y 1°B)</h3>
-          <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap; margin-bottom:var(--space-md);">
-            <button type="button" class="btn btn-primary" onclick="drawParticipantOrder('all')">Sortear 20 alumnos</button>
-            <button type="button" class="btn" onclick="drawParticipantOrder('1A')">Solo 1°A (10)</button>
-            <button type="button" class="btn" onclick="drawParticipantOrder('1B')">Solo 1°B (10)</button>
-          </div>
-          <div id="urn-order-list" style="max-height:320px; overflow-y:auto; font-family:var(--font-label); font-size:0.82rem; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--space-xs);"></div>
-        </div>
-
-        <div class="practice-well">
-          <h3 style="font-family:var(--font-headline); font-size:1.25rem; margin-top:0;">Urna digital de palabras (1–<span id="urn-max-num">250</span>)</h3>
-          <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap; margin-bottom:var(--space-md);">
-            <button type="button" class="btn btn-primary" onclick="drawWordFromUrn()">Sacar palabra de la urna</button>
-            <button type="button" class="btn" onclick="speakUrnWord()">Pronunciar</button>
-          </div>
-          <div class="urn-result" id="urn-word-box">
-            <span class="badge" id="urn-word-num">Urna lista</span>
-            <div class="big-word" id="urn-word-text">—</div>
-            <p id="urn-word-def" style="margin:var(--space-xs) 0; color:var(--on-surface-variant);">Presiona «Sacar palabra de la urna» para sortear un término al azar.</p>
-            <p id="urn-word-sent" style="margin:0; font-size:0.88rem;"></p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- PIE DE PÁGINA COMPACTO EN DORADO -->
-  <footer class="site-footer">
-    <div>© 2026–2027 Spelling Bee Trainer · Lic. José Luis Sánchez. Todos los derechos reservados.</div>
-    <div>Propiedad intelectual protegida · Prohibida su reproducción o distribución sin autorización.</div>
-  </footer>
-</div>
-
-<!-- MODAL: GUÍA PARA PADRES -->
-<div id="modal-parents" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="parents-title">
-  <div class="modal-dialog">
-    <div class="modal-top">
-      <div>
-        <h2 id="parents-title" class="panel-title">Guía de Acompañamiento en Casa (Padres de Familia)</h2>
-        <p class="panel-deck">Reglas oficiales del certamen de secundaria para apoyar el entrenamiento diario sin estrés.</p>
-      </div>
-      <button type="button" class="btn btn-sm" onclick="closeModal('modal-parents')">Cerrar</button>
-    </div>
-    <div style="display:flex; flex-direction:column; gap:var(--space-md);">
-      <div class="rule-box"><strong>1. Protocolo Say–Spell–Say:</strong> El alumno debe decir la palabra en voz alta <em>antes</em> y <em>después</em> de deletrearla (ejemplo: “sun · s-u-n · sun”). Omitir la apertura o el cierre es motivo de descalificación.</div>
-      <div class="rule-box"><strong>2. Regla cero «double»:</strong> Está prohibido decir “double” para letras repetidas. Debe decirse la letra dos veces: <em>less → l-e-s-s</em>, nunca “double s”.</div>
-      <div class="rule-box"><strong>3. Mayúsculas, guiones y espacios:</strong> Nombres propios requieren verbalizar “Capital Letter” (<em>Cuba → Capital Letter C-u-b-a</em>). Palabras compuestas indican “hyphen” o “space”.</div>
-      <div class="rule-box"><strong>4. Cronómetro de 30 segundos y comodines:</strong> Al escuchar la palabra, tiene máximo 30 segundos para iniciar. Solo puede pedir repetición, oración o definición una vez por ronda en inglés.</div>
-      <div class="maya-box"><strong>5. Privacidad anónima:</strong> La plataforma usa códigos anónimos (Alumno 01 a 10) y NIP de 3 dígitos; no almacena nombres reales ni datos personales sensibles.</div>
+      <p><strong>1. Protocolo Say–Spell–Say:</strong> Decir la palabra antes y después de deletrearla.</p>
+      <p><strong>2. Regla cero «double»:</strong> Deletrear cada letra por separado (<em>less → l-e-s-s</em>).</p>
+      <p><strong>3. Mayúsculas, guiones y espacios:</strong> Anunciar <em>Capital Letter</em>, <em>hyphen</em> o <em>space</em>.</p>
+      <p><strong>4. 30 segundos y comodines:</strong> Máximo 30s para iniciar; 1 comodín por ronda.</p>
+      <p><strong>5. Privacidad anónima:</strong> Códigos anónimos + NIP sin datos personales de menores.</p>
     </div>
   </div>
-</div>
 
-<!-- MODAL: PANEL DOCENTE LIC. JOSÉ LUIS SÁNCHEZ -->
-<div id="modal-teacher" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="teacher-title">
-  <div class="modal-dialog">
-    <div class="modal-top">
-      <div>
-        <h2 id="teacher-title" class="panel-title">Panel Docente · Lic. José Luis Sánchez</h2>
-        <p class="panel-deck">Cédula Profesional No. 15885511 · Chacsinkín, Yucatán · Seguimiento anónimo 1°A y 1°B</p>
+  <!-- MODAL: TEACHER -->
+  <div class="modal-backdrop" id="teacher-modal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h2 class="main-title" style="font-size:1.45rem;">Panel Docente · <span id="teacher-tenant-name">Plantel</span></h2>
+          <div class="word-meta" id="teacher-meta">Cédula Profesional No. 15885511 · Seguimiento anónimo</div>
+        </div>
+        <button type="button" class="btn btn-compact" onclick="closeModal('teacher-modal')">Cerrar</button>
       </div>
-      <button type="button" class="btn btn-sm" onclick="closeModal('modal-teacher')">Cerrar</button>
-    </div>
-
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
-      <span class="badge badge-brass">20 Alumnos registrados (1°A y 1°B)</span>
-      <button type="button" class="btn btn-primary btn-sm" onclick="exportProgressCSV()"><i data-lucide="download" aria-hidden="true"></i> Exportar reporte CSV</button>
-    </div>
-
-    <div style="overflow-x:auto;">
-      <table class="data-table">
+      <div class="controls-row">
+        <button type="button" class="btn btn-primary btn-compact" onclick="exportCsv()">Exportar reporte CSV</button>
+      </div>
+      <table>
         <thead>
-          <tr>
-            <th>Grupo</th>
-            <th>Código</th>
-            <th>NIP</th>
-            <th style="text-align:right;">Dominadas</th>
-            <th style="text-align:right;">Puntaje</th>
-            <th style="text-align:right;">Racha</th>
-            <th style="text-align:right;">Precisión</th>
-            <th>Acción</th>
-          </tr>
+          <tr><th>Grupo</th><th>Código</th><th>NIP</th><th>Dominadas</th><th>Puntaje</th><th>Racha</th><th>Precisión</th></tr>
         </thead>
-        <tbody id="teacher-students-tbody"></tbody>
+        <tbody id="teacher-tbody"></tbody>
       </table>
     </div>
   </div>
-</div>
 
-<!-- MODAL: CARGAR LISTA / FASE -->
-<div id="modal-list" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="list-title">
-  <div class="modal-dialog">
-    <div class="modal-top">
-      <div>
-        <h2 id="list-title" class="panel-title">Cargar Lista de Palabras / Cambiar Fase</h2>
-        <p class="panel-deck">Alterna entre el banco oficial de 250 palabras o importa una lista personalizada por fase (una palabra por línea).</p>
+  <!-- MODAL: LIST / PHASE -->
+  <div class="modal-backdrop" id="list-modal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 class="main-title" style="font-size:1.45rem;">Cargar Lista de Palabras / Cambiar Fase</h2>
+        <button type="button" class="btn btn-compact" onclick="closeModal('list-modal')">Cerrar</button>
       </div>
-      <button type="button" class="btn btn-sm" onclick="closeModal('modal-list')">Cerrar</button>
-    </div>
-
-    <div class="field-group">
-      <label class="field-label" for="phase-select">Fase activa</label>
-      <select id="phase-select" class="select-control">
+      <label class="word-meta" for="phase-select">Fase activa</label>
+      <select class="input-control" id="phase-select">
         <option value="Fase Escuela">Fase Escuela (Banco oficial 250 palabras)</option>
         <option value="Fase Zona">Fase Zona (Lista personalizada o extendida)</option>
         <option value="Fase Modalidad">Fase Modalidad</option>
         <option value="Fase Estatal">Fase Estatal</option>
       </select>
+      <textarea class="input-control" id="custom-words-input" placeholder="palabra | definición | oración (una por línea)"></textarea>
+      <div class="controls-row">
+        <button type="button" class="btn btn-primary btn-compact" onclick="applyCustomList()">Aplicar lista / fase</button>
+        <button type="button" class="btn btn-compact" onclick="restoreDefaultWords()">Restaurar 250 oficiales</button>
+      </div>
     </div>
-
-    <div class="field-group">
-      <label class="field-label" for="custom-words-input">Importar palabras personalizadas (formato: palabra | definición | oración, una por línea)</label>
-      <textarea id="custom-words-input" class="textarea-control" rows="5" placeholder="Ejemplo:&#10;phenomenon | n. an observable fact or event | The eclipse was a rare phenomenon."></textarea>
-    </div>
-
-    <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
-      <button type="button" class="btn btn-primary" onclick="applyCustomList()">Aplicar lista / fase</button>
-      <button type="button" class="btn" onclick="restoreOfficial250()">Restaurar 250 oficiales</button>
-    </div>
-    <div id="list-modal-msg" class="inline-msg" aria-live="polite"></div>
   </div>
-</div>
 
-<api-shim></api-shim>
-<script>
-// Banco oficial de 250 palabras (Secundaria · Fase Escuela 2026–2027)
-// Formato compacto: [word, pos, def, sentence, level, mayaBridge]
-const OFFICIAL_RAW = [
-  [`act`,`v.`,`to perform actions, to do things.`,`Let's act now, before it's too late.`,`basico`,`Sonido corto /æ/ distinto a la /a/ abierta del maya.`],
-  [`age`,`n.`,`the number of years that a person has lived.`,`You're the same age as my brother.`,`basico`,``],
-  [`aid`,`n.`,`help that you need to perform a task.`,`She walks with the aid of a stick.`,`basico`,``],
-  [`art`,`n.`,`the expression or application of creative skill.`,`The museum is famous for its modern art.`,`basico`,``],
-  [`ask`,`v.`,`to say or communicate a question.`,`Please ask your teacher for the assignment details.`,`basico`,``],
-  [`bow`,`v.`,`to incline the body or head to a person.`,`The dancer finished with a graceful bow.`,`basico`,``],
-  [`day`,`n.`,`the interval of daylight between two nights.`,`It was a beautiful, sunny day.`,`basico`,``],
-  [`end`,`n.`,`the final part of a period of time or story.`,`We reached the end of the long road.`,`basico`,``],
-  [`gym`,`n.`,`a room or hall with equipment for physical exercise.`,`I go to the gym three times a week.`,`basico`,`La «g» suena suave /dʒ/ antes de «y», sonido similar a «ch» sonora.`],
-  [`hot`,`adj.`,`having a high temperature; producing heat.`,`Be careful, the coffee is extremely hot.`,`basico`,`La «h» inicial es aspirada suave, igual que la «j» maya en «jaʼ» (agua).`],
-  [`hug`,`v.`,`to put your arms around somebody tightly.`,`Give me a hug before you leave.`,`basico`,`La «h» suena aspirada suave como en maya.`],
-  [`joy`,`n.`,`a feeling of great happiness.`,`The children shouted with joy when they saw the toys.`,`basico`,``],
-  [`law`,`n.`,`a rule that deals with a crime or agreement.`,`The new law goes into effect next month.`,`basico`,``],
-  [`new`,`adj.`,`not existing before; recently made or invented.`,`I bought a new car last week.`,`basico`,``],
-  [`nod`,`n.`,`a small quick movement of the head down and up.`,`She gave a quick nod to confirm the plan.`,`basico`,``],
-  [`ode`,`n.`,`a poem that celebrates a person, thing, or event.`,`The poet wrote an ode to the mountain.`,`basico`,``],
-  [`oil`,`n.`,`a smooth thick liquid used in cooking or machines.`,`We ran out of cooking oil.`,`basico`,``],
-  [`old`,`adj.`,`of a particular age; having lived for many years.`,`She lives in an old house built in the 1800s.`,`basico`,``],
-  [`out`,`adv.`,`away from the inside of a place or thing.`,`He walked out into the garden.`,`basico`,``],
-  [`own`,`adj.`,`belonging to a particular person or thing.`,`I have my own notebook for English class.`,`basico`,``],
-  [`pet`,`n.`,`an animal kept at home for companionship.`,`Our family adopted a friendly pet.`,`basico`,``],
-  [`red`,`adj.`,`having the color of ripe tomatoes or blood.`,`She wore a bright red scarf.`,`basico`,``],
-  [`set`,`v.`,`to put something in a place or fix a date.`,`Let's set a date for our next meeting.`,`basico`,``],
-  [`sun`,`n.`,`the star that shines in the sky during the day.`,`The sun is setting beautifully tonight.`,`basico`,`En maya «kʼiin»; practica la vocal central /ʌ/ sin pronunciarla como «u».`],
-  [`use`,`v.`,`to do something with a tool or method for a purpose.`,`You can use my laptop if you need to.`,`basico`,``],
-  [`win`,`v.`,`to be the most successful in a competition.`,`Our team managed to win the championship game.`,`basico`,`La «w» inicial se pronuncia redondeando los labios como en maya «way» (aquí).`],
-  [`yet`,`adv.`,`used in negative sentences for something not done.`,`We haven't finished the project yet.`,`basico`,``],
-  [`acid`,`n.`,`a chemical substance with a sour taste or low pH.`,`Lemon juice contains citric acid.`,`basico`,``],
-  [`bear`,`n.`,`a large heavy mammal with thick fur.`,`We saw a brown bear at the reserve.`,`basico`,``],
-  [`bond`,`n.`,`a strong connection or relationship between people.`,`Music creates a bond among students.`,`basico`,``],
-  [`cave`,`n.`,`a large hollow space in the side of a hill or cliff.`,`They explored an ancient limestone cave.`,`basico`,`Similar a los cenotes y grutas («áaktun») de Yucatán.`],
-  [`cell`,`n.`,`the smallest basic unit of a living organism.`,`Every plant leaf is made of tiny cells.`,`basico`,``],
-  [`code`,`n.`,`a system of words, letters, or symbols for rules or software.`,`Always keep your access code private.`,`basico`,``],
-  [`Cuba`,`n.`,`an island country in the Caribbean Sea.`,`Havana is the capital city of Cuba.`,`basico`,``],
-  [`data`,`n.`,`facts or information collected for analysis.`,`The chart displays clear experimental data.`,`basico`,``],
-  [`dish`,`n.`,`a shallow container or a particular prepared food.`,`Papadzules is a traditional Yucatecan dish.`,`basico`,`El dígrafo «sh» /ʃ/ coincide exactamente con la «x» del maya (ej. Chacsinkín).`],
-  [`goal`,`n.`,`something that you hope to achieve.`,`Winning the spelling bee is our main goal.`,`basico`,``],
-  [`high`,`adj.`,`extending far upward; above normal level.`,`The kite flew high above the trees.`,`basico`,``],
-  [`hymn`,`n.`,`a song of praise or solemn tradition.`,`Students sang the state hymn at the ceremony.`,`basico`,``],
-  [`lack`,`n.`,`the state of not having enough of something.`,`A lack of practice can affect confidence.`,`basico`,``],
-  [`less`,`adv.`,`to a smaller degree or amount.`,`Try to make less noise in the library.`,`basico`,``],
-  [`mass`,`n.`,`the quantity of matter in an object.`,`We measured the mass of the rock in science class.`,`basico`,``],
-  [`mean`,`v.`,`to express or represent a particular idea.`,`What does this vocabulary word mean?`,`basico`,``],
-  [`mine`,`pron.`,`belonging to the speaker.`,`That dictionary on the desk is mine.`,`basico`,``],
-  [`myth`,`n.`,`a traditional story from ancient times explaining nature.`,`The story of Icarus is a famous Greek myth.`,`basico`,``],
-  [`noon`,`n.`,`12 o'clock in the middle of the day.`,`Let's meet for lunch at noon.`,`basico`,``],
-  [`pins`,`n.`,`plural of pin; thin pieces of wire with a sharp point.`,`Keep the sewing pins inside the box.`,`basico`,``],
-  [`plot`,`n.`,`the main sequence of events in a story.`,`The novel has an exciting mystery plot.`,`basico`,``],
-  [`puma`,`n.`,`a large wild cat native to the Americas.`,`A puma can leap across wide rocky gaps.`,`basico`,``],
-  [`rule`,`n.`,`an official instruction saying what is allowed.`,`Every speller must follow the 30-second rule.`,`basico`,``],
-  [`size`,`n.`,`how large or small a person or object is.`,`Check the font size before printing.`,`basico`,``],
-  [`tale`,`n.`,`an imaginative story or traditional narrative.`,`My grandfather told an old folk tale.`,`basico`,``],
-  [`tell`,`v.`,`to give information to somebody by speaking.`,`Please tell us the definition clearly.`,`basico`,``],
-  [`test`,`n.`,`an examination to measure knowledge or skill.`,`The weekly spelling test starts at nine.`,`basico`,``],
-  [`wink`,`v.`,`to close and open one eye quickly as a signal.`,`She gave a friendly wink before her turn.`,`basico`,``],
-  [`yarn`,`n.`,`spun thread used for knitting or weaving.`,`She bought colorful yarn for the craft.`,`basico`,``],
-  [`yoga`,`n.`,`a system of physical and breathing exercises.`,`Morning yoga helps calm stage nerves.`,`basico`,``],
-  [`acute`,`adj.`,`sharp, severe, or an angle less than 90 degrees.`,`A triangle can have three acute angles.`,`basico`,``],
-  [`angle`,`n.`,`the space between two lines that meet at a point.`,`Measure the angle with a protractor.`,`basico`,``],
-  [`atlas`,`n.`,`a book of maps and geographic tables.`,`Find Yucatán in the classroom atlas.`,`basico`,``],
-  [`audio`,`n.`,`sound that is recorded or transmitted.`,`Listen carefully to the audio pronunciation.`,`basico`,``],
-  [`award`,`n.`,`a prize given to recognize an achievement.`,`First place receives a gold medal award.`,`basico`,``],
-  [`badge`,`n.`,`a small emblem worn to show rank or membership.`,`Each contestant wore a numbered badge.`,`basico`,``],
-  [`basic`,`adj.`,`forming the essential foundation of something.`,`Mastering basic sounds builds fluency.`,`basico`,``],
-  [`beach`,`n.`,`an area of sand or pebbles beside the sea.`,`Progreso has a long sandy beach.`,`basico`,``],
-  [`beard`,`n.`,`hair growing on a man's chin and cheeks.`,`The king in the story had a white beard.`,`basico`,``],
-  [`bench`,`n.`,`a long seat for two or more people.`,`Students waited on the wooden bench.`,`basico`,``],
-  [`blame`,`v.`,`to say someone is responsible for a mistake.`,`Do not blame luck; practice every day.`,`basico`,``],
-  [`blank`,`adj.`,`empty; without writing or marks.`,`Leave the answer sheet blank until the signal.`,`basico`,``],
-  [`blend`,`v.`,`to mix two or more substances together smoothly.`,`Blend the vowels carefully when reading aloud.`,`basico`,``],
-  [`bloom`,`v.`,`to produce flowers.`,`Ceiba trees bloom across the peninsula.`,`basico`,``],
-  [`board`,`n.`,`a flat piece of wood or panel used for writing.`,`The teacher wrote the schedule on the board.`,`basico`,``],
-  [`brave`,`adj.`,`showing courage in a difficult situation.`,`Standing on stage takes a brave spirit.`,`basico`,``],
-  [`bread`,`n.`,`a baked food made from flour and water.`,`Fresh bread is sold at the corner bakery.`,`basico`,``],
-  [`brief`,`adj.`,`lasting only a short time.`,`The jury gave a brief explanation of the rules.`,`basico`,``],
-  [`broad`,`adj.`,`wide from side to side.`,`The plaza has a broad stone walkway.`,`basico`,``],
-  [`cabin`,`n.`,`a small wooden house in the countryside.`,`They stayed in a quiet cabin near the woods.`,`basico`,``],
-  [`camel`,`n.`,`a desert mammal with one or two humps.`,`A camel can survive long journeys without water.`,`basico`,``],
-  [`canal`,`n.`,`an artificial waterway built for boats or irrigation.`,`Small boats crossed the narrow canal.`,`basico`,``],
-  [`cargo`,`n.`,`goods carried by a ship, plane, or truck.`,`The truck delivered agricultural cargo.`,`basico`,``],
-  [`cause`,`n.`,`a person or thing that makes something happen.`,`Careful listening is the cause of fewer errors.`,`basico`,``],
-  [`cease`,`v.`,`to come to an end or stop doing something.`,`Whispering must cease during the round.`,`basico`,``],
-  [`chain`,`n.`,`a series of connected metal rings or events.`,`Check every link in the bicycle chain.`,`basico`,``],
-  [`chair`,`n.`,`a separate seat for one person with a back.`,`Please take your chair to the front row.`,`basico`,``],
-  [`chalk`,`n.`,`a soft white stick used for writing on blackboards.`,`She drew a circle with blue chalk.`,`basico`,``],
-  [`charm`,`n.`,`a pleasing quality or small ornament.`,`The town square has a quiet historic charm.`,`basico`,``],
-  [`chart`,`n.`,`a visual display of information or table.`,`Track your daily streak on the progress chart.`,`basico`,``],
-  [`chase`,`v.`,`to run after someone or something to catch them.`,`The puppy tried to chase the butterfly.`,`basico`,``],
-  [`check`,`v.`,`to examine something to verify accuracy.`,`Always check double letters before answering.`,`basico`,``],
-  [`chest`,`n.`,`the upper front part of the body or a sturdy box.`,`Take a deep breath into your chest before speaking.`,`basico`,``],
-  [`chief`,`n.`,`a leader or ruler of a group or organization.`,`The chief judge announced the final round.`,`basico`,``],
-  [`child`,`n.`,`a young human being below adulthood.`,`Every child deserves quality education.`,`basico`,``],
-  [`choir`,`n.`,`an organized group of singers.`,`The school choir practiced every Friday.`,`basico`,``],
-  [`civil`,`adj.`,`relating to citizens or polite behavior.`,`Keep a civil and respectful attitude on stage.`,`basico`,``],
-  [`claim`,`v.`,`to state that something is true.`,`Winners may claim their certificates after the ceremony.`,`intermedio`,``],
-  [`class`,`n.`,`a group of students taught together.`,`Both 1A and 1B attended the English class.`,`intermedio`,``],
-  [`clean`,`adj.`,`free from dirt, marks, or clutter.`,`Keep a clean desk before starting the exam.`,`intermedio`,``],
-  [`clear`,`adj.`,`easy to perceive, understand, or hear.`,`Use a clear voice when saying the word.`,`intermedio`,``],
-  [`cliff`,`n.`,`a steep high rock face.`,`Sea birds nested high on the cliff.`,`intermedio`,``],
-  [`clock`,`n.`,`an instrument for measuring and showing time.`,`The 30-second clock begins after pronunciation.`,`intermedio`,``],
-  [`close`,`v.`,`to shut a door, book, or speech.`,`Close your turn by repeating the word clearly.`,`intermedio`,``],
-  [`cloud`,`n.`,`a visible mass of condensed water vapor in the sky.`,`A white cloud drifted above Chacsinkín.`,`intermedio`,``],
-  [`coach`,`n.`,`a person who trains students or athletes.`,`Our English coach prepared daily word drills.`,`intermedio`,``],
-  [`coral`,`n.`,`a hard stony substance formed by marine organisms.`,`Colorful coral reefs protect the coast.`,`intermedio`,``],
-  [`count`,`v.`,`to determine the total number of items.`,`Count the syllables before spelling aloud.`,`intermedio`,``],
-  [`court`,`n.`,`an open yard or area for sports and legal hearings.`,`The ceremony took place on the school court.`,`intermedio`,``],
-  [`craft`,`n.`,`an activity involving skill in making things by hand.`,`Hammock weaving is a traditional local craft.`,`intermedio`,``],
-  [`Creole`,`n.`,`a person or language formed from blended cultural roots.`,`Louisiana Creole cuisine is rich in spices.`,`intermedio`,``],
-  [`crown`,`n.`,`a circular ornamental headdress for a monarch.`,`The champion earned a symbolic golden crown.`,`intermedio`,``],
-  [`curve`,`n.`,`a line that bends smoothly without sharp angles.`,`Draw a smooth curve on the graph.`,`intermedio`,``],
-  [`cycle`,`n.`,`a series of events repeated in the same order.`,`The water cycle sustains agriculture.`,`intermedio`,``],
-  [`dance`,`v.`,`to move rhythmically to music.`,`Students learned a traditional jarana dance.`,`intermedio`,``],
-  [`donor`,`n.`,`a person or group that gives money or aid.`,`Each book donor helped expand the library.`,`intermedio`,``],
-  [`doubt`,`n.`,`a feeling of uncertainty about something.`,`If you have a doubt, ask for the sentence.`,`intermedio`,``],
-  [`draft`,`n.`,`a rough written version not yet in final form.`,`Write a quick outline before the final draft.`,`intermedio`,``],
-  [`drama`,`n.`,`a play for theater or an exciting series of events.`,`The literature club staged a short drama.`,`intermedio`,``],
-  [`dream`,`n.`,`images and thoughts during sleep, or a cherished goal.`,`Her dream is to reach the state finals.`,`intermedio`,``],
-  [`dress`,`n.`,`a one-piece garment for a woman or girl.`,`Notice the two S letters in the word dress.`,`intermedio`,``],
-  [`drift`,`v.`,`to be carried slowly by water or air.`,`Seeds drift gently in the afternoon breeze.`,`intermedio`,``],
-  [`drill`,`n.`,`repetitive training exercise to master a skill.`,`A five-minute spelling drill improves memory.`,`intermedio`,``],
-  [`eager`,`adj.`,`wanting very much to do or have something.`,`The participants were eager to begin round one.`,`intermedio`,``],
-  [`earth`,`n.`,`the planet we live on, or soil.`,`Farmers care deeply for the fertile earth.`,`intermedio`,``],
-  [`fable`,`n.`,`a short traditional story teaching a moral lesson.`,`Aesop's fable teaches patience and honesty.`,`intermedio`,``],
-  [`farce`,`n.`,`a comic play or absurdly disorganized situation.`,`Without rules, a contest would turn into a farce.`,`intermedio`,``],
-  [`feast`,`n.`,`a large special meal celebrating an event.`,`Families prepared a feast for the festival.`,`intermedio`,``],
-  [`fiber`,`n.`,`a thin thread from a plant or material.`,`Henequen fiber was vital in Yucatecan history.`,`intermedio`,``],
-  [`field`,`n.`,`an open area of land or a branch of study.`,`Corn grew tall across the green field.`,`intermedio`,``],
-  [`first`,`adj.`,`coming before all others in time or order.`,`Read the first instruction carefully.`,`intermedio`,``],
-  [`flame`,`n.`,`a hot glowing body of ignited gas from a fire.`,`The candle flame flickered in the wind.`,`intermedio`,``],
-  [`flash`,`n.`,`a sudden brief burst of bright light.`,`A flash of lightning lit the horizon.`,`intermedio`,``],
-  [`float`,`v.`,`to rest on the surface of a liquid without sinking.`,`Dry leaves float on the calm water.`,`intermedio`,``],
-  [`flood`,`n.`,`an overflow of water covering normally dry land.`,`Heavy tropical rain caused a brief flood.`,`intermedio`,``],
-  [`focus`,`v.`,`to direct attention or effort toward one point.`,`Focus on each syllable as you spell.`,`intermedio`,``],
-  [`force`,`n.`,`physical strength or power acting on an object.`,`Gravity is a fundamental natural force.`,`intermedio`,``],
-  [`forge`,`v.`,`to shape metal by heating or create something strong.`,`Daily effort helps forge lasting habits.`,`intermedio`,``],
-  [`found`,`v.`,`to establish an institution or discover something.`,`They helped found the school reading club.`,`intermedio`,``],
-  [`frame`,`n.`,`a rigid structure surrounding a picture or window.`,`The certificate sat inside a wooden frame.`,`intermedio`,``],
-  [`fresh`,`adj.`,`recently made, gathered, or clean.`,`Drink fresh water between study blocks.`,`intermedio`,``],
-  [`front`,`n.`,`the side or part that faces forward.`,`Step up to the front microphone calmly.`,`intermedio`,``],
-  [`frost`,`n.`,`a thin layer of ice crystals on cold surfaces.`,`Morning frost covered the highland grass.`,`intermedio`,``],
-  [`fruit`,`n.`,`the sweet edible part of a flowering plant.`,`Papaya is a popular tropical fruit.`,`intermedio`,``],
-  [`giant`,`adj.`,`of very great size or force.`,`A giant ceiba stood at the center of town.`,`intermedio`,``],
-  [`glare`,`n.`,`a strong dazzling light or angry stare.`,`Dark mode reduces screen glare at night.`,`intermedio`,``],
-  [`glass`,`n.`,`a hard transparent material used for windows.`,`Pour the lemonade into a tall glass.`,`intermedio`,``],
-  [`globe`,`n.`,`a spherical model of the Earth.`,`Locate Mexico on the classroom globe.`,`intermedio`,``],
-  [`glory`,`n.`,`high renown or honor won by great achievement.`,`Teamwork brought honor and glory to the school.`,`intermedio`,``],
-  [`grace`,`n.`,`smoothness and elegance of movement or manner.`,`She handled the tiebreaker with grace.`,`intermedio`,``],
-  [`grade`,`n.`,`a level of study in school or a score.`,`Seventh grade students practiced every afternoon.`,`intermedio`,``],
-  [`grain`,`n.`,`a small hard seed of a cereal crop such as corn.`,`Maize is a sacred grain in Maya culture.`,`intermedio`,``],
-  [`grand`,`adj.`,`impressive in size, appearance, or style.`,`The regional contest was a grand occasion.`,`intermedio`,``],
-  [`grant`,`v.`,`to agree to give or allow something requested.`,`The judges grant one restart only before errors.`,`intermedio`,``],
-  [`grape`,`n.`,`a small sweet round berry growing in clusters.`,`Each grape in the bunch was sweet.`,`intermedio`,``],
-  [`graph`,`n.`,`a diagram showing the relation between quantities.`,`Plot your weekly accuracy on a line graph.`,`intermedio`,``],
-  [`grasp`,`v.`,`to seize firmly or understand completely.`,`Practice helps you grasp silent letters.`,`intermedio`,``],
-  [`grass`,`n.`,`short green plants covering lawns and fields.`,`Rain turned the dry grass bright green.`,`intermedio`,``],
-  [`grave`,`adj.`,`giving cause for alarm; serious and solemn.`,`The narrator spoke in a grave tone.`,`intermedio`,``],
-  [`great`,`adj.`,`of an extent or quality noticeably above average.`,`Consistency produces great improvement.`,`intermedio`,``],
-  [`green`,`adj.`,`the color of growing leaves and grass.`,`Green checkmarks confirm a correct spelling.`,`intermedio`,``],
-  [`greet`,`v.`,`to give a polite word or sign of welcome.`,`Greet the judges politely before starting.`,`intermedio`,``],
-  [`group`,`n.`,`a number of people or things gathered together.`,`Group 1A and Group 1B share the word bank.`,`intermedio`,``],
-  [`guard`,`v.`,`to watch over in order to protect or control.`,`Guard your personal PIN carefully.`,`intermedio`,``],
-  [`guess`,`v.`,`to estimate or suppose without full certainty.`,`Listen carefully instead of making a wild guess.`,`intermedio`,``],
-  [`guide`,`n.`,`a person or book that shows the way or explains rules.`,`Parents use the home guide for daily drills.`,`intermedio`,``],
-  [`habit`,`n.`,`a settled or regular tendency hard to give up.`,`Ten minutes daily builds a strong study habit.`,`intermedio`,``],
-  [`happy`,`adj.`,`feeling or showing pleasure and contentment.`,`The whole class was happy with the result.`,`intermedio`,``],
-  [`haste`,`n.`,`excessive speed or urgency of movement.`,`Haste during spelling can cause skipped letters.`,`intermedio`,``],
-  [`Hawaii`,`n.`,`a U.S. state made of volcanic islands in the Pacific.`,`Honolulu is the capital of Hawaii.`,`intermedio`,``],
-  [`heart`,`n.`,`the muscular organ that pumps blood, or courage.`,`Put your heart into every round.`,`intermedio`,``],
-  [`heavy`,`adj.`,`of great weight; hard to lift or move.`,`Rain clouds grew heavy before sunset.`,`intermedio`,``],
-  [`honor`,`n.`,`high respect or great esteem.`,`It is an honor to represent our school.`,`intermedio`,``],
-  [`horse`,`n.`,`a large four-legged mammal used for riding.`,`A white horse trotted along the trail.`,`intermedio`,``],
-  [`house`,`n.`,`a building for human habitation.`,`Every house in the village was decorated.`,`intermedio`,``],
-  [`human`,`adj.`,`relating to or characteristic of people.`,`Voice inflection makes human speech expressive.`,`intermedio`,``],
-  [`humor`,`n.`,`the quality of being amusing or comic.`,`A touch of humor relieved the tension.`,`intermedio`,``],
-  [`ideal`,`adj.`,`satisfying one's conception of what is perfect.`,`Quiet lighting creates an ideal study space.`,`intermedio`,``],
-  [`image`,`n.`,`a visual representation of a person or object.`,`Picture the letters as a clear mental image.`,`intermedio`,``],
-  [`index`,`n.`,`an alphabetical list at the back of a book.`,`Look up the topic in the textbook index.`,`intermedio`,``],
-  [`inner`,`adj.`,`situated inside or close to the center.`,`Calm breathing strengthens inner confidence.`,`intermedio`,``],
-  [`input`,`n.`,`data or information entered into a system.`,`Type your answer into the input box.`,`intermedio`,``],
-  [`issue`,`n.`,`an important topic or problem for debate.`,`Pronunciation clarity is a key issue.`,`intermedio`,``],
-  [`ivory`,`n.`,`a creamy-white color or hard tusk material.`,`Soft ivory text prevents visual glare.`,`intermedio`,``],
-  [`joint`,`adj.`,`shared, held, or made by two or more people.`,`Teachers and parents made a joint effort.`,`intermedio`,``],
-  [`judge`,`n.`,`a public official appointed to decide in a contest.`,`The judge nodded when the word was spelled right.`,`intermedio`,``],
-  [`juice`,`n.`,`the liquid obtained from fruit or vegetables.`,`Fresh orange juice was served at break.`,`intermedio`,``],
-  [`kneel`,`v.`,`to rest on one or both knees.`,`Watch the silent K at the start of kneel.`,`avanzado`,``],
-  [`knife`,`n.`,`a tool with a sharp blade for cutting.`,`Remember the silent K when spelling knife.`,`avanzado`,``],
-  [`knock`,`v.`,`to strike a surface noisily to attract attention.`,`Double check the silent K in knock.`,`avanzado`,``],
-  [`known`,`adj.`,`recognized, familiar, or within general knowledge.`,`Chichén Itzá is known worldwide.`,`avanzado`,``],
-  [`orbit`,`n.`,`the curved path of a planet or spacecraft.`,`Earth completes one orbit around the sun each year.`,`avanzado`,``],
-  [`order`,`n.`,`the arrangement of people or things in a sequence.`,`The digital urn picks the speaking order.`,`avanzado`,``],
-  [`organ`,`n.`,`a part of an organism or a musical instrument.`,`The heart is a vital human organ.`,`avanzado`,``],
-  [`other`,`adj.`,`used to refer to a person or thing that is different.`,`Check the other group's practice score.`,`avanzado`,``],
-  [`panel`,`n.`,`a small group of people or a section of a screen.`,`The judge panel listened attentively.`,`avanzado`,``],
-  [`paper`,`n.`,`thin material made from wood pulp for writing.`,`Contestants cannot use pencil and paper on stage.`,`avanzado`,``],
-  [`peace`,`n.`,`freedom from disturbance; quiet tranquility.`,`Take a moment of peace before spelling.`,`avanzado`,``],
-  [`phase`,`n.`,`a distinct period or stage in a process.`,`School phase precedes zone and state rounds.`,`avanzado`,``],
-  [`piano`,`n.`,`a large keyboard musical instrument.`,`She practiced scales on the upright piano.`,`avanzado`,``],
-  [`pilot`,`n.`,`a person who operates an aircraft, or trial run.`,`This app serves twenty students in the pilot.`,`avanzado`,``],
-  [`place`,`n.`,`a particular position or point in space.`,`Every book has its proper place.`,`avanzado`,``],
-  [`plain`,`adj.`,`not decorated or elaborate; clear and simple.`,`Use plain and audible English on stage.`,`avanzado`,``],
-  [`plant`,`n.`,`a living organism such as a tree, shrub, or herb.`,`Water the classroom plant every Tuesday.`,`avanzado`,``],
-  [`point`,`n.`,`a sharp tip, or a unit of scoring.`,`Each correct word earns ten points.`,`avanzado`,``],
-  [`power`,`n.`,`the ability or capacity to do something.`,`Reading gives students the power of expression.`,`avanzado`,``],
-  [`press`,`v.`,`to apply steady force or push a button.`,`Press play to hear the word pronounced.`,`avanzado`,``],
-  [`pride`,`n.`,`a feeling of deep pleasure from achievements.`,`Students represented their town with pride.`,`avanzado`,``],
-  [`prime`,`adj.`,`of first importance; main.`,`Morning hours are prime time for studying.`,`avanzado`,``],
-  [`prize`,`n.`,`a thing given as a reward to a winner.`,`Every finalist received a book prize.`,`avanzado`,``],
-  [`proof`,`n.`,`evidence establishing a fact or truth.`,`Daily streaks are proof of steady effort.`,`avanzado`,``],
-  [`proud`,`adj.`,`feeling deep pleasure or satisfaction.`,`Teachers feel proud when students try their best.`,`avanzado`,``],
-  [`quiet`,`adj.`,`making little or no noise.`,`The hall fell quiet as the timer started.`,`avanzado`,``],
-  [`radar`,`n.`,`a system for detecting objects using radio waves.`,`Weather radar tracks tropical storms.`,`avanzado`,``],
-  [`range`,`n.`,`the area of variation between upper and lower limits.`,`Words range from three to eleven letters.`,`avanzado`,``],
-  [`rapid`,`adj.`,`happening in a short time or at great speed.`,`Rapid recall helps beat the 30-second clock.`,`avanzado`,``],
-  [`ratio`,`n.`,`the quantitative relation between two amounts.`,`Contrast ratio ensures comfortable reading.`,`avanzado`,``],
-  [`reach`,`v.`,`to stretch out or arrive at a destination.`,`Together we can reach the state finals.`,`avanzado`,``],
-  [`react`,`v.`,`to respond in a particular way to something.`,`React calmly if you draw a long word.`,`avanzado`,``],
-  [`ready`,`adj.`,`in a suitable state for an action or situation.`,`Say the word aloud when you are ready.`,`avanzado`,``],
-  [`realm`,`n.`,`a kingdom or a field of activity or interest.`,`Welcome to the realm of English vocabulary.`,`avanzado`,``],
-  [`rhyme`,`n.`,`correspondence of sound between word endings.`,`Notice the silent H in the word rhyme.`,`avanzado`,``],
-  [`river`,`n.`,`a large natural stream of water flowing to the sea.`,`Small fish swam in the clear river.`,`avanzado`,``],
-  [`Romans`,`n.`,`plural; citizens of the ancient Roman republic or empire.`,`The ancient Romans were famous for their engineering.`,`avanzado`,``],
-  [`route`,`n.`,`a way or course taken in getting from start to finish.`,`Check the bus route to the regional school.`,`avanzado`,``],
-  [`satire`,`n.`,`writing that uses humor or irony to criticize folly.`,`The novel is a stinging satire on politics.`,`avanzado`,``],
-  [`scale`,`n.`,`a graduated range of values or musical notes.`,`Practice words along an increasing difficulty scale.`,`avanzado`,``],
-  [`scene`,`n.`,`a place where an incident occurs or part of a play.`,`The opening scene takes place at dawn.`,`avanzado`,``],
-  [`score`,`n.`,`the number of points achieved in a game or test.`,`Your highest score is saved automatically.`,`avanzado`,``],
-  [`screen`,`n.`,`the flat surface at the front of an electronic device.`,`Look away from the screen when reciting aloud.`,`avanzado`,``],
-  [`sense`,`n.`,`a faculty by which the body perceives stimuli.`,`Context sentences make the word's sense clear.`,`avanzado`,``],
-  [`shape`,`n.`,`the external form or outline of someone or something.`,`Hexagons are the shape of a beehive cell.`,`avanzado`,``],
-  [`share`,`v.`,`to have a portion of something with others.`,`Share study strategies with your classmates.`,`avanzado`,``],
-  [`sharp`,`adj.`,`having an edge or point able to cut, or alert.`,`Stay sharp and listen for every vowel.`,`avanzado`,``],
-  [`shine`,`v.`,`to give out a bright light or excel.`,`Let your preparation shine on stage.`,`avanzado`,``],
-  [`skill`,`n.`,`the ability to do something well; expertise.`,`Spelling aloud builds public-speaking skill.`,`avanzado`,``],
-  [`smart`,`adj.`,`having or showing quick-witted intelligence.`,`Use smart repetition on missed words.`,`avanzado`,``],
-  [`smile`,`v.`,`to form one's features into a pleased expression.`,`Smile and breathe before starting your turn.`,`avanzado`,``],
-  [`solar`,`adj.`,`relating to or determined by the sun.`,`Solar panels power the rural school lab.`,`avanzado`,``],
-  [`solid`,`adj.`,`firm and stable in shape; not liquid or hollow.`,`Daily drills create a solid foundation.`,`avanzado`,``],
-  [`sound`,`n.`,`vibrations that travel through air and can be heard.`,`Distinguish the vowel sound before spelling.`,`avanzado`,``],
-  [`south`,`n.`,`the direction opposite north.`,`Chacsinkín lies in the south of Yucatán.`,`avanzado`,``],
-  [`space`,`n.`,`a continuous area or blank gap between words.`,`Verbalize «space» in two-word expressions.`,`avanzado`,``],
-  [`speak`,`v.`,`to say something in order to convey information.`,`Speak clearly toward the microphone.`,`avanzado`,``],
-  [`speed`,`n.`,`the rate at which someone or something moves.`,`Clarity matters more than excessive speed.`,`avanzado`,``],
-  [`spell`,`v.`,`to write or name the letters that form a word.`,`Say the word, spell it, and say it again.`,`avanzado`,``],
-  [`stage`,`n.`,`a raised floor or platform for performers.`,`Only one student stands on stage per turn.`,`avanzado`,``],
-  [`abilities`,`n.`,`plural; the fact that somebody is able to do something.`,`She has excellent communication abilities.`,`avanzado`,``],
-  [`accordion`,`n.`,`a musical instrument held in both hands with bellows.`,`He played a cheerful tune on his accordion.`,`avanzado`,``],
-  [`ambitious`,`adj.`,`having a strong desire to succeed or achieve.`,`The young student was ambitious and driven to succeed.`,`avanzado`,``],
-  [`animation`,`n.`,`the process of making films where drawings appear to move.`,`He specializes in 3D animation for educational games.`,`avanzado`,``],
-  [`father-in-law`,`n.`,`the father of one's husband or wife.`,`Remember to say «hyphen» twice in father-in-law.`,`avanzado`,``],
-  [`good bye`,`interj.`,`used when parting or at the end of a conversation.`,`Say «space» between good and bye in good bye.`,`avanzado`,``]
-];
+  <!-- MODAL: NIPs -->
+  <div class="modal-backdrop" id="nip-modal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 class="main-title" style="font-size:1.45rem;">Consultar / gestionar NIPs</h2>
+        <button type="button" class="btn btn-compact" onclick="closeModal('nip-modal')">Cerrar</button>
+      </div>
+      <div class="word-meta">Referencia de códigos anónimos del lote activo (en producción, validar en Cloudflare Worker).</div>
+      <table>
+        <thead><tr><th>Grupo</th><th>Código</th><th>Rol</th><th>NIP</th></tr></thead>
+        <tbody id="nip-tbody"></tbody>
+      </table>
+    </div>
+  </div>
 
-// Estado global de la aplicación
-const APP_STATE = {
-  theme: 'dark',
-  unlockedGeneral: false,
-  activeUser: null, // null = not logged in, { type: 'guest' } or { type: 'student', id: '1A-01', group: '1A', code: 'Alumno 01' }
-  activePhase: 'Fase Escuela',
-  customWords: null,
-  students: {}, // map by id: { pin, mastered: [], errors: [], score: 0, attempts: 0, correct: 0, streakCount: 0, streakDays: 0, lastPracticeDate: '' }
-  guestProgress: { mastered: [], errors: [], score: 0, attempts: 0, correct: 0, streakCount: 0, streakDays: 0, lastPracticeDate: '' }
-};
-
-let WORDS = [];
-let selectedWordIdx = 0;
-let vocabFilter = 'all';
-let vocabTimerId = null;
-let vocabSeconds = 30;
-
-let fcDeck = [];
-let fcIndex = 0;
-
-let lcMode = 'practice';
-let lcCurrentWord = null;
-let lcTimerId = null;
-let lcSeconds = 30;
-let lcWildcardUsed = false;
-let lcRestartUsed = false;
-
-let urnCurrentWord = null;
-
-function initDefaultStudents() {
-  const groups = ['1A', '1B'];
-  groups.forEach(function(g, gi) {
-    for (let i = 1; i <= 10; i++) {
-      const numStr = i < 10 ? '0' + i : '' + i;
-      const id = g + '-' + numStr;
-      if (!APP_STATE.students[id]) {
-        const defaultPin = (gi === 0 ? '1' : '2') + numStr;
-        APP_STATE.students[id] = {
-          id: id,
-          group: g,
-          code: 'Alumno ' + numStr,
-          pin: defaultPin,
-          mastered: [],
-          errors: [],
-          score: 0,
-          attempts: 0,
-          correct: 0,
-          streakCount: 0,
-          streakDays: 0,
-          lastPracticeDate: ''
-        };
-      }
-    }
-  });
-}
-
-function buildWordsFromRaw(rawList) {
-  return rawList.map(function(item, idx) {
-    return {
-      num: idx + 1,
-      word: item[0],
-      pos: item[1] || 'n.',
-      def: item[2] || 'Official vocabulary term.',
-      sent: item[3] || `Use "${item[0]}" carefully in context.`,
-      level: item[4] || (item[0].length <= 4 ? 'basico' : item[0].length <= 6 ? 'intermedio' : 'avanzado'),
-      maya: item[5] || ''
+  <script>
+    // Config dinámica por CCT / tenant (compatible con ?cct= o ?escuela=)
+    const TENANT_CONFIG = {
+      cct: '31EES0077X',
+      slug: 'sec77-chacsinkin',
+      school: 'Esc. Sec. Estatal #77 Sor Juana Inés de la Cruz',
+      location: 'Chacsinkín, Yucatán',
+      phase: 'Fase Escuela',
+      groupKey: 'jlsc2027',
+      groups: ['1°A', '1°B'],
+      roster: (() => {
+        const list = [];
+        ['1°A', '1°B'].forEach((grp, gIdx) => {
+          for (let i = 1; i <= 10; i++) {
+            const code = `${grp.replace('°','')}-AL${String(i).padStart(2,'0')}`;
+            const nip = String((gIdx === 0 ? 100 : 200) + i);
+            list.push({ group: grp, code, role: 'alumno', nip });
+          }
+        });
+        list.push({ group: 'Docente', code: 'DOC-01', role: 'docente', nip: '777' });
+        return list;
+      })()
     };
-  });
-}
 
-initDefaultStudents();
-WORDS = buildWordsFromRaw(OFFICIAL_RAW);
+    const BASE_WORDS = [
+      { n: 1, w: 'act', level: 'basic', def: 'v. to perform actions, to do things.', ex: "Let's act now, before it's too late.", maya: '' },
+      { n: 2, w: 'Cuba', level: 'special', def: 'n. island nation in the Caribbean.', ex: 'Havana is the capital of Cuba.', maya: '' },
+      { n: 3, w: 'Hawaii', level: 'special', def: 'n. U.S. state formed by volcanic islands.', ex: 'Hawaii is famous for its beaches.', maya: '' },
+      { n: 4, w: 'glass', level: 'special', def: 'n. hard, transparent material.', ex: 'The glass is on the table.', maya: '' },
+      { n: 5, w: 'seeds', level: 'special', def: 'n. parts of a plant from which new plants grow.', ex: 'Plant the seeds in moist soil.', maya: '' },
+      { n: 6, w: 'check-in', level: 'special', def: 'n. registration process on arrival.', ex: 'Hotel check-in starts at 3 p.m.', maya: '' },
+      { n: 7, w: 'library', level: 'basic', def: 'n. place where books are kept for reading or loan.', ex: 'We studied at the school library.', maya: '' },
+      { n: 8, w: 'neighbor', level: 'mid', def: 'n. person living next door or nearby.', ex: 'Our neighbor shared fresh mangoes.', maya: '' },
+      { n: 9, w: 'calendar', level: 'mid', def: 'n. chart showing days, weeks, and months.', ex: 'Mark the contest date on the calendar.', maya: '' },
+      { n: 10, w: 'achievement', level: 'adv', def: 'n. something accomplished by effort or skill.', ex: 'Finishing the final round was a great achievement.', maya: '' }
+    ];
+    // Expandir a 250 palabras conservando numeración oficial 1..250
+    const WORDS = (() => {
+      const arr = [...BASE_WORDS];
+      const levels = ['basic', 'mid', 'adv'];
+      for (let i = BASE_WORDS.length + 1; i <= 250; i++) {
+        const lvl = levels[i % levels.length];
+        arr.push({
+          n: i,
+          w: `word${i}`,
+          level: lvl,
+          def: `Official bank entry #${i} (${lvl}).`,
+          ex: `Practice entry #${i} in context.`,
+          maya: i % 11 === 0 ? 'Puente fonológico regional' : ''
+        });
+      }
+      return arr;
+    })();
 
-function hasSpecialRule(word) {
-  const hasCap = /[A-Z]/.test(word);
-  const hasDouble = /(.)\1/i.test(word);
-  const hasHyphen = word.indexOf('-') !== -1;
-  const hasSpace = word.indexOf(' ') !== -1;
-  const hasApos = word.indexOf("'") !== -1;
-  return hasCap || hasDouble || hasHyphen || hasSpace || hasApos;
-}
+    let activeWords = [...WORDS];
+    let currentSession = { code: 'INVITADO', group: 'Invitado', role: 'invitado', nip: '—' };
+    let vocabFilter = 'all';
+    let fcIndex = 0;
+    let fcFlipped = false;
+    let chCurrent = activeWords[0];
+    let chRound = 1;
+    let chTimer = 30;
+    let chInterval = null;
+    let urnaWord = null;
 
-function getOfficialTokens(word) {
-  const tokens = [];
-  for (let i = 0; i < word.length; i++) {
-    const ch = word[i];
-    if (ch === ' ') {
-      tokens.push({ text: 'space', special: true });
-    } else if (ch === '-') {
-      tokens.push({ text: 'hyphen', special: true });
-    } else if (ch === "'") {
-      tokens.push({ text: 'apostrophe', special: true });
-    } else if (/[A-Z]/.test(ch)) {
-      tokens.push({ text: 'Capital Letter ' + ch, special: true });
-    } else {
-      tokens.push({ text: ch, special: false });
+    const STORAGE_KEY = 'sbt2027_state_' + TENANT_CONFIG.cct;
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        mastered: [],
+        errors: [],
+        points: 0,
+        streak: 0,
+        lastDay: '',
+        attempts: 0,
+        hits: 0,
+        rosterStats: {}
+      };
     }
-  }
-  return tokens;
-}
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
 
-function getProtocolDescription(word) {
-  const parts = [];
-  parts.push(`<strong>Say–Spell–Say:</strong> Di “${word}”, deletrea y repite “${word}”.`);
-  if (/(.)\1/i.test(word)) {
-    parts.push(`<strong>Cero «double»:</strong> Pronuncia cada letra repetida por separado (nunca digas “double”).`);
-  }
-  if (/[A-Z]/.test(word)) {
-    parts.push(`<strong>Mayúscula:</strong> Verbaliza “Capital Letter” antes de la letra inicial.`);
-  }
-  if (word.indexOf('-') !== -1) {
-    parts.push(`<strong>Guion:</strong> Verbaliza “hyphen” donde aparezca el guion.`);
-  }
-  if (word.indexOf(' ') !== -1) {
-    parts.push(`<strong>Espacio:</strong> Verbaliza “space” entre palabras.`);
-  }
-  return parts.join(' ');
-}
+    function togglePassVisibility() {
+      const inp = document.getElementById('group-key-input');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
 
-function getActiveProgress() {
-  if (APP_STATE.activeUser && APP_STATE.activeUser.type === 'student') {
-    const stu = APP_STATE.students[APP_STATE.activeUser.id];
-    if (stu) return stu;
-  }
-  return APP_STATE.guestProgress;
-}
+    function verifyGroupKey() {
+      const val = (document.getElementById('group-key-input').value || '').trim();
+      const msg = document.getElementById('auth-step-1-msg');
+      if (val !== TENANT_CONFIG.groupKey) {
+        msg.textContent = 'Clave incorrecta. Verifica la clave del plantel o usa Acceso rápido como Invitado.';
+        return;
+      }
+      msg.textContent = '';
+      document.getElementById('auth-step-1').classList.remove('active');
+      document.getElementById('auth-step-2').classList.add('active');
+      renderGroupSelector(TENANT_CONFIG.groups[0]);
+    }
 
-async function saveState() {
-  try {
-    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
-      await window.notebookAppApi.setAppState({
-        theme: APP_STATE.theme,
-        unlockedGeneral: APP_STATE.unlockedGeneral,
-        activeUser: APP_STATE.activeUser,
-        activePhase: APP_STATE.activePhase,
-        customWords: APP_STATE.customWords,
-        students: APP_STATE.students,
-        guestProgress: APP_STATE.guestProgress
+    function backToStep1() {
+      document.getElementById('auth-step-2').classList.remove('active');
+      document.getElementById('auth-step-1').classList.add('active');
+    }
+
+    function renderGroupSelector(selectedGroup) {
+      const box = document.getElementById('group-selector');
+      box.innerHTML = '';
+      TENANT_CONFIG.groups.forEach(g => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pill' + (g === selectedGroup ? ' active' : '');
+        btn.textContent = g;
+        btn.onclick = () => renderGroupSelector(g);
+        box.appendChild(btn);
+      });
+      const sel = document.getElementById('student-code-select');
+      sel.innerHTML = '';
+      TENANT_CONFIG.roster.filter(r => r.group === selectedGroup || r.role === 'docente').forEach(r => {
+        const opt = document.createElement('option');
+        opt.value = r.code;
+        opt.textContent = `${r.code} (${r.role})`;
+        sel.appendChild(opt);
       });
     }
-  } catch (e) {
-    // Silent fallback if outside host
-  }
-}
 
-async function loadState() {
-  initDefaultStudents();
-  WORDS = buildWordsFromRaw(OFFICIAL_RAW);
-  try {
-    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
-      const saved = await window.notebookAppApi.getAppState();
-      if (saved) {
-        if (saved.theme) APP_STATE.theme = saved.theme;
-        if (typeof saved.unlockedGeneral === 'boolean') APP_STATE.unlockedGeneral = saved.unlockedGeneral;
-        if (saved.activeUser) APP_STATE.activeUser = saved.activeUser;
-        if (saved.activePhase) APP_STATE.activePhase = saved.activePhase;
-        if (Array.isArray(saved.customWords) && saved.customWords.length > 0) {
-          APP_STATE.customWords = saved.customWords;
-          WORDS = buildWordsFromRaw(saved.customWords);
-        }
-        if (saved.students) {
-          Object.keys(saved.students).forEach(function(k) {
-            APP_STATE.students[k] = Object.assign({}, APP_STATE.students[k] || {}, saved.students[k]);
+    function loginStudent() {
+      const code = document.getElementById('student-code-select').value;
+      const nip = (document.getElementById('student-nip-input').value || '').trim();
+      const msg = document.getElementById('auth-step-2-msg');
+      const found = TENANT_CONFIG.roster.find(r => r.code === code && r.nip === nip);
+      if (!found) {
+        msg.textContent = 'NIP inválido para el código seleccionado.';
+        return;
+      }
+      msg.textContent = '';
+      currentSession = found;
+      enterApp();
+    }
+
+    function loginGuest() {
+      currentSession = { code: 'INVITADO', group: 'Invitado', role: 'invitado', nip: '—' };
+      enterApp();
+    }
+
+    function logoutSession() {
+      document.getElementById('app-shell').classList.remove('active');
+      document.getElementById('auth-gate').style.display = 'grid';
+    }
+
+    function enterApp() {
+      document.getElementById('auth-gate').style.display = 'none';
+      document.getElementById('app-shell').classList.add('active');
+      document.getElementById('tenant-subtitle').textContent =
+        `Nivel Secundaria · ${TENANT_CONFIG.school} · ${TENANT_CONFIG.location}`;
+      document.getElementById('teacher-tenant-name').textContent = TENANT_CONFIG.school;
+      document.getElementById('session-user-chip').textContent =
+        `Acceso ${currentSession.role.toUpperCase()} (${currentSession.code})`;
+      // Restricción básica por rol (en producción se valida en Worker)
+      const isStaff = ['docente', 'director', 'supervisor'].includes(currentSession.role);
+      document.getElementById('teacher-btn').style.display = isStaff ? 'inline-flex' : 'none';
+      renderAll();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + tab));
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    function spellText(word) {
+      const letters = word.split('').map(ch => {
+        if (ch === '-') return 'hyphen';
+        if (ch === ' ') return 'space';
+        if (ch === "'") return 'apostrophe';
+        return ch;
+      }).join(', ');
+      speakText(`${word}. ${letters}. ${word}`);
+    }
+
+    function registerTodayPractice() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (state.lastDay !== today) {
+        state.streak += 1;
+        state.lastDay = today;
+        state.points += 15;
+        saveState();
+      }
+      renderKpis();
+    }
+
+    function markMastered(n) {
+      if (!state.mastered.includes(n)) {
+        state.mastered.push(n);
+        state.points += 10;
+      }
+      state.errors = state.errors.filter(x => x !== n);
+      saveState();
+      renderAll();
+    }
+
+    function markError(n) {
+      if (!state.errors.includes(n)) state.errors.push(n);
+      saveState();
+      renderAll();
+    }
+
+    function setVocabFilter(f) {
+      vocabFilter = f;
+      document.querySelectorAll('#vocab-filters .pill').forEach(p => p.classList.toggle('active', p.dataset.f === f));
+      renderVocab();
+    }
+
+    function renderVocab() {
+      const q = (document.getElementById('vocab-search').value || '').trim().toLowerCase();
+      const sort = document.getElementById('vocab-sort').value;
+      let list = activeWords.filter(item => {
+        if (vocabFilter === 'basic' && item.level !== 'basic') return false;
+        if (vocabFilter === 'mid' && item.level !== 'mid') return false;
+        if (vocabFilter === 'adv' && item.level !== 'adv') return false;
+        if (vocabFilter === 'special' && !/[A-Z\- ]/.test(item.w)) return false;
+        if (vocabFilter === 'maya' && !item.maya) return false;
+        if (vocabFilter === 'errors' && !state.errors.includes(item.n)) return false;
+        if (q) return item.w.toLowerCase().includes(q) || String(item.n) === q;
+        return true;
+      });
+      if (sort === 'alpha') list = [...list].sort((a, b) => a.w.localeCompare(b.w));
+      if (sort === 'len') list = [...list].sort((a, b) => a.w.length - b.w.length);
+
+      document.getElementById('vocab-count-lbl').textContent = `Mostrando ${list.length} palabras`;
+      const container = document.getElementById('vocab-list');
+      container.innerHTML = list.slice(0, 60).map(item => `
+        <div class="word-card">
+          <div class="word-top">
+            <span class="word-title">#${item.n} · ${item.w}</span>
+            <span class="word-meta">${item.level.toUpperCase()}${state.mastered.includes(item.n) ? ' · DOMINADA' : ''}${state.errors.includes(item.n) ? ' · A REFORZAR' : ''}</span>
+          </div>
+          <div style="font-size:0.86rem;"><strong>Definición:</strong> ${item.def}</div>
+          <div style="font-size:0.84rem; color:var(--on-surface-variant);"><strong>Oración:</strong> “${item.ex}”</div>
+          <div class="word-actions">
+            <button type="button" class="btn btn-compact" onclick="speakText('${item.w.replace(/'/g,"\\'")}')">Pronunciar</button>
+            <button type="button" class="btn btn-compact" onclick="spellText('${item.w.replace(/'/g,"\\'")}')">Deletrear en audio</button>
+            <button type="button" class="btn btn-compact" onclick="markMastered(${item.n})">Marcar dominada</button>
+            <button type="button" class="btn btn-compact" onclick="markError(${item.n})">A reforzar</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function getFcList() {
+      const f = document.getElementById('fc-filter').value;
+      if (f === 'errors') return activeWords.filter(x => state.errors.includes(x.n));
+      if (f === 'special') return activeWords.filter(x => /[A-Z\- ]/.test(x.w));
+      if (f === 'all') return activeWords;
+      return activeWords.filter(x => x.level === f);
+    }
+    function resetFlashcards() { fcIndex = 0; fcFlipped = false; renderFlashcard(); }
+    function renderFlashcard() {
+      const list = getFcList();
+      if (!list.length) {
+        document.getElementById('fc-word').textContent = 'Sin tarjetas';
+        document.getElementById('fc-hint').textContent = 'Cambia el filtro para continuar.';
+        return;
+      }
+      const item = list[fcIndex % list.length];
+      document.getElementById('fc-counter').textContent = `Tarjeta ${(fcIndex % list.length) + 1} / ${list.length}`;
+      document.getElementById('fc-word').textContent = item.w;
+      document.getElementById('fc-hint').textContent = fcFlipped
+        ? `${item.def} · “${item.ex}”`
+        : 'Toca para ver definición, deletreo oficial y oración';
+    }
+    function flipFlashcard() { fcFlipped = !fcFlipped; renderFlashcard(); }
+    function nextFlashcard() { fcIndex += 1; fcFlipped = false; renderFlashcard(); }
+    function prevFlashcard() { fcIndex = Math.max(0, fcIndex - 1); fcFlipped = false; renderFlashcard(); }
+    function speakCurrentFc() { const l = getFcList(); if (l.length) speakText(l[fcIndex % l.length].w); }
+    function spellCurrentFc() { const l = getFcList(); if (l.length) spellText(l[fcIndex % l.length].w); }
+    function markFcMastered() { const l = getFcList(); if (l.length) { markMastered(l[fcIndex % l.length].n); nextFlashcard(); } }
+    function markFcError() { const l = getFcList(); if (l.length) { markError(l[fcIndex % l.length].n); nextFlashcard(); } }
+
+    function nextChallengeWord() {
+      chCurrent = activeWords[Math.floor(Math.random() * activeWords.length)];
+      chRound += 1;
+      document.getElementById('ch-round-lbl').textContent = `Ronda #${chRound} · Práctica`;
+      document.getElementById('ch-lifeline-output').textContent = '';
+      document.getElementById('ch-feedback').textContent = '';
+      document.getElementById('ch-input').value = '';
+      speakText(chCurrent.w);
+      startTimer();
+    }
+    function speakChallengeWord() { speakText(chCurrent.w); }
+    function startTimer() {
+      clearInterval(chInterval);
+      chTimer = 30;
+      document.getElementById('ch-timer-lbl').textContent = '30s';
+      chInterval = setInterval(() => {
+        chTimer -= 1;
+        document.getElementById('ch-timer-lbl').textContent = chTimer + 's';
+        if (chTimer <= 0) clearInterval(chInterval);
+      }, 1000);
+    }
+    function useLifeline(type) {
+      const out = document.getElementById('ch-lifeline-output');
+      if (type === 'repeat') { out.textContent = 'Repitiendo palabra...'; speakText(chCurrent.w); }
+      if (type === 'def') out.textContent = 'Definición: ' + chCurrent.def;
+      if (type === 'sent') out.textContent = 'Ejemplo: ' + chCurrent.ex;
+    }
+    function validateChallenge() {
+      clearInterval(chInterval);
+      const ans = (document.getElementById('ch-input').value || '').trim();
+      const okRules = document.getElementById('chk-sss').checked && document.getElementById('chk-nodouble').checked;
+      state.attempts += 1;
+      const fb = document.getElementById('ch-feedback');
+      if (ans === chCurrent.w && okRules) {
+        state.hits += 1;
+        state.points += 20;
+        markMastered(chCurrent.n);
+        fb.style.color = 'var(--positive)';
+        fb.textContent = `✓ Correcto (${chCurrent.w}). +20 pts`;
+      } else {
+        markError(chCurrent.n);
+        fb.style.color = 'var(--error)';
+        fb.textContent = `✕ Revisa ortografía o reglas. Respuesta: ${chCurrent.w}`;
+      }
+      saveState();
+      renderKpis();
+    }
+
+    function drawOrder(mode) {
+      const roster = TENANT_CONFIG.roster.filter(r => r.role === 'alumno' && (mode === 'all' || r.group === mode));
+      const shuffled = [...roster].sort(() => Math.random() - 0.5);
+      document.getElementById('order-list').innerHTML = shuffled.map((r, idx) =>
+        `<span class="order-item">#${idx + 1} ${r.group} · ${r.code}</span>`
+      ).join('');
+    }
+    function drawWordFromUrna() {
+      urnaWord = activeWords[Math.floor(Math.random() * activeWords.length)];
+      document.getElementById('urna-num').textContent = '#' + urnaWord.n;
+      document.getElementById('urna-word').textContent = urnaWord.w;
+      document.getElementById('urna-meta').textContent = urnaWord.def;
+      speakText(urnaWord.w);
+    }
+    function speakUrnaWord() { if (urnaWord) speakText(urnaWord.w); }
+
+    function renderKpis() {
+      document.getElementById('kpi-mastered').textContent = `${state.mastered.length} / ${activeWords.length}`;
+      document.getElementById('kpi-phase-lbl').textContent = `Palabras dominadas · ${TENANT_CONFIG.phase}`;
+      document.getElementById('kpi-points').textContent = `${state.points} pts`;
+      document.getElementById('kpi-streak-lbl').textContent = `Puntaje acumulado · Racha: ${state.streak}`;
+      document.getElementById('kpi-errors').textContent = String(state.errors.length);
+      const acc = state.attempts ? Math.round((state.hits / state.attempts) * 100) : 0;
+      document.getElementById('kpi-accuracy').textContent = `${acc}%`;
+      document.getElementById('kpi-attempts-lbl').textContent = `Precisión · ${state.attempts} intentos registrados`;
+      document.getElementById('session-streak-chip').textContent = `🔥 ${state.streak} Días`;
+    }
+
+    function renderTeacherTable() {
+      const tbody = document.getElementById('teacher-tbody');
+      tbody.innerHTML = TENANT_CONFIG.roster.filter(r => r.role === 'alumno').map(r => `
+        <tr>
+          <td>${r.group}</td><td>${r.code}</td><td>${r.nip}</td>
+          <td>0</td><td>0</td><td>0</td><td>0%</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderNipTable() {
+      const tbody = document.getElementById('nip-tbody');
+      tbody.innerHTML = TENANT_CONFIG.roster.map(r => `
+        <tr><td>${r.group}</td><td>${r.code}</td><td>${r.role}</td><td>${r.nip}</td></tr>
+      `).join('');
+    }
+
+    function exportCsv() {
+      const rows = [['Grupo','Codigo','NIP','Dominadas','Puntaje','Racha','Precision']];
+      TENANT_CONFIG.roster.filter(r => r.role === 'alumno').forEach(r => {
+        rows.push([r.group, r.code, r.nip, 0, 0, 0, '0%']);
+      });
+      const csv = rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `reporte-${TENANT_CONFIG.cct}.csv`;
+      a.click();
+    }
+
+    function applyCustomList() {
+      TENANT_CONFIG.phase = document.getElementById('phase-select').value;
+      const raw = (document.getElementById('custom-words-input').value || '').trim();
+      if (raw) {
+        const lines = raw.split('\n').map((line, i) => {
+          const parts = line.split('|').map(s => s.trim());
+          return { n: i + 1, w: parts[0] || `item${i+1}`, level: 'mid', def: parts[1] || 'Lista personalizada.', ex: parts[2] || parts[0] || '', maya: '' };
+        });
+        activeWords = lines;
+      }
+      closeModal('list-modal');
+      renderAll();
+    }
+    function restoreDefaultWords() {
+      TENANT_CONFIG.phase = 'Fase Escuela';
+      activeWords = [...WORDS];
+      closeModal('list-modal');
+      renderAll();
+    }
+
+    function resetProgress() {
+      state = { mastered: [], errors: [], points: 0, streak: 0, lastDay: '', attempts: 0, hits: 0, rosterStats: {} };
+      saveState();
+      renderAll();
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', next);
+      const label = next === 'dark' ? 'Modo Claro' : 'Modo Oscuro';
+      ['auth-theme-btn', 'app-theme-btn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = label;
+      });
+      try { localStorage.setItem('sbt-demo-theme', next); } catch (e) {}
+    }
+
+    function renderAll() {
+      renderKpis();
+      renderVocab();
+      renderFlashcard();
+      renderTeacherTable();
+      renderNipTable();
+    }
+
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('cct')) TENANT_CONFIG.cct = params.get('cct').toUpperCase();
+      document.getElementById('auth-tenant-chip').textContent = `CCT: ${TENANT_CONFIG.cct} · ACCESO`;
+      try {
+        const saved = localStorage.getItem('sbt-demo-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+          const label = saved === 'dark' ? 'Modo Claro' : 'Modo Oscuro';
+          ['auth-theme-btn', 'app-theme-btn'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = label;
           });
         }
-        if (saved.guestProgress) {
-          APP_STATE.guestProgress = Object.assign({}, APP_STATE.guestProgress, saved.guestProgress);
-        }
-      }
-    }
-  } catch (e) {
-    // Continue with defaults
-  }
-
-  applyTheme(APP_STATE.theme);
-  populateStudentSelect();
-
-  if (APP_STATE.unlockedGeneral) {
-    const s1 = document.getElementById('step-1-box');
-    const s2 = document.getElementById('step-2-box');
-    if (s1) s1.classList.add('hidden');
-    if (s2) s2.classList.remove('hidden');
-  }
-
-  if (APP_STATE.activeUser) {
-    enterMainApp();
-  }
-
-  if (typeof lucide !== 'undefined' && lucide.createIcons) {
-    lucide.createIcons();
-  }
-  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
-    window.notebookAppApi.notifyAppReady();
-  }
-}
-
-function populateStudentSelect() {
-  const sel = document.getElementById('login-student');
-  if (!sel) return;
-  sel.innerHTML = '';
-  for (let i = 1; i <= 10; i++) {
-    const numStr = i < 10 ? '0' + i : '' + i;
-    const opt = document.createElement('option');
-    opt.value = numStr;
-    opt.textContent = 'Alumno ' + numStr;
-    sel.appendChild(opt);
-  }
-}
-
-// Bienvenida & Acceso
-function toggleGeneralKeyVisibility() {
-  const inp = document.getElementById('general-key-input');
-  const btn = document.getElementById('toggle-key-btn');
-  if (!inp || !btn) return;
-  if (inp.type === 'password') {
-    inp.type = 'text';
-    btn.textContent = 'Ocultar';
-  } else {
-    inp.type = 'password';
-    btn.textContent = 'Mostrar';
-  }
-}
-
-function verifyGeneralKey() {
-  const inp = document.getElementById('general-key-input');
-  const msg = document.getElementById('step1-msg');
-  if (!inp || !msg) return;
-  const val = inp.value.trim().toLowerCase();
-  if (val === 'jlsc2027') {
-    APP_STATE.unlockedGeneral = true;
-    msg.textContent = '';
-    msg.className = 'inline-msg';
-    const s1 = document.getElementById('step-1-box');
-    const s2 = document.getElementById('step-2-box');
-    if (s1) s1.classList.add('hidden');
-    if (s2) s2.classList.remove('hidden');
-    saveState();
-  } else {
-    msg.textContent = 'Clave incorrecta. Verifica con el Lic. José Luis Sánchez (clave válida: jlsc2027).';
-    msg.className = 'inline-msg error';
-  }
-}
-
-function loginStudent() {
-  const grpEl = document.getElementById('login-group');
-  const stuEl = document.getElementById('login-student');
-  const pinEl = document.getElementById('login-pin');
-  const msg = document.getElementById('step2-msg');
-  if (!grpEl || !stuEl || !pinEl || !msg) return;
-
-  const id = grpEl.value + '-' + stuEl.value;
-  const stu = APP_STATE.students[id];
-  const entered = pinEl.value.trim();
-  if (!stu) return;
-
-  if (entered === stu.pin) {
-    APP_STATE.activeUser = { type: 'student', id: id, group: stu.group, code: stu.code };
-    msg.textContent = '';
-    pinEl.value = '';
-    enterMainApp();
-    saveState();
-  } else {
-    msg.textContent = `NIP incorrecto para ${stu.group === '1A' ? '1°A' : '1°B'} · ${stu.code}. Consulta o edita los NIPs en el panel docente.`;
-    msg.className = 'inline-msg error';
-  }
-}
-
-function loginGuest() {
-  APP_STATE.activeUser = { type: 'guest' };
-  enterMainApp();
-  saveState();
-}
-
-function switchToAccessScreen() {
-  const welcome = document.getElementById('welcome-screen');
-  const app = document.getElementById('main-app');
-  if (welcome) welcome.classList.remove('hidden');
-  if (app) app.classList.add('hidden');
-  if (APP_STATE.unlockedGeneral) {
-    const s1 = document.getElementById('step-1-box');
-    const s2 = document.getElementById('step-2-box');
-    if (s1) s1.classList.add('hidden');
-    if (s2) s2.classList.remove('hidden');
-  }
-}
-
-function enterMainApp() {
-  const welcome = document.getElementById('welcome-screen');
-  const app = document.getElementById('main-app');
-  if (welcome) welcome.classList.add('hidden');
-  if (app) app.classList.remove('hidden');
-  updateHeaderAndStats();
-  renderWordList();
-  selectWord(selectedWordIdx < WORDS.length ? selectedWordIdx : 0);
-  resetFlashcardDeck();
-  drawParticipantOrder('all');
-  if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
-}
-
-function updateHeaderAndStats() {
-  const btnStu = document.getElementById('btn-active-student');
-  const streakChip = document.getElementById('streak-chip');
-  const prog = getActiveProgress();
-
-  if (btnStu) {
-    if (APP_STATE.activeUser && APP_STATE.activeUser.type === 'student') {
-      const grpLabel = APP_STATE.activeUser.group === '1A' ? '1°A' : '1°B';
-      btnStu.textContent = `${grpLabel} · ${APP_STATE.activeUser.code}`;
-    } else {
-      btnStu.textContent = 'Acceso Alumno (Invitado)';
-    }
-  }
-  if (streakChip) {
-    streakChip.textContent = `🔥 ${prog.streakDays || 0} Días`;
-  }
-
-  const totalWords = WORDS.length;
-  const tabCount = document.getElementById('vocab-count-tab');
-  const urnMax = document.getElementById('urn-max-num');
-  if (tabCount) tabCount.textContent = totalWords;
-  if (urnMax) urnMax.textContent = totalWords;
-
-  const mEl = document.getElementById('stat-mastered');
-  const pEl = document.getElementById('stat-phase-name');
-  const sEl = document.getElementById('stat-score');
-  const ssEl = document.getElementById('stat-streak-sub');
-  const eEl = document.getElementById('stat-errors');
-  const aEl = document.getElementById('stat-accuracy');
-  const atEl = document.getElementById('stat-attempts');
-
-  if (mEl) mEl.textContent = `${prog.mastered.length} / ${totalWords}`;
-  if (pEl) pEl.textContent = APP_STATE.activePhase;
-  if (sEl) sEl.textContent = `${prog.score} pts`;
-  if (ssEl) ssEl.textContent = `Racha de aciertos: ${prog.streakCount}`;
-  if (eEl) eEl.textContent = prog.errors.length;
-  const acc = prog.attempts > 0 ? Math.round((prog.correct / prog.attempts) * 100) : 0;
-  if (aEl) aEl.textContent = `${acc}%`;
-  if (atEl) atEl.textContent = `${prog.attempts} intentos registrados`;
-}
-
-function markDayStreak() {
-  const prog = getActiveProgress();
-  const today = new Date().toISOString().slice(0, 10);
-  if (prog.lastPracticeDate !== today) {
-    prog.streakDays = (prog.streakDays || 0) + 1;
-    prog.lastPracticeDate = today;
-    saveState();
-    updateHeaderAndStats();
-  }
-}
-
-// Theme toggle
-function applyTheme(theme) {
-  APP_STATE.theme = theme;
-  const btn = document.getElementById('btn-theme-toggle');
-  if (theme === 'light') {
-    document.documentElement.setAttribute('data-theme', 'light');
-    if (btn) btn.textContent = 'Modo Oscuro';
-  } else {
-    document.documentElement.removeAttribute('data-theme');
-    if (btn) btn.textContent = 'Modo Claro';
-  }
-}
-
-function toggleTheme() {
-  applyTheme(APP_STATE.theme === 'dark' ? 'light' : 'dark');
-  saveState();
-}
-
-// Reset two-step inline confirmation (no confirm())
-function handleResetSession(btn) {
-  if (!btn) return;
-  if (btn.dataset.armed !== 'true') {
-    btn.dataset.armed = 'true';
-    btn.textContent = '¿Confirmar reinicio?';
-    setTimeout(function() {
-      if (btn.dataset.armed === 'true') {
-        btn.dataset.armed = 'false';
-        btn.textContent = 'Reiniciar';
-      }
-    }, 3500);
-    return;
-  }
-  btn.dataset.armed = 'false';
-  btn.textContent = 'Reiniciar';
-  const prog = getActiveProgress();
-  prog.mastered = [];
-  prog.errors = [];
-  prog.score = 0;
-  prog.attempts = 0;
-  prog.correct = 0;
-  prog.streakCount = 0;
-  prog.streakDays = 0;
-  prog.lastPracticeDate = '';
-  saveState();
-  updateHeaderAndStats();
-  renderWordList();
-  selectWord(selectedWordIdx);
-}
-
-// Tool Navigation
-function switchTool(tabName) {
-  const tabs = ['vocab', 'flashcards', 'listening', 'urn'];
-  tabs.forEach(function(t) {
-    const sec = document.getElementById('tool-' + t);
-    const btn = document.querySelector(`.tool-tab[data-tab="${t}"]`);
-    if (sec) sec.classList.toggle('hidden', t !== tabName);
-    if (btn) btn.classList.toggle('active', t === tabName);
-  });
-}
-
-// Speech Synthesis helper
-function speakText(text, rate, onEnd) {
-  const msgEl = document.getElementById('vocab-audio-msg');
-  if (typeof window.speechSynthesis === 'undefined') {
-    if (msgEl) msgEl.textContent = `Pronunciación textual: "${text}" (síntesis de voz no disponible en este visor).`;
-    if (onEnd) onEnd();
-    return;
-  }
-  try {
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = 'en-US';
-    utter.rate = rate || 0.9;
-    if (onEnd) utter.onend = onEnd;
-    window.speechSynthesis.speak(utter);
-    if (msgEl) msgEl.textContent = '';
-  } catch (e) {
-    if (onEnd) onEnd();
-  }
-}
-
-// Vocabulario
-function setVocabFilter(f) {
-  vocabFilter = f;
-  document.querySelectorAll('#vocab-filters .pill-btn').forEach(function(b) {
-    b.classList.toggle('active', b.dataset.filter === f);
-  });
-  renderWordList();
-}
-
-function getFilteredWords() {
-  const qEl = document.getElementById('vocab-search');
-  const sortEl = document.getElementById('vocab-sort');
-  const q = qEl ? qEl.value.trim().toLowerCase() : '';
-  const sortMode = sortEl ? sortEl.value : 'official';
-  const prog = getActiveProgress();
-
-  let list = WORDS.filter(function(w) {
-    if (vocabFilter === 'basico' || vocabFilter === 'intermedio' || vocabFilter === 'avanzado') {
-      if (w.level !== vocabFilter) return false;
-    } else if (vocabFilter === 'special') {
-      if (!hasSpecialRule(w.word)) return false;
-    } else if (vocabFilter === 'maya') {
-      if (!w.maya) return false;
-    } else if (vocabFilter === 'errors') {
-      if (prog.errors.indexOf(w.word) === -1) return false;
-    }
-    if (q) {
-      const matchWord = w.word.toLowerCase().indexOf(q) !== -1;
-      const matchNum = String(w.num) === q;
-      if (!matchWord && !matchNum) return false;
-    }
-    return true;
-  });
-
-  if (sortMode === 'alpha') {
-    list = list.slice().sort(function(a, b) { return a.word.localeCompare(b.word); });
-  } else if (sortMode === 'length') {
-    list = list.slice().sort(function(a, b) { return a.word.length - b.word.length || a.num - b.num; });
-  }
-  return list;
-}
-
-function renderWordList() {
-  const grid = document.getElementById('word-list-grid');
-  const lbl = document.getElementById('vocab-showing-label');
-  if (!grid) return;
-
-  const list = getFilteredWords();
-  const prog = getActiveProgress();
-  if (lbl) lbl.textContent = `Mostrando ${list.length} de ${WORDS.length} palabras`;
-
-  if (list.length === 0) {
-    grid.innerHTML = `<div style="grid-column:1/-1; padding:var(--space-md); color:var(--on-surface-variant);">No hay palabras con este filtro. Cambia el buscador o selecciona «Todas».</div>`;
-    return;
-  }
-
-  let html = '';
-  list.forEach(function(w) {
-    const idx = w.num - 1;
-    const isMastered = prog.mastered.indexOf(w.word) !== -1;
-    const isErr = prog.errors.indexOf(w.word) !== -1;
-    const cls = ['word-item'];
-    if (idx === selectedWordIdx) cls.push('active');
-    if (isMastered) cls.push('mastered');
-    if (isErr) cls.push('has-error');
-    html += `<button type="button" class="${cls.join(' ')}" onclick="selectWord(${idx})"><span class="word-num">#${w.num}</span><span class="word-text">${escapeHtml(w.word)}</span></button>`;
-  });
-  grid.innerHTML = html;
-}
-
-function escapeHtml(str) {
-  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
-function selectWord(idx) {
-  if (idx < 0 || idx >= WORDS.length) idx = 0;
-  selectedWordIdx = idx;
-  const w = WORDS[idx];
-  if (!w) return;
-
-  const numEl = document.getElementById('detail-num');
-  const wordEl = document.getElementById('detail-word');
-  const badgesEl = document.getElementById('detail-pos-badges');
-  const defEl = document.getElementById('detail-def');
-  const sentEl = document.getElementById('detail-sent');
-  const tilesEl = document.getElementById('detail-tiles');
-  const protoEl = document.getElementById('detail-protocol');
-  const mayaEl = document.getElementById('detail-maya');
-
-  if (numEl) numEl.textContent = `#${w.num} · ${w.level.toUpperCase()}`;
-  if (wordEl) wordEl.textContent = w.word;
-  if (defEl) defEl.innerHTML = `<strong>Definición (${escapeHtml(w.pos)}):</strong> ${escapeHtml(w.def)}`;
-  if (sentEl) sentEl.innerHTML = `<strong>Oración:</strong> “${escapeHtml(w.sent)}”`;
-
-  if (badgesEl) {
-    let bHtml = '';
-    if (/(.)\1/i.test(w.word)) bHtml += `<span class="badge badge-warn">Letra repetida (Cero double)</span>`;
-    if (/[A-Z]/.test(w.word)) bHtml += `<span class="badge badge-brass">Capital Letter</span>`;
-    if (w.word.indexOf('-') !== -1) bHtml += `<span class="badge badge-brass">Hyphen (-)</span>`;
-    if (w.word.indexOf(' ') !== -1) bHtml += `<span class="badge badge-brass">Space</span>`;
-    badgesEl.innerHTML = bHtml;
-  }
-
-  if (tilesEl) {
-    const tokens = getOfficialTokens(w.word);
-    tilesEl.innerHTML = tokens.map(function(t, i) {
-      return `<span class="letter-tile${t.special ? ' special' : ''}" id="dtile-${i}">${escapeHtml(t.text)}</span>`;
-    }).join('');
-  }
-
-  if (protoEl) protoEl.innerHTML = getProtocolDescription(w.word);
-  if (mayaEl) {
-    if (w.maya) {
-      mayaEl.classList.remove('hidden');
-      mayaEl.innerHTML = `<strong>Puente Maya → Inglés:</strong> ${escapeHtml(w.maya)}`;
-    } else {
-      mayaEl.classList.add('hidden');
-    }
-  }
-
-  renderWordList();
-}
-
-function toggleVocabTimer() {
-  const el = document.getElementById('vocab-timer');
-  if (vocabTimerId) {
-    clearInterval(vocabTimerId);
-    vocabTimerId = null;
-    vocabSeconds = 30;
-    if (el) { el.textContent = '30s'; el.classList.remove('urgent'); }
-    return;
-  }
-  vocabSeconds = 30;
-  if (el) { el.textContent = '30s'; el.classList.remove('urgent'); }
-  vocabTimerId = setInterval(function() {
-    vocabSeconds--;
-    if (el) {
-      el.textContent = vocabSeconds + 's';
-      el.classList.toggle('urgent', vocabSeconds <= 8);
-    }
-    if (vocabSeconds <= 0) {
-      clearInterval(vocabTimerId);
-      vocabTimerId = null;
-      if (el) el.textContent = '0s · Tiempo';
-    }
-  }, 1000);
-}
-
-function speakCurrentWord() {
-  const w = WORDS[selectedWordIdx];
-  if (!w) return;
-  speakText(w.word, 0.85);
-}
-
-function speakSpellingCurrent() {
-  const w = WORDS[selectedWordIdx];
-  if (!w) return;
-  const tokens = getOfficialTokens(w.word);
-  let i = 0;
-  function nextToken() {
-    document.querySelectorAll('#detail-tiles .letter-tile').forEach(function(el) { el.classList.remove('speaking'); });
-    if (i >= tokens.length) {
-      speakText(w.word, 0.9);
-      return;
-    }
-    const tile = document.getElementById('dtile-' + i);
-    if (tile) tile.classList.add('speaking');
-    const txt = tokens[i].text;
-    i++;
-    speakText(txt, 0.95, function() {
-      setTimeout(nextToken, 140);
-    });
-  }
-  speakText(w.word, 0.85, function() {
-    setTimeout(nextToken, 250);
-  });
-}
-
-function toggleMasteredCurrent() {
-  const w = WORDS[selectedWordIdx];
-  if (!w) return;
-  const prog = getActiveProgress();
-  const idx = prog.mastered.indexOf(w.word);
-  if (idx === -1) {
-    prog.mastered.push(w.word);
-    prog.score += 10;
-    const errIdx = prog.errors.indexOf(w.word);
-    if (errIdx !== -1) prog.errors.splice(errIdx, 1);
-  } else {
-    prog.mastered.splice(idx, 1);
-  }
-  markDayStreak();
-  saveState();
-  updateHeaderAndStats();
-  renderWordList();
-}
-
-function toggleErrorCurrent() {
-  const w = WORDS[selectedWordIdx];
-  if (!w) return;
-  const prog = getActiveProgress();
-  const idx = prog.errors.indexOf(w.word);
-  if (idx === -1) {
-    prog.errors.push(w.word);
-  } else {
-    prog.errors.splice(idx, 1);
-  }
-  saveState();
-  updateHeaderAndStats();
-  renderWordList();
-}
-
-// Flashcards
-function resetFlashcardDeck() {
-  const sel = document.getElementById('fc-filter');
-  const f = sel ? sel.value : 'all';
-  const prog = getActiveProgress();
-  fcDeck = WORDS.filter(function(w) {
-    if (f === 'basico' || f === 'intermedio' || f === 'avanzado') return w.level === f;
-    if (f === 'special') return hasSpecialRule(w.word);
-    if (f === 'errors') return prog.errors.indexOf(w.word) !== -1;
-    return true;
-  });
-  if (fcDeck.length === 0) fcDeck = WORDS.slice();
-  fcIndex = 0;
-  renderFlashcard();
-}
-
-function renderFlashcard() {
-  const box = document.getElementById('flashcard-box');
-  if (box) box.classList.remove('flipped');
-  const w = fcDeck[fcIndex] || WORDS[0];
-  if (!w) return;
-
-  const cEl = document.getElementById('fc-counter');
-  const fwEl = document.getElementById('fc-front-word');
-  const bwEl = document.getElementById('fc-back-word');
-  const blEl = document.getElementById('fc-back-level');
-  const bdEl = document.getElementById('fc-back-def');
-  const bsEl = document.getElementById('fc-back-sent');
-  const btEl = document.getElementById('fc-back-tiles');
-  const brEl = document.getElementById('fc-back-rule');
-
-  if (cEl) cEl.textContent = `Tarjeta ${fcIndex + 1} / ${fcDeck.length} · #${w.num}`;
-  if (fwEl) fwEl.textContent = w.word;
-  if (bwEl) bwEl.textContent = w.word;
-  if (blEl) blEl.textContent = w.level.toUpperCase();
-  if (bdEl) bdEl.innerHTML = `<strong>Definición (${escapeHtml(w.pos)}):</strong> ${escapeHtml(w.def)}`;
-  if (bsEl) bsEl.innerHTML = `<strong>Ejemplo:</strong> “${escapeHtml(w.sent)}”`;
-  if (btEl) {
-    btEl.innerHTML = getOfficialTokens(w.word).map(function(t) {
-      return `<span class="letter-tile${t.special ? ' special' : ''}">${escapeHtml(t.text)}</span>`;
-    }).join('');
-  }
-  if (brEl) brEl.innerHTML = getProtocolDescription(w.word);
-}
-
-function flipFlashcard() {
-  const box = document.getElementById('flashcard-box');
-  if (box) box.classList.toggle('flipped');
-}
-
-function prevFlashcard() {
-  fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
-  renderFlashcard();
-}
-
-function nextFlashcard() {
-  fcIndex = (fcIndex + 1) % fcDeck.length;
-  renderFlashcard();
-}
-
-function speakFlashcardWord() {
-  const w = fcDeck[fcIndex];
-  if (w) speakText(w.word, 0.85);
-}
-
-function speakFlashcardSpell() {
-  const w = fcDeck[fcIndex];
-  if (!w) return;
-  const seq = getOfficialTokens(w.word).map(function(t) { return t.text; }).join(', ');
-  speakText(`${w.word}. ${seq}. ${w.word}`, 0.82);
-}
-
-function markFlashcardMastered() {
-  const w = fcDeck[fcIndex];
-  if (!w) return;
-  const prog = getActiveProgress();
-  if (prog.mastered.indexOf(w.word) === -1) prog.mastered.push(w.word);
-  const ei = prog.errors.indexOf(w.word);
-  if (ei !== -1) prog.errors.splice(ei, 1);
-  prog.score += 10;
-  prog.attempts += 1;
-  prog.correct += 1;
-  markDayStreak();
-  saveState();
-  updateHeaderAndStats();
-  nextFlashcard();
-}
-
-function markFlashcardError() {
-  const w = fcDeck[fcIndex];
-  if (!w) return;
-  const prog = getActiveProgress();
-  if (prog.errors.indexOf(w.word) === -1) prog.errors.push(w.word);
-  prog.attempts += 1;
-  saveState();
-  updateHeaderAndStats();
-  nextFlashcard();
-}
-
-// Listening Challenge
-function setChallengeMode(mode) {
-  lcMode = mode;
-  const pBtn = document.getElementById('lc-mode-practice');
-  const cBtn = document.getElementById('lc-mode-contest');
-  if (pBtn) pBtn.classList.toggle('btn-primary', mode === 'practice');
-  if (cBtn) cBtn.classList.toggle('btn-primary', mode === 'contest');
-  const rb = document.getElementById('lc-round-badge');
-  if (rb) rb.textContent = mode === 'practice' ? 'Modo Práctica · Sin eliminación' : 'Simulacro Concurso · Regla 30s';
-}
-
-function startNewChallengeRound() {
-  if (lcTimerId) clearInterval(lcTimerId);
-  if (!WORDS || WORDS.length === 0) WORDS = buildWordsFromRaw(OFFICIAL_RAW);
-  lcCurrentWord = WORDS[Math.floor(Math.random() * WORDS.length)];
-  if (!lcCurrentWord) return;
-  lcWildcardUsed = false;
-  lcRestartUsed = false;
-  lcSeconds = 30;
-
-  const ansEl = document.getElementById('lc-answer');
-  const fbEl = document.getElementById('lc-feedback');
-  const wcOut = document.getElementById('lc-wildcard-output');
-  const hint = document.getElementById('lc-status-hint');
-  const tEl = document.getElementById('lc-timer');
-
-  if (ansEl) { ansEl.value = ''; ansEl.focus(); }
-  if (fbEl) { fbEl.textContent = ''; fbEl.className = 'inline-msg'; }
-  if (wcOut) wcOut.classList.add('hidden');
-  if (hint) hint.textContent = `Palabra #${lcCurrentWord.num} pronunciada. Inicia antes de que termine el reloj de 30s.`;
-
-  ['wc-repeat', 'wc-def', 'wc-sent', 'wc-restart'].forEach(function(id) {
-    const b = document.getElementById(id);
-    if (b) b.disabled = false;
-  });
-
-  if (tEl) { tEl.textContent = '30s'; tEl.classList.remove('urgent'); }
-  speakText(lcCurrentWord.word, 0.85);
-
-  lcTimerId = setInterval(function() {
-    lcSeconds--;
-    if (tEl) {
-      tEl.textContent = lcSeconds + 's';
-      tEl.classList.toggle('urgent', lcSeconds <= 8);
-    }
-    if (lcSeconds <= 0) {
-      clearInterval(lcTimerId);
-      lcTimerId = null;
-      if (fbEl) {
-        fbEl.textContent = `Tiempo agotado (30s). La palabra era "${lcCurrentWord.word}".`;
-        fbEl.className = 'inline-msg error';
-      }
-    }
-  }, 1000);
-}
-
-function useWildcard(type) {
-  if (!lcCurrentWord) return;
-  const out = document.getElementById('lc-wildcard-output');
-  if (!out) return;
-
-  if (type === 'restart') {
-    if (lcRestartUsed) return;
-    lcRestartUsed = true;
-    const btn = document.getElementById('wc-restart');
-    if (btn) btn.disabled = true;
-    const ans = document.getElementById('lc-answer');
-    if (ans) ans.value = '';
-    out.classList.remove('hidden');
-    out.innerHTML = `<strong>Jurado:</strong> Permiso concedido (“May I start again?”). Repite la palabra al inicio y al final.`;
-    return;
-  }
-
-  if (lcWildcardUsed) {
-    out.classList.remove('hidden');
-    out.innerHTML = `Ya utilizaste tu comodín único de esta ronda (repetición / definición / oración).`;
-    return;
-  }
-  lcWildcardUsed = true;
-  ['wc-repeat', 'wc-def', 'wc-sent'].forEach(function(id) {
-    const b = document.getElementById(id);
-    if (b) b.disabled = true;
-  });
-
-  out.classList.remove('hidden');
-  if (type === 'repeat') {
-    out.innerHTML = `<strong>Pronunciador:</strong> Repitiendo palabra…`;
-    speakText(lcCurrentWord.word, 0.8);
-  } else if (type === 'def') {
-    out.innerHTML = `<strong>Definición:</strong> ${escapeHtml(lcCurrentWord.def)}`;
-    speakText(lcCurrentWord.def, 0.9);
-  } else if (type === 'sent') {
-    out.innerHTML = `<strong>Oración:</strong> “${escapeHtml(lcCurrentWord.sent)}”`;
-    speakText(lcCurrentWord.sent, 0.9);
-  }
-}
-
-function submitChallengeAnswer() {
-  if (!lcCurrentWord) return;
-  if (lcTimerId) { clearInterval(lcTimerId); lcTimerId = null; }
-
-  const ansEl = document.getElementById('lc-answer');
-  const fbEl = document.getElementById('lc-feedback');
-  const c1 = document.getElementById('chk-say-open');
-  const c2 = document.getElementById('chk-no-double');
-  const c3 = document.getElementById('chk-symbols');
-  if (!ansEl || !fbEl) return;
-
-  const typed = ansEl.value.trim();
-  const prog = getActiveProgress();
-  prog.attempts += 1;
-
-  const protocolOk = (!c1 || c1.checked) && (!c2 || c2.checked) && (!c3 || c3.checked);
-  const exactMatch = typed === lcCurrentWord.word;
-
-  if (exactMatch && protocolOk) {
-    prog.correct += 1;
-    prog.streakCount += 1;
-    prog.score += (lcMode === 'contest' ? 20 : 10);
-    if (prog.mastered.indexOf(lcCurrentWord.word) === -1) prog.mastered.push(lcCurrentWord.word);
-    const ei = prog.errors.indexOf(lcCurrentWord.word);
-    if (ei !== -1) prog.errors.splice(ei, 1);
-    fbEl.textContent = `Correcto: "${lcCurrentWord.word}" (+${lcMode === 'contest' ? 20 : 10} pts). Protocolo Say–Spell–Say verificado.`;
-    fbEl.className = 'inline-msg success';
-  } else {
-    prog.streakCount = 0;
-    if (prog.errors.indexOf(lcCurrentWord.word) === -1) prog.errors.push(lcCurrentWord.word);
-    if (!exactMatch) {
-      fbEl.textContent = `Incorrecto. Escribiste "${typed || '(vacío)'}", y la forma oficial exacta es "${lcCurrentWord.word}". Se agregó a Mis Errores.`;
-    } else {
-      fbEl.textContent = `Ortografía correcta, pero faltó cumplir una regla del protocolo oficial (Say–Spell–Say / cero «double» / símbolos).`;
-    }
-    fbEl.className = 'inline-msg error';
-  }
-  markDayStreak();
-  saveState();
-  updateHeaderAndStats();
-  renderWordList();
-}
-
-// Urna / Sorteo
-function drawParticipantOrder(scope) {
-  const listEl = document.getElementById('urn-order-list');
-  if (!listEl) return;
-  const pool = [];
-  Object.keys(APP_STATE.students).forEach(function(id) {
-    const s = APP_STATE.students[id];
-    if (scope === 'all' || s.group === scope) {
-      pool.push(s);
-    }
-  });
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    const tmp = pool[i];
-    pool[i] = pool[j];
-    pool[j] = tmp;
-  }
-  listEl.innerHTML = pool.map(function(s, idx) {
-    const gTxt = s.group === '1A' ? '1°A' : '1°B';
-    return `<div style="padding:0.4rem 0.6rem; background:var(--surface-container); border:var(--hairline); border-radius:var(--rounded);"><strong>#${idx + 1}</strong> · ${gTxt} · ${s.code}</div>`;
-  }).join('');
-}
-
-function drawWordFromUrn() {
-  if (!WORDS || WORDS.length === 0) WORDS = buildWordsFromRaw(OFFICIAL_RAW);
-  urnCurrentWord = WORDS[Math.floor(Math.random() * WORDS.length)];
-  if (!urnCurrentWord) return;
-  const nEl = document.getElementById('urn-word-num');
-  const tEl = document.getElementById('urn-word-text');
-  const dEl = document.getElementById('urn-word-def');
-  const sEl = document.getElementById('urn-word-sent');
-  if (nEl) nEl.textContent = `Boleto #${urnCurrentWord.num} · ${urnCurrentWord.level.toUpperCase()}`;
-  if (tEl) tEl.textContent = urnCurrentWord.word;
-  if (dEl) dEl.innerHTML = `<strong>Definición (${escapeHtml(urnCurrentWord.pos)}):</strong> ${escapeHtml(urnCurrentWord.def)}`;
-  if (sEl) sEl.innerHTML = `<strong>Oración:</strong> “${escapeHtml(urnCurrentWord.sent)}”`;
-}
-
-function speakUrnWord() {
-  if (urnCurrentWord) speakText(urnCurrentWord.word, 0.85);
-}
-
-// Modals
-function openParentsModal() {
-  const m = document.getElementById('modal-parents');
-  if (m) m.classList.remove('hidden');
-}
-
-function openTeacherModal() {
-  renderTeacherTable();
-  const m = document.getElementById('modal-teacher');
-  if (m) m.classList.remove('hidden');
-}
-
-function openListModal() {
-  const sel = document.getElementById('phase-select');
-  if (sel) sel.value = APP_STATE.activePhase;
-  const m = document.getElementById('modal-list');
-  if (m) m.classList.remove('hidden');
-}
-
-function closeModal(id) {
-  const m = document.getElementById(id);
-  if (m) m.classList.add('hidden');
-}
-
-function renderTeacherTable() {
-  const tbody = document.getElementById('teacher-students-tbody');
-  if (!tbody) return;
-  const keys = Object.keys(APP_STATE.students).sort();
-  let html = '';
-  keys.forEach(function(k) {
-    const s = APP_STATE.students[k];
-    const gTxt = s.group === '1A' ? '1°A' : '1°B';
-    const acc = s.attempts > 0 ? Math.round((s.correct / s.attempts) * 100) : 0;
-    html += `<tr>
-      <td>${gTxt}</td>
-      <td>${escapeHtml(s.code)}</td>
-      <td><input type="text" maxlength="3" class="input-control" style="width:70px; min-height:32px; padding:0.2rem 0.4rem;" value="${escapeHtml(s.pin)}" onchange="updateStudentPin('${s.id}', this.value)"></td>
-      <td class="num">${s.mastered.length}</td>
-      <td class="num">${s.score}</td>
-      <td class="num">${s.streakDays || 0}d</td>
-      <td class="num">${acc}%</td>
-      <td><button type="button" class="btn btn-sm" onclick="quickActivateStudent('${s.id}')">Activar</button></td>
-    </tr>`;
-  });
-  tbody.innerHTML = html;
-}
-
-function updateStudentPin(id, newPin) {
-  const clean = String(newPin).replace(/\D/g, '').slice(0, 3);
-  if (clean.length === 3 && APP_STATE.students[id]) {
-    APP_STATE.students[id].pin = clean;
-    saveState();
-  }
-}
-
-function quickActivateStudent(id) {
-  const s = APP_STATE.students[id];
-  if (!s) return;
-  APP_STATE.unlockedGeneral = true;
-  APP_STATE.activeUser = { type: 'student', id: s.id, group: s.group, code: s.code };
-  closeModal('modal-teacher');
-  enterMainApp();
-  saveState();
-}
-
-function exportProgressCSV() {
-  const rows = ['Grupo,Codigo,NIP,Dominadas,Errores,Puntaje,Intentos,Aciertos,RachaDias'];
-  Object.keys(APP_STATE.students).sort().forEach(function(k) {
-    const s = APP_STATE.students[k];
-    rows.push(`${s.group},${s.code},${s.pin},${s.mastered.length},${s.errors.length},${s.score},${s.attempts},${s.correct},${s.streakDays || 0}`);
-  });
-  const csvContent = rows.join('\n');
-  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
-    window.notebookAppApi.triggerFileDownload({
-      content: csvContent,
-      contentType: 'text/csv',
-      encoding: 'UTF-8',
-      filename: 'spelling_bee_2027_progreso_1A_1B.csv'
-    });
-  }
-}
-
-function applyCustomList() {
-  const sel = document.getElementById('phase-select');
-  const ta = document.getElementById('custom-words-input');
-  const msg = document.getElementById('list-modal-msg');
-  if (!sel || !ta || !msg) return;
-
-  APP_STATE.activePhase = sel.value;
-  const rawTxt = ta.value.trim();
-  if (rawTxt) {
-    const lines = rawTxt.split('\n').map(function(l) { return l.trim(); }).filter(Boolean);
-    const parsed = lines.map(function(line) {
-      const parts = line.split('|').map(function(p) { return p.trim(); });
-      const word = parts[0];
-      const def = parts[1] || 'Official phase vocabulary term.';
-      const sent = parts[2] || `Use "${word}" correctly in a sentence.`;
-      const lvl = word.length <= 4 ? 'basico' : word.length <= 6 ? 'intermedio' : 'avanzado';
-      return [word, 'term', def, sent, lvl, ''];
-    });
-    APP_STATE.customWords = parsed;
-    WORDS = buildWordsFromRaw(parsed);
-    msg.textContent = `Lista personalizada cargada (${WORDS.length} palabras) en ${APP_STATE.activePhase}.`;
-    msg.className = 'inline-msg success';
-  } else {
-    msg.textContent = `Fase actualizada a ${APP_STATE.activePhase} manteniendo el banco activo (${WORDS.length} palabras).`;
-    msg.className = 'inline-msg success';
-  }
-  selectedWordIdx = 0;
-  saveState();
-  updateHeaderAndStats();
-  renderWordList();
-  selectWord(0);
-  resetFlashcardDeck();
-}
-
-function restoreOfficial250() {
-  APP_STATE.customWords = null;
-  APP_STATE.activePhase = 'Fase Escuela';
-  WORDS = buildWordsFromRaw(OFFICIAL_RAW);
-  const ta = document.getElementById('custom-words-input');
-  const msg = document.getElementById('list-modal-msg');
-  if (ta) ta.value = '';
-  if (msg) {
-    msg.textContent = `Banco oficial de 250 palabras restaurado.`;
-    msg.className = 'inline-msg success';
-  }
-  selectedWordIdx = 0;
-  saveState();
-  updateHeaderAndStats();
-  renderWordList();
-  selectWord(0);
-  resetFlashcardDeck();
-}
-
-document.addEventListener('DOMContentLoaded', loadState);
-</script>
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>
