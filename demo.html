@@ -1800,9 +1800,13 @@
     function getAdamAudioSrc(text) {
       if (!text) return null;
       const clean = text.trim();
+      if (/^[a-zA-Z]$/.test(clean)) {
+        const lower = clean.toLowerCase();
+        if (lower === `y`) return `audio/letters/why.mp3`;
+        return `audio/letters/${lower}.mp3`;
+      }
       const match = WORDS_BANK.find(function (w) { return w.word.toLowerCase() === clean.toLowerCase(); });
       if (match) return `audio/${String(match.id).padStart(3, `0`)}.mp3`;
-      if (/^[a-zA-Z]$/.test(clean)) return `audio/letters/${clean.toLowerCase()}.mp3`;
       return null;
     }
 
@@ -2312,38 +2316,101 @@
       speakText(w.word, 0.9);
     }
 
+    const LETTER_SPOKEN_NAMES = {
+      a: `ay`, b: `bee`, c: `see`, d: `dee`, e: `ee`, f: `ef`, g: `gee`,
+      h: `aitch`, i: `eye`, j: `jay`, k: `kay`, l: `el`, m: `em`, n: `en`,
+      o: `oh`, p: `pee`, q: `cue`, r: `ar`, s: `ess`, t: `tee`, u: `you`,
+      v: `vee`, w: `double u`, x: `ex`, y: `why`, z: `zee`
+    };
+
     function speakFlashcardFullProtocol() {
       const w = getCurrentFlashcard();
       const tokens = tokenizeOfficial(w.word);
       const queue = [w.word].concat(tokens.map(function (t) { return t.speak; })).concat([w.word]);
       const currentRun = ++spellRunId;
 
+      function speakLetterFallback(item, onDone) {
+        const lower = (item || ``).trim().toLowerCase();
+        const spoken = LETTER_SPOKEN_NAMES[lower] || item;
+        if (typeof window === `undefined` || !(`speechSynthesis` in window)) {
+          onDone();
+          return;
+        }
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(spoken);
+          const voice = pickNaturalEnglishVoice();
+          if (voice) utter.voice = voice;
+          utter.lang = voice && voice.lang ? voice.lang : `en-US`;
+          utter.rate = 0.92;
+          utter.onend = onDone;
+          utter.onerror = onDone;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          onDone();
+        }
+      }
+
       function playNext(idx) {
         if (currentRun !== spellRunId) return;
         if (idx >= queue.length) return;
         const item = queue[idx];
-        const src = getAdamAudioSrc(item);
-        if (!src) {
-          playNext(idx + 1);
-          return;
+        const lower = (item || ``).trim().toLowerCase();
+        const candidates = [];
+        if (/^[a-zA-Z]$/.test(lower)) {
+          if (lower === `y`) {
+            candidates.push(`audio/letters/why.mp3`, `audio/letters/y.mp3`);
+          } else {
+            candidates.push(`audio/letters/${lower}.mp3`);
+          }
+        } else {
+          const src = getAdamAudioSrc(item);
+          if (src) candidates.push(src);
         }
-        stopAdamAudio();
-        try {
-          const audio = new Audio(src);
-          adamCurrentAudio = audio;
-          audio.playbackRate = 0.92;
-          const advance = function () {
-            if (adamCurrentAudio === audio) adamCurrentAudio = null;
-            if (currentRun !== spellRunId) return;
-            setTimeout(function () { playNext(idx + 1); }, 130);
-          };
-          audio.onended = advance;
-          audio.onerror = advance;
-          const p = audio.play();
-          if (p && typeof p.catch === `function`) p.catch(advance);
-        } catch (e) {
-          playNext(idx + 1);
+
+        const advance = function () {
+          if (adamCurrentAudio) adamCurrentAudio = null;
+          if (currentRun !== spellRunId) return;
+          setTimeout(function () { playNext(idx + 1); }, 130);
+        };
+
+        function tryCandidate(cIdx) {
+          if (currentRun !== spellRunId) return;
+          if (cIdx >= candidates.length) {
+            if (/^[a-zA-Z]$/.test(lower)) {
+              speakLetterFallback(item, advance);
+            } else {
+              advance();
+            }
+            return;
+          }
+          stopAdamAudio();
+          try {
+            const audio = new Audio(candidates[cIdx]);
+            adamCurrentAudio = audio;
+            audio.playbackRate = 0.92;
+            let doneOnce = false;
+            const fail = function () {
+              if (doneOnce) return;
+              doneOnce = true;
+              if (adamCurrentAudio === audio) adamCurrentAudio = null;
+              tryCandidate(cIdx + 1);
+            };
+            audio.onended = function () {
+              if (doneOnce) return;
+              doneOnce = true;
+              if (adamCurrentAudio === audio) adamCurrentAudio = null;
+              advance();
+            };
+            audio.onerror = fail;
+            const p = audio.play();
+            if (p && typeof p.catch === `function`) p.catch(fail);
+          } catch (e) {
+            tryCandidate(cIdx + 1);
+          }
         }
+
+        tryCandidate(0);
       }
 
       playNext(0);
