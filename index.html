@@ -60,7 +60,6 @@
     }
     button, input, select, textarea { font-family: inherit; }
 
-    /* Auth Gate */
     .auth-gate {
       min-height: 100vh; display: grid; place-items: center;
       padding: 1.5rem 1rem; background-image: var(--glow);
@@ -73,7 +72,6 @@
     .auth-step { display: none; gap: 0.85rem; }
     .auth-step.active { display: grid; }
 
-    /* App Shell */
     .app-shell {
       max-width: 1180px; margin: 0 auto;
       padding: 1.5rem 1.25rem 4rem; display: none; gap: 1.15rem;
@@ -122,7 +120,6 @@
       color: var(--primary); font-family: var(--font-mono); font-size: 0.72rem;
     }
 
-    /* KPIs */
     .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
     .kpi {
       background: var(--surface); border: 1px solid var(--line);
@@ -131,7 +128,6 @@
     .kpi-v { font-family: var(--font-mono); font-size: 1.25rem; font-weight: 700; color: var(--primary); }
     .kpi-l { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
 
-    /* Workspace */
     .panel {
       background: var(--surface); border: 1px solid var(--line);
       border-radius: var(--r-lg); padding: 1.25rem 1.4rem; display: grid; gap: 1rem;
@@ -159,7 +155,6 @@
     }
     .pill.active { background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary); border-color: var(--primary); }
 
-    /* Cards & Word list */
     .word-list { display: grid; gap: 0.6rem; max-height: 580px; overflow-y: auto; padding-right: 0.25rem; }
     .word-card {
       background: var(--bg); border: 1px solid var(--line);
@@ -169,7 +164,6 @@
     .word-text { font-family: var(--font-head); font-size: 1.4rem; font-weight: 600; color: var(--primary); }
     .meta { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
 
-    /* Flashcards */
     .flashcard {
       background: var(--bg); border: 1px solid var(--outline);
       border-radius: var(--r-lg); padding: 2.2rem 1.5rem; text-align: center;
@@ -177,14 +171,12 @@
     }
     .fc-word { font-family: var(--font-head); font-size: 2.4rem; color: var(--primary); }
 
-    /* Challenge */
     .rules {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 0.5rem; background: var(--bg); border: 1px solid var(--line);
       border-radius: var(--r); padding: 0.8rem 1rem; font-size: 0.82rem;
     }
 
-    /* Urna */
     .urna-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
     .draw-box {
       background: var(--bg); border: 1px solid var(--line);
@@ -197,7 +189,6 @@
       background: var(--surface-low); font-family: var(--font-mono); font-size: 0.72rem;
     }
 
-    /* Modals */
     .modal {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
       display: none; place-items: center; padding: 1rem; z-index: 50;
@@ -243,7 +234,6 @@
         </p>
       </div>
 
-      <!-- Paso 1 -->
       <div class="auth-step active" id="auth-step-1">
         <label class="meta" for="group-key-input">Paso 1 · Clave del grupo</label>
         <div class="row">
@@ -254,7 +244,6 @@
         <div id="err-1" class="meta" style="color:var(--err); min-height:16px;"></div>
       </div>
 
-      <!-- Paso 2 -->
       <div class="auth-step" id="auth-step-2">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span class="meta">Paso 2 · Código anónimo y NIP</span>
@@ -308,7 +297,7 @@
         <div class="row">
           <span class="chip" id="user-chip">Invitado</span>
           <span class="chip" id="streak-chip">🔥 0 Días</span>
-          <span class="chip" id="voice-chip" title="Voz activa para pronunciación">Voz: Adam</span>
+          <span class="chip" id="voice-chip" title="Estado del motor de audio">Audio: Adam</span>
         </div>
         <div class="row">
           <button type="button" class="btn" onclick="openModal('parents-modal')">Padres</button>
@@ -317,7 +306,6 @@
       </div>
     </header>
 
-    <!-- KPIs -->
     <section class="kpi-grid" aria-label="Indicadores de avance">
       <div class="kpi"><div class="kpi-v" id="k-mastered">0 / 250</div><div class="kpi-l" id="k-phase">Palabras dominadas · Fase Escuela</div></div>
       <div class="kpi"><div class="kpi-v" id="k-points">0 pts</div><div class="kpi-l" id="k-streak">Puntaje · Racha: 0</div></div>
@@ -325,7 +313,6 @@
       <div class="kpi"><div class="kpi-v" id="k-acc">0%</div><div class="kpi-l" id="k-att">Precisión · 0 intentos</div></div>
     </section>
 
-    <!-- WORKSPACE -->
     <section class="panel">
       <div class="tabs" role="tablist">
         <button type="button" class="tab-btn active" data-t="vocab" onclick="switchTab('vocab')">Vocabulario (250)</button>
@@ -334,7 +321,6 @@
         <button type="button" class="tab-btn" data-t="urna" onclick="switchTab('urna')">Urna / Sorteo</button>
       </div>
 
-      <!-- TAB 1: VOCABULARIO -->
       <div class="pane active" id="pane-vocab">
         <div class="row">
           <button type="button" class="btn btn-primary" onclick="registerPractice()">Registrar práctica de hoy</button>
@@ -358,7 +344,6 @@
         <div class="word-list" id="v-list"></div>
       </div>
 
-      <!-- TAB 2: FLASHCARDS -->
       <div class="pane" id="pane-flash">
         <div class="row">
           <select class="field" id="fc-filter" onchange="resetFc()">
@@ -385,7 +370,6 @@
         </div>
       </div>
 
-      <!-- TAB 3: CHALLENGE -->
       <div class="pane" id="pane-challenge">
         <div class="rules">
           <div><strong>Say–Spell–Say:</strong> Abre y cierra con la palabra.</div>
@@ -413,7 +397,6 @@
         <div id="ch-fb" style="font-size:0.88rem; min-height:22px;"></div>
       </div>
 
-      <!-- TAB 4: URNA / SORTEO -->
       <div class="pane" id="pane-urna">
         <div class="urna-grid">
           <div class="draw-box">
@@ -473,6 +456,7 @@
       <div class="row">
         <button type="button" class="btn btn-primary" onclick="exportCsv()">Exportar reporte CSV</button>
         <button type="button" class="btn" onclick="testAdamVoice()">Probar voz de Adam</button>
+        <button type="button" class="btn" onclick="stopAudio()">Detener audio</button>
       </div>
       <table>
         <thead><tr><th>Grupo</th><th>Código</th><th>NIP</th><th>Dominadas</th><th>Puntaje</th><th>Racha</th><th>Precisión</th></tr></thead>
@@ -497,7 +481,7 @@
 
   <script>
     // =========================================================
-    // PLANTILLA MAESTRA · SOLO CAMBIA ESTE BLOQUE POR ESCUELA
+    // PLANTILLA MAESTRA · CONFIGURACIÓN
     // =========================================================
     const CONFIG = {
       cct: '31EES0077X',
@@ -505,17 +489,15 @@
       location: 'Chacsinkín, Yucatán',
       phase: 'Fase Escuela',
       groupKey: 'jlsc2027',
-      voiceProfile: 'Adam',
       groups: ['1°A', '1°B'],
       perGroup: 10,
-      // Carpeta de audios MP3 generados con la voz de Adam (si existe)
+      audioMode: 'auto',
       audioPaths: {
-        words: ['audio/adam/words/', 'audio/words/', 'audio/'],
-        spells: ['audio/adam/spells/', 'audio/spells/', 'audio/spell/']
+        words: ['audio/adam/words/', 'audio/words/'],
+        spells: ['audio/adam/spells/', 'audio/spells/']
       }
     };
 
-    // Generar roster: 10 alumnos 1°A + 10 alumnos 1°B + 1 docente
     const ROSTER = [];
     CONFIG.groups.forEach((grp, gIdx) => {
       for (let i = 1; i <= CONFIG.perGroup; i++) {
@@ -529,7 +511,6 @@
     });
     ROSTER.push({ group: 'Docente', code: 'DOC-01', role: 'docente', nip: '777' });
 
-    // Banco base (reemplazar con tus 250 palabras reales)
     const BASE = [
       { n: 1, w: 'act', level: 'basic', def: 'v. to perform actions, to do things.', ex: "Let's act now, before it's too late.", maya: '' },
       { n: 2, w: 'Cuba', level: 'special', def: 'n. island nation in the Caribbean.', ex: 'Havana is the capital of Cuba.', maya: '' },
@@ -553,13 +534,25 @@
     })();
 
     // =========================================================
-    // MOTOR DE AUDIO · VOZ DE ADAM (MP3 + Fallback Web Speech)
+    // MOTOR DE AUDIO SIN EMPALMES NI DOBLE DISPARO (TOKEN LOCK)
     // =========================================================
     let currentAudio = null;
+    let audioToken = 0;
+
+    function setVoiceChip(label) {
+      const el = document.getElementById('voice-chip');
+      if (el) el.textContent = label;
+    }
 
     function stopAudio() {
+      audioToken += 1;
       if (currentAudio) {
-        try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (e) {}
+        try {
+          currentAudio.onended = null;
+          currentAudio.onerror = null;
+          currentAudio.pause();
+          currentAudio.src = '';
+        } catch (e) {}
         currentAudio = null;
       }
       if ('speechSynthesis' in window) {
@@ -567,85 +560,157 @@
       }
     }
 
-    function pickAdamFallbackVoice() {
+    function pickBestEnglishVoice() {
       if (!('speechSynthesis' in window)) return null;
       const voices = window.speechSynthesis.getVoices() || [];
-      // 1) Si el navegador tiene una voz llamada "Adam" o "Daniel"/"Alex"/"Aaron"/"David"/"Fred"/"Google US English"
-      const preferredNames = [
-        'adam', 'daniel', 'aaron', 'alex', 'david', 'mark', 'matthew',
-        'microsoft guy', 'microsoft christopher', 'microsoft eric',
-        'google us english', 'samantha'
-      ];
-      for (const name of preferredNames) {
-        const found = voices.find(v => /en[-_](US|GB)/i.test(v.lang) && v.name.toLowerCase().includes(name));
-        if (found) return found;
+      const preferred = ['adam', 'daniel', 'aaron', 'alex', 'david', 'mark', 'matthew', 'microsoft guy', 'google us english'];
+      for (const name of preferred) {
+        const v = voices.find(item => /^en[-_](US|GB)/i.test(item.lang) && item.name.toLowerCase().includes(name));
+        if (v) return v;
       }
-      return voices.find(v => /en[-_]US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang)) || null;
+      return voices.find(item => /^en[-_]US/i.test(item.lang)) || voices.find(item => /^en/i.test(item.lang)) || null;
     }
 
-    function speakFallback(text, rate = 0.9, pitch = 0.95) {
-      if (!('speechSynthesis' in window)) return;
+    function speakFallback(text, rate, token) {
+      if (token !== audioToken) return;
+      if (!('speechSynthesis' in window)) {
+        setVoiceChip('Audio: sin soporte');
+        return;
+      }
+      try { window.speechSynthesis.cancel(); } catch (e) {}
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'en-US';
       u.rate = rate;
-      u.pitch = pitch;
-      const v = pickAdamFallbackVoice();
-      if (v) u.voice = v;
+      u.pitch = 0.96;
+      const v = pickBestEnglishVoice();
+      if (v) {
+        u.voice = v;
+        setVoiceChip(`Audio: ${v.name.split(' ')[0]}`);
+      } else {
+        setVoiceChip('Audio: Sistema');
+      }
+      u.onend = () => { if (token === audioToken) setVoiceChip('Audio: Adam'); };
+      u.onerror = () => { if (token === audioToken) setVoiceChip('Audio: Adam'); };
       window.speechSynthesis.speak(u);
     }
 
-    function playSources(sources, fallbackText, rate = 0.9) {
+    function playSingleSequence(sources, fallbackText, rate = 0.9) {
       stopAudio();
-      let i = 0;
-      const next = () => {
-        if (i >= sources.length) {
-          speakFallback(fallbackText, rate, 0.95);
+      const myToken = audioToken;
+
+      if (CONFIG.audioMode === 'speech') {
+        speakFallback(fallbackText, rate, myToken);
+        return;
+      }
+
+      let idx = 0;
+      const tryNext = () => {
+        if (myToken !== audioToken) return;
+        if (idx >= sources.length) {
+          if (CONFIG.audioMode === 'auto') {
+            speakFallback(fallbackText, rate, myToken);
+          } else {
+            setVoiceChip('Audio: MP3 no hallado');
+          }
           return;
         }
-        const url = sources[i++];
+        const url = sources[idx++];
+        let moved = false;
+        const advanceOnce = () => {
+          if (moved || myToken !== audioToken) return;
+          moved = true;
+          tryNext();
+        };
+
         const audio = new Audio(url);
         audio.preload = 'auto';
         currentAudio = audio;
-        audio.addEventListener('error', next, { once: true });
-        audio.play().catch(next);
+        audio.onerror = advanceOnce;
+        audio.onended = () => {
+          if (myToken === audioToken) {
+            currentAudio = null;
+            setVoiceChip('Audio: Adam MP3');
+          }
+        };
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            if (myToken === audioToken) setVoiceChip('Audio: Adam MP3');
+          }).catch(advanceOnce);
+        }
       };
-      next();
+      tryNext();
     }
 
     function toSlug(w) {
       return String(w || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     }
 
-    function speakWord(word, num = null) {
-      const slug = toSlug(word);
+    function buildWordSources(word, num) {
+      const raw = String(word || '').trim();
+      const slug = toSlug(raw);
       const pad = num ? String(num).padStart(3, '0') : '';
-      const sources = [];
+      const hasCap = /^[A-Z]/.test(raw);
+      const names = [slug];
+      if (hasCap) names.push(`cap-${slug}`, raw);
+      if (pad) names.push(`${pad}-${slug}`, pad);
+      const uniqueNames = [...new Set(names.filter(Boolean))];
+      const urls = [];
       CONFIG.audioPaths.words.forEach(p => {
-        sources.push(`${p}${slug}.mp3`);
-        if (pad) sources.push(`${p}${pad}.mp3`, `${p}${pad}-${slug}.mp3`);
+        uniqueNames.forEach(name => urls.push(`${p}${name}.mp3`));
       });
-      playSources(sources, word, 0.9);
+      return [...new Set(urls)];
     }
 
-    function spellWord(word, num = null) {
-      const slug = toSlug(word);
+    function buildSpellSources(word, num) {
+      const raw = String(word || '').trim();
+      const slug = toSlug(raw);
       const pad = num ? String(num).padStart(3, '0') : '';
-      const sources = [];
+      const hasCap = /^[A-Z]/.test(raw);
+      const names = [slug];
+      if (hasCap) names.push(`cap-${slug}`, `spell-${slug}`);
+      if (pad) names.push(`${pad}-${slug}`, pad);
+      const uniqueNames = [...new Set(names.filter(Boolean))];
+      const urls = [];
       CONFIG.audioPaths.spells.forEach(p => {
-        sources.push(`${p}${slug}.mp3`);
-        if (pad) sources.push(`${p}${pad}.mp3`);
+        uniqueNames.forEach(name => urls.push(`${p}${name}.mp3`));
       });
-      const letters = String(word || '').split('').map(ch => {
+      return [...new Set(urls)];
+    }
+
+    function formatSpellingScript(word) {
+      const raw = String(word || '').trim();
+      const parts = [];
+      if (/^[A-Z]/.test(raw)) parts.push('Capital letter.');
+      const letters = raw.split('').map(ch => {
         if (ch === '-') return 'hyphen';
         if (ch === ' ') return 'space';
         if (ch === "'") return 'apostrophe';
+        if (/[A-Z]/.test(ch)) return `capital ${ch}`;
         return ch;
       }).join(', ');
-      playSources(sources, `${word}. ${letters}. ${word}`, 0.85);
+      return `${raw}. ${parts.join(' ')} ${letters}. ${raw}`.trim();
+    }
+
+    function findWordNumber(word) {
+      const found = WORDS.find(item => item.w === word);
+      return found ? found.n : null;
+    }
+
+    function speakWord(word, num = null) {
+      const resolvedNum = num ?? findWordNumber(word);
+      const sources = buildWordSources(word, resolvedNum);
+      playSingleSequence(sources, word, 0.9);
+    }
+
+    function spellWord(word, num = null) {
+      const resolvedNum = num ?? findWordNumber(word);
+      const sources = buildSpellSources(word, resolvedNum);
+      playSingleSequence(sources, formatSpellingScript(word), 0.84);
     }
 
     function testAdamVoice() {
-      speakWord('achievement', 10);
+      speakWord('achievement');
     }
 
     // =========================================================
@@ -719,13 +784,12 @@
       renderAll();
     }
 
-    // Tabs
     function switchTab(t) {
+      stopAudio();
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.t === t));
       document.querySelectorAll('.pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + t));
     }
 
-    // Acciones de estudio
     function registerPractice() {
       const today = new Date().toISOString().slice(0, 10);
       if (state.lastDay !== today) { state.streak += 1; state.lastDay = today; state.points += 15; saveState(); }
@@ -781,7 +845,6 @@
       `).join('');
     }
 
-    // Flashcards
     function fcList() {
       const f = document.getElementById('fc-filter').value;
       if (f === 'errors') return WORDS.filter(x => state.errors.includes(x.n));
@@ -799,14 +862,13 @@
       document.getElementById('fc-hint').textContent = fcFlip ? `${item.def} · “${item.ex}”` : 'Toca para ver definición y oración';
     }
     function flipFc() { fcFlip = !fcFlip; renderFc(); }
-    function nextFc() { fcIdx += 1; fcFlip = false; renderFc(); }
-    function prevFc() { fcIdx = Math.max(0, fcIdx - 1); fcFlip = false; renderFc(); }
-    function fcSpeak() { const l = fcList(); if (l.length) speakWord(l[fcIdx % l.length].w, l[fcIdx % l.length].n); }
-    function fcSpell() { const l = fcList(); if (l.length) spellWord(l[fcIdx % l.length].w, l[fcIdx % l.length].n); }
+    function nextFc() { stopAudio(); fcIdx += 1; fcFlip = false; renderFc(); }
+    function prevFc() { stopAudio(); fcIdx = Math.max(0, fcIdx - 1); fcFlip = false; renderFc(); }
+    function fcSpeak() { const l = fcList(); if (l.length) speakWord(l[fcIdx % l.length].w); }
+    function fcSpell() { const l = fcList(); if (l.length) spellWord(l[fcIdx % l.length].w); }
     function fcMaster() { const l = fcList(); if (l.length) { markMastered(l[fcIdx % l.length].n); nextFc(); } }
     function fcError() { const l = fcList(); if (l.length) { markError(l[fcIdx % l.length].n); nextFc(); } }
 
-    // Challenge
     function nextChallenge() {
       chCur = WORDS[Math.floor(Math.random() * WORDS.length)];
       chRound += 1;
@@ -814,7 +876,7 @@
       document.getElementById('ch-life').textContent = '';
       document.getElementById('ch-fb').textContent = '';
       document.getElementById('ch-input').value = '';
-      speakWord(chCur.w, chCur.n);
+      speakWord(chCur.w);
       clearInterval(chInt); chTime = 30;
       document.getElementById('ch-timer').textContent = '30s';
       chInt = setInterval(() => {
@@ -822,10 +884,10 @@
         if (chTime <= 0) clearInterval(chInt);
       }, 1000);
     }
-    function repeatChallenge() { speakWord(chCur.w, chCur.n); }
+    function repeatChallenge() { speakWord(chCur.w); }
     function lifeline(t) {
       const el = document.getElementById('ch-life');
-      if (t === 'repeat') { el.textContent = 'Repitiendo audio...'; speakWord(chCur.w, chCur.n); }
+      if (t === 'repeat') { el.textContent = 'Repitiendo audio...'; speakWord(chCur.w); }
       if (t === 'def') el.textContent = 'Definición: ' + chCur.def;
       if (t === 'sent') el.textContent = 'Oración: ' + chCur.ex;
     }
@@ -840,7 +902,6 @@
       saveState(); renderKpis();
     }
 
-    // Urna y sorteo
     function drawOrder(mode) {
       const list = ROSTER.filter(r => r.role === 'alumno' && (mode === 'all' || r.group === mode));
       const sh = [...list].sort(() => Math.random() - 0.5);
@@ -851,11 +912,10 @@
       document.getElementById('u-num').textContent = '#' + uWord.n;
       document.getElementById('u-word').textContent = uWord.w;
       document.getElementById('u-meta').textContent = uWord.def;
-      speakWord(uWord.w, uWord.n);
+      speakWord(uWord.w);
     }
-    function speakUrna() { if (uWord) speakWord(uWord.w, uWord.n); }
+    function speakUrna() { if (uWord) speakWord(uWord.w); }
 
-    // KPIs, tablas y exportación
     function renderKpis() {
       document.getElementById('k-mastered').textContent = `${state.mastered.length} / ${WORDS.length}`;
       document.getElementById('k-phase').textContent = `Palabras dominadas · ${CONFIG.phase}`;
@@ -913,7 +973,7 @@
           ['auth-theme-btn', 'app-theme-btn'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = lbl; });
         }
       } catch (e) {}
-      if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = () => pickAdamFallbackVoice();
+      if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = () => pickBestEnglishVoice();
     })();
   </script>
 </body>
