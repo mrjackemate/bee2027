@@ -390,7 +390,7 @@
       display: flex;
       flex-wrap: nowrap;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
       flex-shrink: 0;
     }
     .nav-link {
@@ -416,6 +416,7 @@
       gap: 6px;
       min-height: 38px;
       padding: 4px 10px;
+      margin-left: 18px;
       line-height: 1.05;
       white-space: nowrap;
     }
@@ -546,14 +547,16 @@
       border-top: var(--hairline);
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: var(--space-xs);
+      gap: 6px;
     }
     .phase-cell {
       background: var(--surface-container-low);
       border: var(--hairline);
       border-radius: var(--rounded);
-      padding: 0.45rem 0.5rem;
+      padding: 0.45rem 0.45rem;
       text-align: left;
+      min-width: 0;
+      overflow: hidden;
     }
     .phase-cell span {
       display: block;
@@ -565,10 +568,12 @@
     }
     .phase-cell strong {
       display: block;
-      font-size: 0.78rem;
+      font-size: clamp(0.68rem, 0.62rem + 0.14vw, 0.76rem);
       font-weight: 600;
       color: var(--on-surface);
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       margin-top: 2px;
     }
 
@@ -951,6 +956,7 @@
       .phase-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .nav-bar { flex-wrap: wrap; }
       .nav-links { width: 100%; flex-wrap: wrap; justify-content: flex-start; }
+      .theme-toggle-btn { margin-left: 0; }
       .nav-cta-group { margin-left: 0; }
     }
 
@@ -1092,7 +1098,7 @@
             </div>
             <div class="phase-cell">
               <span>Fase 03</span>
-              <strong>Modalidad · May</strong>
+              <strong>Mod. · May</strong>
             </div>
             <div class="phase-cell">
               <span>Fase 04</span>
