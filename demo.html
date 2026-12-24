@@ -1494,15 +1494,15 @@
         rules: [`capital`]
       },
       {
-        id: 18,
-        word: `map`,
+        id: 5,
+        word: `bee`,
         level: `basico`,
         levelLabel: `Básico`,
         pos: `noun`,
-        phonetic: `/mæp/`,
-        definition: `A diagrammatic representation of an area of land or sea showing physical features, cities, or roads.`,
-        example: `We checked the Yucatán highway map before starting the trip.`,
-        rules: []
+        phonetic: `/biː/`,
+        definition: `A flying insect that collects pollen and nectar from flowers and produces honey.`,
+        example: `A small bee landed gently on the yellow flower.`,
+        rules: [`double`]
       },
       {
         id: 46,
@@ -1805,6 +1805,8 @@
         if (lower === `y`) return `audio/letters/why.mp3`;
         return `audio/letters/${lower}.mp3`;
       }
+      const match = WORDS_BANK.find(function (w) { return w.word.toLowerCase() === clean.toLowerCase(); });
+      if (match) return `audio/${String(match.id).padStart(3, `0`)}.mp3`;
       return null;
     }
 
@@ -2361,6 +2363,9 @@
           } else {
             candidates.push(`audio/letters/${lower}.mp3`);
           }
+        } else {
+          const src = getAdamAudioSrc(item);
+          if (src) candidates.push(src);
         }
 
         const advance = function () {
