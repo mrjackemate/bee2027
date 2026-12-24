@@ -175,7 +175,7 @@
     /* Trust KPI bar */
     .trust-strip {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.75rem;
     }
     .trust-card {
@@ -465,14 +465,6 @@
   <div class="app-shell">
     <!-- HEADER -->
     <header class="hero-header">
-      <div class="header-top-row">
-        <span class="demo-pill">Cotización Comercial 2027 · Nivel Secundaria</span>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
-          <a href="demo.html" class="btn">← Probar Demo</a>
-          <a href="index.html" class="btn">Inicio</a>
-          <button type="button" class="btn" onclick="toggleTheme()" id="theme-toggle-btn">Modo Claro</button>
-        </div>
-      </div>
       <div class="brand-block">
         <div class="brand-left">
           <div class="brand-emblem" aria-hidden="true">
@@ -493,6 +485,10 @@
             <p class="main-subtitle">Spelling Bee Trainer · Pago Único sin Mensualidades · MXN</p>
           </div>
         </div>
+        <nav class="header-actions" aria-label="Acciones principales" style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="demo.html" class="btn">← Probar Demo</a>
+          <button type="button" class="btn" onclick="toggleTheme()" id="theme-toggle-btn">Modo Claro</button>
+        </nav>
       </div>
     </header>
 
@@ -509,10 +505,6 @@
       <div class="trust-card">
         <div class="trust-val">CFDI 4.0 · SAT</div>
         <div class="trust-lbl">Clave 43232402 · Opinión 32-D positiva</div>
-      </div>
-      <div class="trust-card">
-        <div class="trust-val">Garantía PROFECO</div>
-        <div class="trust-lbl">5 días hábiles si el NIP no ha sido activado</div>
       </div>
     </section>
 
@@ -737,27 +729,40 @@
           En <strong>Plantel Completo</strong> (200 a 600 alumnos) el precio base estimado inicia en <strong>$4,800 MXN</strong> y puede llegar a <strong>$6,000 MXN</strong> según matrícula exacta.
         </div>
 
-        <div style="display:grid; gap:0.65rem;">
-          <button type="submit" form="quote-form" class="btn btn-whatsapp" style="min-height:48px; font-size:0.8rem;">
+        <div style="display:flex; flex-direction:column; gap:0.65rem; align-items:center;">
+          <button type="submit" form="quote-form" class="btn btn-whatsapp" style="min-height:44px; padding:0 1.4rem; width:fit-content; font-size:0.8rem;">
             Enviar pedido por WhatsApp
           </button>
-          <button type="button" class="btn" onclick="copyOrderSummary()" style="min-height:44px; border-color: color-mix(in srgb, var(--primary) 45%, transparent); color: var(--primary);">
+          <button type="button" class="btn" onclick="copyOrderSummary()" style="min-height:42px; width:100%; border-color: color-mix(in srgb, var(--primary) 45%, transparent); color: var(--primary);">
             Copiar resumen de orden
           </button>
-          <button type="button" class="btn" onclick="sendEmailOrder()" style="min-height:42px;">Enviar por correo (contacto@joseluis.app)</button>
-          <a href="demo.html" class="btn" style="min-height:42px;">Volver a la Demo (15 palabras)</a>
+          <button type="button" class="btn" onclick="sendEmailOrder()" style="min-height:42px; width:100%;">Enviar por correo (contacto@joseluis.app)</button>
+          <a href="demo.html" class="btn" style="min-height:42px; width:100%;">Volver a la Demo (15 palabras)</a>
         </div>
 
         <div id="copy-feedback" style="font-size:0.8rem; color:var(--positive); text-align:center; min-height:18px;"></div>
 
         <div style="border-top:var(--hairline); padding-top:0.85rem; font-size:0.8rem; color:var(--on-surface-variant); display:grid; gap:0.35rem;">
           <div><strong style="color:var(--on-surface);">Activación:</strong> En menos de 24 h tras confirmar transferencia.</div>
-          <div><strong style="color:var(--on-surface);">Atención y cotizaciones:</strong> contacto@joseluis.app · <strong style="color:var(--on-surface);">Soporte:</strong> soporte@joseluis.app</div>
+          <div><strong style="color:var(--on-surface);">Atención y cotizaciones:</strong> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=contacto@joseluis.app" target="_blank" rel="noopener" style="color:var(--primary); text-decoration:none; border-bottom:1px solid color-mix(in srgb, var(--primary) 45%, transparent);">contacto@joseluis.app</a></div>
         </div>
       </aside>
     </div>
 
     <footer class="site-footer">
+      <div style="display:flex; justify-content:center; margin-bottom:0.25rem;" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="32" height="32" fill="none" stroke="currentColor" style="color:var(--primary);">
+          <circle cx="32" cy="32" r="29" stroke-width="1.75"/>
+          <line x1="29.5" y1="18.5" x2="25.5" y2="12" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="34.5" y1="18.5" x2="38.5" y2="12" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="32" cy="22" r="4" stroke-width="1.6"/>
+          <path d="M27.2 29 C16.5 22 12.5 31.5 21 35 C24 36.2 26.5 34 27.2 32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M36.8 29 C47.5 22 51.5 31.5 43 35 C40 36.2 37.5 34 36.8 32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="32" cy="37.5" rx="6.5" ry="11" stroke-width="1.6"/>
+          <line x1="25.7" y1="34.5" x2="38.3" y2="34.5" stroke-width="1.6"/>
+          <line x1="25.8" y1="40.5" x2="38.2" y2="40.5" stroke-width="1.6"/>
+        </svg>
+      </div>
       <p class="footer-line-1">© 2026–2027 Spelling Bee Trainer · Lic. José Luis Sánchez. Todos los derechos reservados.</p>
       <p class="footer-line-2">Plataforma web y banco de audios protegidos · Uso educativo autorizado · Precios en MXN</p>
     </footer>
@@ -893,8 +898,7 @@
         lines.push('Factura CFDI 4.0: No');
       }
       if (notes) lines.push('Notas: ' + notes);
-      return lines.join('
-');
+      return lines.join('\n');
     }
 
     function sendWhatsAppOrder() {
