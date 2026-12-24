@@ -1033,13 +1033,17 @@
     <header class="hero-header">
       <div class="header-top-row">
         <span class="demo-pill">Edición Demo Gratuita · Muestra Oficial Yucatán</span>
-        <button type="button" class="theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Alternar modo oscuro o claro">
+        <div style="display:flex; gap:var(--space-xs); align-items:center; flex-wrap:wrap;">
+          <a href="index.html#cotizador" class="btn btn-primary" style="text-decoration:none; min-height:44px;">Cotizar licencia</a>
+          <a href="index.html" class="theme-toggle" style="text-decoration:none;">← Inicio</a>
+          <button type="button" class="theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Alternar modo oscuro o claro">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
           <span id="theme-toggle-label">Modo Claro</span>
         </button>
+        </div>
       </div>
 
       <div class="brand-block">
@@ -1725,45 +1729,6 @@
       return WORDS_BANK[0];
     }
 
-   ### ¿Por qué no se escucha la voz de Adam en `Demo Gratuita v11`?
-
-Al revisar el código de **Spelling Bee Trainer 2027 - Demo Gratuita v11**, la razón es directa: **esa versión no tiene el motor de audio MP3 de Adam**.
-
-Su función `speakText` (alrededor de las **líneas 1728 a 1746**) solo llama a `window.speechSynthesis` —la voz robótica integrada del navegador— y nunca busca los archivos `audio/001.mp3`–`250.mp3` ni `audio/letters/*.mp3` que sí usaban versiones anteriores como `demo-v6.html`.
-
----
-
-### Cómo reactivar la voz de Adam en tu código de GitHub (sin cambiar nada más)
-
-#### 1. Verifica que la carpeta `audio/` esté en tu repositorio
-En GitHub, la carpeta `audio/` debe estar en el **mismo nivel** que tu archivo `demo.html` y contener:
-* Los audios de las palabras según su `id` oficial (por ejemplo, `audio/004.mp3` para *art*, `audio/032.mp3` para *cell*, `audio/250.mp3` para *father-in-law*).
-* La subcarpeta `audio/letters/` con las letras (`a.mp3` … `z.mp3`).
-
-#### 2. Reemplaza solo la función `speakText` en tu archivo de GitHub
-Busca en tu código de **Demo Gratuita v11** el bloque original (líneas **1728–1746**):
-
-```javascript
-    function speakText(text, rate, onEnd) {
-      if (typeof window === `undefined` || !(`speechSynthesis` in window)) {
-        if (typeof onEnd === `function`) setTimeout(onEnd, 420);
-        return;
-      }
-      try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = `en-US`;
-        utter.rate = rate || 0.95;
-        if (typeof onEnd === `function`) {
-          utter.onend = onEnd;
-          utter.onerror = onEnd;
-        }
-        window.speechSynthesis.speak(utter);
-      } catch (e) {
-        if (typeof onEnd === `function`) setTimeout(onEnd, 420);
-      }
-    }
-
     let adamCurrentAudio = null;
 
     function stopAdamAudio() {
@@ -1781,8 +1746,8 @@ Busca en tu código de **Demo Gratuita v11** el bloque original (líneas **1728�
     function getAdamAudioSrc(text) {
       if (!text) return null;
       const clean = text.trim();
-      const match = WORDS_BANK.find(w => w.word.toLowerCase() === clean.toLowerCase());
-      if (match) return `audio/${String(match.id).padStart(3, '0')}.mp3`;
+      const match = WORDS_BANK.find(function (w) { return w.word.toLowerCase() === clean.toLowerCase(); });
+      if (match) return `audio/${String(match.id).padStart(3, `0`)}.mp3`;
       if (/^[a-zA-Z]$/.test(clean)) return `audio/letters/${clean.toLowerCase()}.mp3`;
       return null;
     }
@@ -1793,9 +1758,9 @@ Busca en tu código de **Demo Gratuita v11** el bloque original (líneas **1728�
         try { window.speechSynthesis.cancel(); } catch (e) {}
       }
 
-      const done = () => { if (typeof onEnd === `function`) onEnd(); };
+      const done = function () { if (typeof onEnd === `function`) onEnd(); };
 
-      const fallbackTts = () => {
+      const fallbackTts = function () {
         if (typeof window === `undefined` || !(`speechSynthesis` in window)) {
           setTimeout(done, 420);
           return;
@@ -1819,13 +1784,13 @@ Busca en tu código de **Demo Gratuita v11** el bloque original (líneas **1728�
           adamCurrentAudio = audio;
           if (rate) audio.playbackRate = rate;
           let fellBack = false;
-          const onFail = () => {
+          const onFail = function () {
             if (fellBack) return;
             fellBack = true;
             if (adamCurrentAudio === audio) adamCurrentAudio = null;
             fallbackTts();
           };
-          audio.onended = () => {
+          audio.onended = function () {
             if (adamCurrentAudio === audio) adamCurrentAudio = null;
             done();
           };
@@ -1838,7 +1803,7 @@ Busca en tu código de **Demo Gratuita v11** el bloque original (líneas **1728�
 
       fallbackTts();
     }
-    
+
     function playTone(freq, durationMs, type) {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1860,6 +1825,9 @@ Busca en tu código de **Demo Gratuita v11** el bloque original (líneas **1728�
     }
 
     async function persistState() {
+      try {
+        localStorage.setItem(`sbt-demo-state-2027`, JSON.stringify(appState));
+      } catch (e) {}
       if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
         try {
           await window.notebookAppApi.setAppState(appState);
@@ -1949,6 +1917,7 @@ Busca en tu código de **Demo Gratuita v11** el bloque original (líneas **1728�
 
     function switchTool(tabName) {
       spellRunId++;
+      stopAdamAudio();
       if (`speechSynthesis` in window) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
       }
@@ -2915,6 +2884,20 @@ Busca en tu código de **Demo Gratuita v11** el bloque original (líneas **1728�
 
     /* INIT */
     async function initApp() {
+      try {
+        const localSaved = localStorage.getItem(`sbt-demo-state-2027`);
+        if (localSaved) {
+          const parsed = JSON.parse(localSaved);
+          if (parsed && typeof parsed === `object`) {
+            if (parsed.theme) appState.theme = parsed.theme;
+            if (parsed.activeTab) appState.activeTab = parsed.activeTab;
+            if (parsed.selectedWordId) appState.selectedWordId = parsed.selectedWordId;
+            if (Array.isArray(parsed.masteredIds)) appState.masteredIds = parsed.masteredIds;
+            if (parsed.listeningStats) appState.listeningStats = parsed.listeningStats;
+            if (parsed.urnaState) appState.urnaState = parsed.urnaState;
+          }
+        }
+      } catch (e) {}
       if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
         try {
           const saved = await window.notebookAppApi.getAppState();
