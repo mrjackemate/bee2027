@@ -512,8 +512,8 @@
         <div class="trust-lbl">Códigos anónimos con NIP individual (Base VIII)</div>
       </div>
       <div class="trust-card">
-        <div class="trust-val" style="display:flex;align-items:center;gap:0.4rem;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg> CFDI 4.0 · SAT</div>
-        <div class="trust-lbl">Clave 43232402 · Opinión 32-D positiva</div>
+        <div class="trust-val" style="display:flex;align-items:center;gap:0.4rem;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg> Facturación disponible</div>
+        <div class="trust-lbl">CFDI 4.0 · SAT - Clave 43232402</div>
       </div>
     </section>
 
@@ -677,8 +677,8 @@
               <input class="input-control" id="client-school" type="text" required oninput="clearFieldValidity(this)" placeholder="Ej. Sec. Estatal #77">
             </div>
             <div class="field-group">
-              <label class="field-label" for="client-city">Municipio y Estado</label>
-              <input class="input-control" id="client-city" type="text" placeholder="Ej. Peto, Yucatán">
+              <label class="field-label" for="client-city">Municipio y Estado *</label>
+              <input class="input-control" id="client-city" type="text" required oninput="clearFieldValidity(this)" placeholder="Ej. Peto, Yucatán">
             </div>
             <div class="field-group">
               <label class="field-label" for="client-email">Correo para entrega de accesos *</label>
@@ -688,11 +688,15 @@
               <label class="field-label" for="client-phone">Teléfono / WhatsApp *</label>
               <input class="input-control" id="client-phone" type="tel" required oninput="clearFieldValidity(this)" placeholder="10 dígitos">
             </div>
-            <div class="field-group full">
-              <label class="field-label" style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+            <div class="field-group full" style="border-top:var(--hairline); padding-top:0.85rem; gap:0.45rem;">
+              <div class="cat-label" style="margin:0;">Facturación</div>
+              <label class="field-label" style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; color:var(--on-surface);">
                 <input type="checkbox" id="need-cfdi" onchange="toggleCfdiFields()">
                 Requiero factura electrónica CFDI 4.0 (Clave SAT 43232402)
               </label>
+              <p style="margin:0; font-size:0.78rem; color:var(--on-surface-variant);">
+                Los precios mostrados son en MXN <strong>antes de IVA</strong>. Si requieres factura CFDI 4.0, el IVA se calcula y se desglosa aparte al emitir.
+              </p>
             </div>
 
             <div class="field-group full cfdi-fields" id="cfdi-box">
@@ -733,6 +737,9 @@
         </div>
 
         <div id="summary-lines"></div>
+        <div style="font-size:0.76rem; color:var(--on-surface-variant); margin-top:-0.5rem;">
+          * Precios en MXN antes de IVA. Si requieres factura CFDI 4.0, el IVA se aplica aparte.
+        </div>
 
         <div class="notice-box" id="plantel-note" style="display:none;">
           En <strong>Plantel Completo</strong> (200 a 600 alumnos) el precio base estimado inicia en <strong>$4,800 MXN</strong> y puede llegar a <strong>$6,000 MXN</strong> según matrícula exacta.
@@ -878,19 +885,21 @@
     function validateOrderForm(showAlert = true) {
       const nameEl = document.getElementById('client-name');
       const schoolEl = document.getElementById('client-school');
+      const cityEl = document.getElementById('client-city');
       const emailEl = document.getElementById('client-email');
       const phoneEl = document.getElementById('client-phone');
       const fb = document.getElementById('copy-feedback');
 
       const name = (nameEl.value || '').trim();
       const school = (schoolEl.value || '').trim();
+      const city = (cityEl.value || '').trim();
       const email = (emailEl.value || '').trim();
       const digits = (phoneEl.value || '').replace(/\D/g, '');
 
       const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
       const phoneOk = digits.length >= 10;
 
-      if (!name || !school || !emailOk || !phoneOk) {
+      if (!name || !school || !city || !emailOk || !phoneOk) {
         if (showAlert) {
           if (!name) {
             nameEl.reportValidity();
@@ -899,6 +908,10 @@
             schoolEl.setCustomValidity('Indica la escuela o plantel para dar seguimiento.');
             schoolEl.reportValidity();
             schoolEl.focus();
+          } else if (!city) {
+            cityEl.setCustomValidity('Indica el Municipio y Estado del plantel.');
+            cityEl.reportValidity();
+            cityEl.focus();
           } else if (!emailOk) {
             emailEl.setCustomValidity('Escribe un correo válido para enviar la cotización.');
             emailEl.reportValidity();
@@ -911,13 +924,14 @@
         }
         if (fb) {
           fb.style.color = 'var(--error)';
-          fb.textContent = 'Completa Nombre, Escuela, Correo válido y Teléfono (10 dígitos) antes de continuar.';
+          fb.textContent = 'Completa Nombre, Escuela, Municipio y Estado, Correo válido y Teléfono (10 dígitos) antes de continuar.';
         }
         return false;
       }
 
       nameEl.setCustomValidity('');
       schoolEl.setCustomValidity('');
+      cityEl.setCustomValidity('');
       emailEl.setCustomValidity('');
       phoneEl.setCustomValidity('');
       if (fb) {
@@ -964,12 +978,12 @@
       lines.push('Correo entrega: ' + email);
       lines.push('Teléfono: ' + phone);
       if (needCfdi) {
-        lines.push('Factura CFDI 4.0: SÍ');
+        lines.push('Factura CFDI 4.0: SÍ (IVA se desglosa/aplica aparte)');
         lines.push('RFC: ' + (document.getElementById('cfdi-rfc').value || 'Pendiente'));
         lines.push('CP Fiscal: ' + (document.getElementById('cfdi-cp').value || 'Pendiente'));
         lines.push('Razón Social: ' + (document.getElementById('cfdi-razon').value || 'Pendiente'));
       } else {
-        lines.push('Factura CFDI 4.0: No');
+        lines.push('Factura CFDI 4.0: No (precios en MXN antes de IVA)');
       }
       if (notes) lines.push('Notas: ' + notes);
       return lines.join('\n');
