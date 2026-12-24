@@ -456,6 +456,7 @@
       <div class="row">
         <button type="button" class="btn btn-primary" onclick="exportCsv()">Exportar reporte CSV</button>
         <button type="button" class="btn" onclick="testAdamVoice()">Probar voz de Adam</button>
+        <button type="button" class="btn" onclick="toggleAudioMode()" id="audio-mode-btn">Modo: Solo Adam MP3</button>
         <button type="button" class="btn" onclick="stopAudio()">Detener audio</button>
       </div>
       <table>
@@ -491,10 +492,12 @@
       groupKey: 'jlsc2027',
       groups: ['1°A', '1°B'],
       perGroup: 10,
-      audioMode: 'auto',
+      audioMode: 'mp3',
       audioPaths: {
-        words: ['audio/adam/words/', 'audio/words/'],
-        spells: ['audio/adam/spells/', 'audio/spells/']
+        words: ['audio/'],
+        letters: ['audio/letters/'],
+        spells: ['audio/spells/', 'audio/letters/'],
+        capitalCandidates: ['capital-letter.mp3', 'capital.mp3']
       }
     };
 
@@ -556,7 +559,12 @@
         currentAudio = null;
       }
       if ('speechSynthesis' in window) {
-        try { window.speechSynthesis.cancel(); } catch (e) {}
+        try {
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.pause();
+          window.speechSynthesis.resume();
+          window.speechSynthesis.cancel();
+        } catch (e) {}
       }
     }
 
@@ -604,38 +612,44 @@
       }
 
       let idx = 0;
+      let playedAny = false;
       const tryNext = () => {
         if (myToken !== audioToken) return;
         if (idx >= sources.length) {
-          if (CONFIG.audioMode === 'auto') {
+          if (!playedAny && CONFIG.audioMode === 'auto') {
             speakFallback(fallbackText, rate, myToken);
-          } else {
+          } else if (!playedAny) {
             setVoiceChip('Audio: MP3 no hallado');
           }
           return;
         }
         const url = sources[idx++];
-        let moved = false;
+        let settled = false;
         const advanceOnce = () => {
-          if (moved || myToken !== audioToken) return;
-          moved = true;
+          if (settled || myToken !== audioToken) return;
+          settled = true;
           tryNext();
         };
 
-        const audio = new Audio(url);
+        const audio = new Audio();
         audio.preload = 'auto';
         currentAudio = audio;
+
+        audio.oncanplaythrough = null;
         audio.onerror = advanceOnce;
         audio.onended = () => {
-          if (myToken === audioToken) {
-            currentAudio = null;
-            setVoiceChip('Audio: Adam MP3');
-          }
+          if (settled || myToken !== audioToken) return;
+          settled = true;
+          currentAudio = null;
+          setVoiceChip('Audio: Adam MP3');
         };
+        audio.src = url;
         const p = audio.play();
         if (p && typeof p.then === 'function') {
           p.then(() => {
-            if (myToken === audioToken) setVoiceChip('Audio: Adam MP3');
+            if (myToken !== audioToken) return;
+            playedAny = true;
+            setVoiceChip('Audio: Adam MP3');
           }).catch(advanceOnce);
         }
       };
@@ -650,46 +664,15 @@
       const raw = String(word || '').trim();
       const slug = toSlug(raw);
       const pad = num ? String(num).padStart(3, '0') : '';
-      const hasCap = /^[A-Z]/.test(raw);
-      const names = [slug];
-      if (hasCap) names.push(`cap-${slug}`, raw);
-      if (pad) names.push(`${pad}-${slug}`, pad);
+      const names = [];
+      if (pad) names.push(pad, `${pad}-${slug}`);
+      if (slug) names.push(slug);
       const uniqueNames = [...new Set(names.filter(Boolean))];
       const urls = [];
       CONFIG.audioPaths.words.forEach(p => {
         uniqueNames.forEach(name => urls.push(`${p}${name}.mp3`));
       });
       return [...new Set(urls)];
-    }
-
-    function buildSpellSources(word, num) {
-      const raw = String(word || '').trim();
-      const slug = toSlug(raw);
-      const pad = num ? String(num).padStart(3, '0') : '';
-      const hasCap = /^[A-Z]/.test(raw);
-      const names = [slug];
-      if (hasCap) names.push(`cap-${slug}`, `spell-${slug}`);
-      if (pad) names.push(`${pad}-${slug}`, pad);
-      const uniqueNames = [...new Set(names.filter(Boolean))];
-      const urls = [];
-      CONFIG.audioPaths.spells.forEach(p => {
-        uniqueNames.forEach(name => urls.push(`${p}${name}.mp3`));
-      });
-      return [...new Set(urls)];
-    }
-
-    function formatSpellingScript(word) {
-      const raw = String(word || '').trim();
-      const parts = [];
-      if (/^[A-Z]/.test(raw)) parts.push('Capital letter.');
-      const letters = raw.split('').map(ch => {
-        if (ch === '-') return 'hyphen';
-        if (ch === ' ') return 'space';
-        if (ch === "'") return 'apostrophe';
-        if (/[A-Z]/.test(ch)) return `capital ${ch}`;
-        return ch;
-      }).join(', ');
-      return `${raw}. ${parts.join(' ')} ${letters}. ${raw}`.trim();
     }
 
     function findWordNumber(word) {
@@ -703,10 +686,130 @@
       playSingleSequence(sources, word, 0.9);
     }
 
+    function playLetterQueue(urls, fallbackText, token) {
+      if (token !== audioToken) return;
+      if (!urls.length) {
+        if (CONFIG.audioMode === 'auto') speakFallback(fallbackText, 0.84, token);
+        return;
+      }
+      let idx = 0;
+      const next = () => {
+        if (token !== audioToken) return;
+        if (idx >= urls.length) {
+          currentAudio = null;
+          setVoiceChip('Audio: Adam MP3');
+          return;
+        }
+        const url = urls[idx++];
+        let settled = false;
+        const advance = () => {
+          if (settled || token !== audioToken) return;
+          settled = true;
+          next();
+        };
+        const audio = new Audio();
+        audio.preload = 'auto';
+        currentAudio = audio;
+        audio.onerror = advance;
+        audio.onended = () => {
+          if (settled || token !== audioToken) return;
+          settled = true;
+          advance();
+        };
+        audio.src = url;
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            if (token === audioToken) setVoiceChip('Audio: Adam MP3');
+          }).catch(advance);
+        }
+      };
+      next();
+    }
+
+    function buildCapitalQueue(letterBase) {
+      const caps = CONFIG.audioPaths.capitalCandidates || ['capital-letter.mp3', 'capital.mp3'];
+      return caps.map(fn => `${letterBase}${fn}`);
+    }
+
+    function playQueueWithOptionalFallback(items, fallbackText, token) {
+      if (token !== audioToken) return;
+      if (!items.length) {
+        if (CONFIG.audioMode === 'auto') speakFallback(fallbackText, 0.84, token);
+        return;
+      }
+      let i = 0;
+      const runNext = () => {
+        if (token !== audioToken) return;
+        if (i >= items.length) {
+          currentAudio = null;
+          setVoiceChip('Audio: Adam MP3');
+          return;
+        }
+        const entry = items[i++];
+        const urls = Array.isArray(entry) ? entry : [entry];
+        let uIdx = 0;
+        const tryUrl = () => {
+          if (token !== audioToken) return;
+          if (uIdx >= urls.length) { runNext(); return; }
+          const url = urls[uIdx++];
+          let settled = false;
+          const advance = () => {
+            if (settled || token !== audioToken) return;
+            settled = true;
+            tryUrl();
+          };
+          const audio = new Audio();
+          audio.preload = 'auto';
+          currentAudio = audio;
+          audio.onerror = advance;
+          audio.onended = () => {
+            if (settled || token !== audioToken) return;
+            settled = true;
+            runNext();
+          };
+          audio.src = url;
+          const p = audio.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              if (token === audioToken) setVoiceChip('Audio: Adam MP3');
+            }).catch(advance);
+          }
+        };
+        tryUrl();
+      };
+      runNext();
+    }
+
     function spellWord(word, num = null) {
-      const resolvedNum = num ?? findWordNumber(word);
-      const sources = buildSpellSources(word, resolvedNum);
-      playSingleSequence(sources, formatSpellingScript(word), 0.84);
+      stopAudio();
+      const myToken = audioToken;
+      const raw = String(word || '').trim();
+      const letterBase = (CONFIG.audioPaths.letters && CONFIG.audioPaths.letters[0]) || 'audio/letters/';
+      const items = [];
+      for (const ch of raw) {
+        if (ch === '-') { items.push(`${letterBase}hyphen.mp3`); continue; }
+        if (ch === ' ') { items.push(`${letterBase}space.mp3`); continue; }
+        if (ch === "'") { items.push(`${letterBase}apostrophe.mp3`); continue; }
+        const lower = ch.toLowerCase();
+        if (/[a-z]/.test(lower)) {
+          if (/[A-Z]/.test(ch)) {
+            items.push(buildCapitalQueue(letterBase));
+            items.push(`${letterBase}${lower}.mp3`);
+          } else {
+            items.push(`${letterBase}${lower}.mp3`);
+          }
+        }
+      }
+      const fallback = `${raw}. ${raw.split('').join(', ')}. ${raw}`;
+      playQueueWithOptionalFallback(items, fallback, myToken);
+    }
+
+    function toggleAudioMode() {
+      CONFIG.audioMode = CONFIG.audioMode === 'mp3' ? 'auto' : 'mp3';
+      const btn = document.getElementById('audio-mode-btn');
+      if (btn) btn.textContent = CONFIG.audioMode === 'mp3' ? 'Modo: Solo Adam MP3' : 'Modo: Auto (MP3 + Voz)';
+      setVoiceChip(CONFIG.audioMode === 'mp3' ? 'Audio: Solo Adam MP3' : 'Audio: Auto');
     }
 
     function testAdamVoice() {
