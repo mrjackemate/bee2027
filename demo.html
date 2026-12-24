@@ -1743,6 +1743,30 @@
       }
     }
 
+    function pickNaturalEnglishVoice() {
+      if (typeof window === `undefined` || !(`speechSynthesis` in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+
+      const preferred = [
+        function (v) { return /google us english/i.test(v.name); },
+        function (v) { return /samantha|ava|allison|nicky|evan|daniel|alex|tom/i.test(v.name) && /en/i.test(v.lang); },
+        function (v) { return /natural|enhanced|premium/i.test(v.name) && /en/i.test(v.lang); },
+        function (v) { return v.lang === `en-US` && !v.localService; },
+        function (v) { return /^en[-_]/i.test(v.lang); }
+      ];
+
+      for (let i = 0; i < preferred.length; i++) {
+        const found = voices.find(preferred[i]);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    if (typeof window !== `undefined` && `speechSynthesis` in window) {
+      window.speechSynthesis.onvoiceschanged = function () { pickNaturalEnglishVoice(); };
+    }
+
     function getAdamAudioSrc(text) {
       if (!text) return null;
       const clean = text.trim();
@@ -1752,7 +1776,7 @@
       return null;
     }
 
-    function speakText(text, rate, onEnd) {
+    function speakText(text, rate, onEnd, kind, wordId) {
       stopAdamAudio();
       if (typeof window !== `undefined` && `speechSynthesis` in window && window.speechSynthesis.speaking) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
@@ -1767,8 +1791,11 @@
         }
         try {
           const utter = new SpeechSynthesisUtterance(text);
-          utter.lang = `en-US`;
+          const voice = pickNaturalEnglishVoice();
+          if (voice) utter.voice = voice;
+          utter.lang = voice && voice.lang ? voice.lang : `en-US`;
           utter.rate = rate || 0.95;
+          utter.pitch = 1.0;
           utter.onend = done;
           utter.onerror = done;
           window.speechSynthesis.speak(utter);
@@ -1777,7 +1804,8 @@
         }
       };
 
-      const src = getAdamAudioSrc(text);
+      const useMp3 = kind !== `sentence` && kind !== `def`;
+      const src = useMp3 ? getAdamAudioSrc(text) : null;
       if (src) {
         try {
           const audio = new Audio(src);
@@ -2097,7 +2125,7 @@
 
     function speakInspectorSentence() {
       const w = getWordById(appState.selectedWordId);
-      speakText(w.example, 0.92);
+      speakText(w.example, 0.92, null, `sentence`, w.id);
     }
 
     function playInspectorSaySpellSay() {
@@ -2273,13 +2301,13 @@
       const out = document.getElementById(`fc-wildcard-output`);
       if (kind === `repeat`) {
         if (out) out.textContent = `Pronunciador: "${w.word}" (comodín usado en esta ronda)`;
-        speakText(w.word, 0.85);
+        speakText(w.word, 0.85, null, `word`, w.id);
       } else if (kind === `sentence`) {
         if (out) out.textContent = `Oración: "${w.example}"`;
-        speakText(w.example, 0.9);
+        speakText(w.example, 0.9, null, `sentence`, w.id);
       } else {
         if (out) out.textContent = `Definición: "${w.definition}"`;
-        speakText(w.definition, 0.92);
+        speakText(w.definition, 0.92, null, `def`, w.id);
       }
       renderFlashcard();
     }
@@ -2489,11 +2517,11 @@
       if (!hint) return;
       if (kind === `def`) {
         hint.textContent = `Definición: ${lcCurrentWord.definition}`;
-        speakText(lcCurrentWord.definition, 0.94);
+        speakText(lcCurrentWord.definition, 0.94, null, `def`, lcCurrentWord.id);
       } else {
         const masked = lcCurrentWord.example.replace(new RegExp(lcCurrentWord.word, `gi`), `_____`);
         hint.textContent = `Oración: "${masked}"`;
-        speakText(lcCurrentWord.example, 0.92);
+        speakText(lcCurrentWord.example, 0.92, null, `sentence`, lcCurrentWord.id);
       }
     }
 
