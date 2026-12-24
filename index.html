@@ -448,10 +448,7 @@
           </div>
         </div>
         <div style="display:flex; gap:0.45rem; flex-wrap:wrap; align-items:center;">
-          <a href="demo.html" class="btn btn-compact">Demo (15)</a>
-          <a href="cotizacion.html" class="btn btn-compact">Cotización</a>
           <button type="button" class="btn btn-compact" onclick="toggleTheme()" id="app-theme-btn">Modo Claro</button>
-          <button type="button" class="btn btn-compact" onclick="openModal('list-modal')">Cargar lista / fase</button>
           <button type="button" class="btn btn-compact" onclick="resetProgress()">Reiniciar</button>
           <button type="button" class="btn btn-compact" onclick="logoutSession()">Salir</button>
         </div>
@@ -857,23 +854,91 @@
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + tab));
     }
 
-    function speakText(text) {
+    let currentAudio = null;
+    function stopAudio() {
+      if (currentAudio) {
+        try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (e) {}
+        currentAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function speakSpeechFallback(text, rate = 0.92) {
       if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'en-US';
-      u.rate = 0.92;
+      u.rate = rate;
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const enVoice = voices.find(v => /en[-_](US|GB)/i.test(v.lang));
+      if (enVoice) u.voice = enVoice;
       window.speechSynthesis.speak(u);
     }
 
-    function spellText(word) {
-      const letters = word.split('').map(ch => {
+    function playAudioWithFallback(sources, fallbackText, rate = 0.92) {
+      stopAudio();
+      const list = Array.isArray(sources) ? sources : [sources];
+      let idx = 0;
+
+      const tryNext = () => {
+        if (idx >= list.length) {
+          speakSpeechFallback(fallbackText, rate);
+          return;
+        }
+        const url = list[idx++];
+        const audio = new Audio(url);
+        audio.preload = 'auto';
+        currentAudio = audio;
+        audio.addEventListener('error', tryNext, { once: true });
+        audio.play().catch(tryNext);
+      };
+
+      tryNext();
+    }
+
+    function wordAudioCandidates(word, num) {
+      const slug = String(word || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const padded = num ? String(num).padStart(3, '0') : '';
+      return [
+        `audio/words/${slug}.mp3`,
+        `audio/${slug}.mp3`,
+        padded ? `audio/words/${padded}-${slug}.mp3` : '',
+        padded ? `audio/${padded}.mp3` : ''
+      ].filter(Boolean);
+    }
+
+    function speakText(text, num = null) {
+      const clean = String(text || '').trim();
+      if (!clean) return;
+      const isSingleWord = !/[.!?]/.test(clean) && clean.split(/\s+/).length <= 2;
+      if (isSingleWord) {
+        playAudioWithFallback(wordAudioCandidates(clean, num), clean, 0.92);
+      } else {
+        stopAudio();
+        speakSpeechFallback(clean, 0.92);
+      }
+    }
+
+    function spellText(word, num = null) {
+      const clean = String(word || '').trim();
+      const slug = clean.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const letters = clean.split('').map(ch => {
         if (ch === '-') return 'hyphen';
         if (ch === ' ') return 'space';
         if (ch === "'") return 'apostrophe';
         return ch;
       }).join(', ');
-      speakText(`${word}. ${letters}. ${word}`);
+      const fallback = `${clean}. ${letters}. ${clean}`;
+      playAudioWithFallback(
+        [
+          `audio/spells/${slug}.mp3`,
+          `audio/spell/${slug}.mp3`,
+          num ? `audio/spells/${String(num).padStart(3, '0')}.mp3` : ''
+        ].filter(Boolean),
+        fallback,
+        0.86
+      );
     }
 
     function registerTodayPractice() {
@@ -936,8 +1001,8 @@
           <div style="font-size:0.86rem;"><strong>Definición:</strong> ${item.def}</div>
           <div style="font-size:0.84rem; color:var(--on-surface-variant);"><strong>Oración:</strong> “${item.ex}”</div>
           <div class="word-actions">
-            <button type="button" class="btn btn-compact" onclick="speakText('${item.w.replace(/'/g,"\\'")}')">Pronunciar</button>
-            <button type="button" class="btn btn-compact" onclick="spellText('${item.w.replace(/'/g,"\\'")}')">Deletrear en audio</button>
+            <button type="button" class="btn btn-compact" onclick="speakText('${item.w.replace(/'/g,"\\'")}', ${item.n})">Pronunciar</button>
+            <button type="button" class="btn btn-compact" onclick="spellText('${item.w.replace(/'/g,"\\'")}', ${item.n})">Deletrear en audio</button>
             <button type="button" class="btn btn-compact" onclick="markMastered(${item.n})">Marcar dominada</button>
             <button type="button" class="btn btn-compact" onclick="markError(${item.n})">A reforzar</button>
           </div>
@@ -970,8 +1035,8 @@
     function flipFlashcard() { fcFlipped = !fcFlipped; renderFlashcard(); }
     function nextFlashcard() { fcIndex += 1; fcFlipped = false; renderFlashcard(); }
     function prevFlashcard() { fcIndex = Math.max(0, fcIndex - 1); fcFlipped = false; renderFlashcard(); }
-    function speakCurrentFc() { const l = getFcList(); if (l.length) speakText(l[fcIndex % l.length].w); }
-    function spellCurrentFc() { const l = getFcList(); if (l.length) spellText(l[fcIndex % l.length].w); }
+    function speakCurrentFc() { const l = getFcList(); if (l.length) speakText(l[fcIndex % l.length].w, l[fcIndex % l.length].n); }
+    function spellCurrentFc() { const l = getFcList(); if (l.length) spellText(l[fcIndex % l.length].w, l[fcIndex % l.length].n); }
     function markFcMastered() { const l = getFcList(); if (l.length) { markMastered(l[fcIndex % l.length].n); nextFlashcard(); } }
     function markFcError() { const l = getFcList(); if (l.length) { markError(l[fcIndex % l.length].n); nextFlashcard(); } }
 
@@ -982,10 +1047,10 @@
       document.getElementById('ch-lifeline-output').textContent = '';
       document.getElementById('ch-feedback').textContent = '';
       document.getElementById('ch-input').value = '';
-      speakText(chCurrent.w);
+      speakText(chCurrent.w, chCurrent.n);
       startTimer();
     }
-    function speakChallengeWord() { speakText(chCurrent.w); }
+    function speakChallengeWord() { speakText(chCurrent.w, chCurrent.n); }
     function startTimer() {
       clearInterval(chInterval);
       chTimer = 30;
@@ -998,7 +1063,7 @@
     }
     function useLifeline(type) {
       const out = document.getElementById('ch-lifeline-output');
-      if (type === 'repeat') { out.textContent = 'Repitiendo palabra...'; speakText(chCurrent.w); }
+      if (type === 'repeat') { out.textContent = 'Repitiendo palabra...'; speakText(chCurrent.w, chCurrent.n); }
       if (type === 'def') out.textContent = 'Definición: ' + chCurrent.def;
       if (type === 'sent') out.textContent = 'Ejemplo: ' + chCurrent.ex;
     }
@@ -1035,9 +1100,9 @@
       document.getElementById('urna-num').textContent = '#' + urnaWord.n;
       document.getElementById('urna-word').textContent = urnaWord.w;
       document.getElementById('urna-meta').textContent = urnaWord.def;
-      speakText(urnaWord.w);
+      speakText(urnaWord.w, urnaWord.n);
     }
-    function speakUrnaWord() { if (urnaWord) speakText(urnaWord.w); }
+    function speakUrnaWord() { if (urnaWord) speakText(urnaWord.w, urnaWord.n); }
 
     function renderKpis() {
       document.getElementById('kpi-mastered').textContent = `${state.mastered.length} / ${activeWords.length}`;
