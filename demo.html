@@ -1080,7 +1080,7 @@
             <div class="progress-fill-bank" id="demo-scope-bar" style="width: 6%;"></div>
           </div>
           <div class="progress-subnote" id="demo-progress-subnote">
-            Muestra interactiva gratuita con 15 vocablos representativos (reglas de mayúsculas, letras repetidas sin «double» y guiones).
+            Muestra interactiva gratuita con 15 vocablos del banco oficial de 250 palabras (mayúsculas, letras repetidas sin «double» y niveles).
           </div>
         </div>
         <div>
@@ -1145,7 +1145,7 @@
         <div class="vocab-toolbar">
           <div class="field-group" style="flex:1 1 240px;">
             <label class="field-label" for="vocab-search">Buscar palabra o definición</label>
-            <input type="search" id="vocab-search" class="input-control" placeholder="Ej. Hawaii, noon, father-in-law…" oninput="setVocabSearch(this.value)">
+            <input type="search" id="vocab-search" class="input-control" placeholder="Ej. Hawaii, noon, harmonica…" oninput="setVocabSearch(this.value)">
           </div>
           <div class="field-group">
             <span class="field-label">Filtrar por nivel o regla oficial</span>
@@ -1606,14 +1606,14 @@
       },
       {
         id: 250,
-        word: `father-in-law`,
+        word: `harmonica`,
         level: `avanzado`,
-        levelLabel: `Regla SEGEY`,
+        levelLabel: `Avanzado`,
         pos: `noun`,
-        phonetic: `/ˈfɑːðər ɪn lɔː/`,
-        definition: `The father of one's husband or wife (oficial en reglas de palabras compuestas con guion).`,
-        example: `My father-in-law taught me how to play chess.`,
-        rules: [`hyphen`]
+        phonetic: `/hɑːrˈmɒnɪkə/`,
+        definition: `A small rectangular wind instrument played by blowing or drawing air through metal reeds.`,
+        example: `He played a soft melody on his harmonica.`,
+        rules: []
       }
     ];
 
@@ -2057,7 +2057,7 @@
         const isSel = w.id === appState.selectedWordId;
         const isMastered = appState.masteredIds.indexOf(w.id) !== -1;
         const alerts = getRuleMeta(w);
-        const numLabel = w.id === 250 ? `Regla SEGEY` : `#${String(w.id).padStart(3, `0`)}`;
+        const numLabel = `#${String(w.id).padStart(3, `0`)}`;
 
         let badgesHtml = `<span class="badge badge-muted">${w.levelLabel}</span>`;
         for (let a = 0; a < alerts.length; a++) {
@@ -2091,7 +2091,7 @@
     function renderInspector() {
       const w = getWordById(appState.selectedWordId);
       const isMastered = appState.masteredIds.indexOf(w.id) !== -1;
-      const numLabel = w.id === 250 ? `Ejemplo Oficial SEGEY` : `Banco #${String(w.id).padStart(3, `0`)} / 250`;
+      const numLabel = `Banco #${String(w.id).padStart(3, `0`)} / 250`;
 
       const metaEl = document.getElementById(`insp-meta`);
       const wordEl = document.getElementById(`insp-word`);
@@ -2288,7 +2288,7 @@
 
       if (idxBadge) idxBadge.textContent = `Tarjeta ${fcIndex + 1} de ${fcOrder.length}`;
       if (badgesEl) {
-        const numLabel = w.id === 250 ? `Regla SEGEY` : `#${String(w.id).padStart(3, `0`)}`;
+        const numLabel = `#${String(w.id).padStart(3, `0`)}`;
         let bHtml = `<span class="badge badge-gold">${numLabel} · ${w.levelLabel}</span>`;
         if (appState.masteredIds.indexOf(w.id) !== -1) {
           bHtml += `<span class="badge badge-ok">✓ Dominada</span>`;
@@ -2854,7 +2854,7 @@
         const w = WORDS_BANK[i];
         const isDrawn = drawn.indexOf(w.id) !== -1;
         const isCurr = w.id === appState.urnaState.currentWordId;
-        const tag = w.id === 250 ? `SEGEY` : `#${String(w.id).padStart(3, `0`)}`;
+        const tag = `#${String(w.id).padStart(3, `0`)}`;
         html += `<div class="urna-ball${isDrawn ? ` drawn` : ``}${isCurr ? ` active-draw` : ``}">${tag}</div>`;
       }
       grid.innerHTML = html;
@@ -2998,7 +2998,7 @@
 
       const w = getWordById(u.currentWordId);
       const isBlind = blindEl && blindEl.checked && !u.revealed;
-      const numLabel = w.id === 250 ? `Ejemplo SEGEY` : `Ficha #${String(w.id).padStart(3, `0`)}`;
+      const numLabel = `Ficha #${String(w.id).padStart(3, `0`)}`;
       const alerts = getRuleMeta(w);
       const alertsText = alerts.length > 0 ? alerts.map(function (a) { return a.badge; }).join(` · `) : `Sin alertas especiales`;
 
