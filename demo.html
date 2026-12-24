@@ -1850,7 +1850,7 @@
             if (fellBack) return;
             fellBack = true;
             if (adamCurrentAudio === audio) adamCurrentAudio = null;
-            fallbackTts();
+            done();
           };
           audio.onended = function () {
             if (adamCurrentAudio === audio) adamCurrentAudio = null;
@@ -2186,41 +2186,52 @@
       if (s1) s1.classList.add(`active-step`);
       if (statusEl) statusEl.textContent = `1. SAY: "${w.word}"`;
 
-      speakText(w.word, 0.9, function () {
+      function playTokenSequence(tokenList, idx, onDone) {
+        if (currentRun !== spellRunId) return;
+        clearTiles();
+        if (idx >= tokenList.length) {
+          onDone();
+          return;
+        }
+        const token = tokenList[idx];
+        const tile = document.getElementById(`insp-tile-${idx}`);
+        if (tile) tile.classList.add(`active-tile`);
+        if (statusEl) statusEl.textContent = `2. SPELL: "${token.speak}"`;
+
+        const afterPart = function () {
+          if (currentRun !== spellRunId) return;
+          setTimeout(function () { playTokenSequence(tokenList, idx + 1, onDone); }, 140);
+        };
+
+        if (token.type === `capital` && token.raw) {
+          // Pronuncia "capital letter" en audio/letters o Adam estricto sin TTS femenino
+          playAdamStrict(token.raw.toLowerCase(), 0.95, afterPart);
+        } else if (token.raw && /^[a-zA-Z]$/.test(token.raw)) {
+          playAdamStrict(token.raw.toLowerCase(), 0.95, afterPart);
+        } else {
+          playAdamStrict(token.speak, 0.95, afterPart);
+        }
+      }
+
+      playAdamStrict(w.word, 0.9, function () {
         if (currentRun !== spellRunId) return;
         if (s1) s1.classList.remove(`active-step`);
         if (sp) sp.classList.add(`active-step`);
 
-        let idx = 0;
-        function nextToken() {
-          if (currentRun !== spellRunId) return;
-          clearTiles();
-          if (idx >= tokens.length) {
+        setTimeout(function () {
+          playTokenSequence(tokens, 0, function () {
+            if (currentRun !== spellRunId) return;
             if (sp) sp.classList.remove(`active-step`);
             if (s2) s2.classList.add(`active-step`);
             if (statusEl) statusEl.textContent = `3. SAY (cierre): "${w.word}"`;
-            speakText(w.word, 0.9, function () {
+            playAdamStrict(w.word, 0.9, function () {
               if (currentRun !== spellRunId) return;
               if (s2) s2.classList.remove(`active-step`);
               if (statusEl) statusEl.textContent = `✓ Protocolo completado`;
               playTone(660, 120, `sine`);
             });
-            return;
-          }
-
-          const token = tokens[idx];
-          const tile = document.getElementById(`insp-tile-${idx}`);
-          if (tile) tile.classList.add(`active-tile`);
-          if (statusEl) statusEl.textContent = `2. SPELL: "${token.speak}"`;
-
-          idx++;
-          speakText(token.speak, 0.95, function () {
-            if (currentRun !== spellRunId) return;
-            setTimeout(nextToken, 140);
           });
-        }
-
-        setTimeout(nextToken, 220);
+        }, 220);
       });
     }
 
@@ -2355,7 +2366,9 @@
         if (currentRun !== spellRunId) return;
         if (idx >= queue.length) return;
         const item = queue[idx];
-        const lower = (item || ``).trim().toLowerCase();
+        const trimmed = (item || ``).trim();
+        const capMatch = /^capital letter ([a-zA-Z])$/i.exec(trimmed);
+        const lower = capMatch ? capMatch[1].toLowerCase() : trimmed.toLowerCase();
         const candidates = [];
         if (/^[a-zA-Z]$/.test(lower)) {
           if (lower === `y`) {
