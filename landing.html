@@ -447,7 +447,7 @@
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.05fr);
       gap: var(--space-xl);
       align-items: start;
     }
@@ -515,7 +515,7 @@
       background: var(--background);
       border: var(--hairline);
       border-radius: var(--rounded);
-      padding: var(--space-md);
+      padding: 0.9rem 0.95rem;
     }
     .ficha-item-label {
       font-family: var(--font-label);
@@ -527,11 +527,12 @@
     }
     .ficha-item-value {
       font-family: var(--font-headline);
-      font-size: 1.55rem;
+      font-size: clamp(1.22rem, 1.1rem + 0.35vw, 1.42rem);
       font-weight: 500;
-      line-height: 1.15;
+      line-height: 1.2;
       color: var(--on-surface);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
       margin: 0;
     }
     .ficha-item-note {
@@ -551,7 +552,7 @@
       background: var(--surface-container-low);
       border: var(--hairline);
       border-radius: var(--rounded);
-      padding: var(--space-sm);
+      padding: 0.45rem 0.5rem;
       text-align: left;
     }
     .phase-cell span {
@@ -564,9 +565,10 @@
     }
     .phase-cell strong {
       display: block;
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--on-surface);
+      white-space: nowrap;
       margin-top: 2px;
     }
 
