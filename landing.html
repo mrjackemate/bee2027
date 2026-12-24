@@ -349,7 +349,7 @@
     }
     .nav-bar {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
       gap: var(--space-md);
@@ -388,18 +388,20 @@
     }
     .nav-links {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
-      gap: var(--space-sm);
+      gap: 6px;
+      flex-shrink: 0;
     }
     .nav-link {
       display: inline-flex;
       align-items: center;
-      min-height: 40px;
-      padding: var(--space-xs) var(--space-md);
+      white-space: nowrap;
+      min-height: 38px;
+      padding: var(--space-xs) 10px;
       color: var(--on-surface-variant);
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 500;
       border-radius: var(--rounded);
       transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
@@ -408,12 +410,33 @@
       color: var(--on-surface);
       background: var(--surface-container);
     }
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 4px 10px;
+      line-height: 1.05;
+      white-space: nowrap;
+    }
+    .theme-toggle-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+    }
     .nav-cta-group {
       display: inline-flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
-      gap: var(--space-xs);
-      margin-left: var(--space-xs);
+      gap: 6px;
+      margin-left: 2px;
+      flex-shrink: 0;
+    }
+    .nav-cta-group .btn {
+      white-space: nowrap;
     }
 
     /* Hero */
@@ -924,7 +947,8 @@
       .container { padding-inline: var(--space-md); }
       .ficha-grid { grid-template-columns: 1fr; }
       .phase-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .nav-links { width: 100%; justify-content: flex-start; }
+      .nav-bar { flex-wrap: wrap; }
+      .nav-links { width: 100%; flex-wrap: wrap; justify-content: flex-start; }
       .nav-cta-group { margin-left: 0; }
     }
 
@@ -967,10 +991,10 @@
       <nav class="nav-links" aria-label="Navegación principal">
         <a href="#herramientas" class="nav-link">Herramientas</a>
         <a href="#paquetes" class="nav-link">Paquetes</a>
-        <a href="#faq" class="nav-link">Preguntas Frecuentes</a>
-        <button type="button" class="btn btn-ghost btn-sm" id="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar entre modo claro y modo oscuro">
-          <i data-lucide="sun" width="15" height="15" id="theme-icon" aria-hidden="true"></i>
-          <span id="theme-label">Modo Claro</span>
+        <a href="#faq" class="nav-link">FAQs</a>
+        <button type="button" class="btn btn-ghost btn-sm theme-toggle-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar entre modo claro y modo oscuro">
+          <i data-lucide="sun" width="14" height="14" id="theme-icon" aria-hidden="true"></i>
+          <span class="theme-toggle-text" id="theme-label"><span>Modo</span><span>Claro</span></span>
         </button>
         <div class="nav-cta-group">
           <a href="demo.html" class="btn btn-outline-brass btn-sm">Muestra</a>
@@ -1583,11 +1607,11 @@
       const icon = document.getElementById(`theme-icon`);
       if (theme === `light`) {
         root.setAttribute(`data-theme`, `light`);
-        if (label) label.textContent = `Modo Oscuro`;
+        if (label) label.innerHTML = `<span>Modo</span><span>Oscuro</span>`;
         if (icon) icon.setAttribute(`data-lucide`, `moon`);
       } else {
         root.removeAttribute(`data-theme`);
-        if (label) label.textContent = `Modo Claro`;
+        if (label) label.innerHTML = `<span>Modo</span><span>Claro</span>`;
         if (icon) icon.setAttribute(`data-lucide`, `sun`);
       }
       if (window.lucide && typeof window.lucide.createIcons === `function`) {
@@ -1739,8 +1763,7 @@
       if (school) waLines.push(`• Escuela / Zona: ` + school);
       waLines.push(``, `Quedo atento a las instrucciones de pago y entrega de códigos anónimos.`);
 
-      if (waEl) waEl.textContent = waLines.join(`
-`);
+      if (waEl) waEl.textContent = waLines.join(`\n`);
     }
 
     function copyWhatsAppMessage() {
