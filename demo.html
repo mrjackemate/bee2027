@@ -1495,6 +1495,7 @@
       },
       {
         id: 5,
+        audioSrc: `audio/letters/b.mp3`,
         word: `bee`,
         level: `basico`,
         levelLabel: `Básico`,
@@ -1806,7 +1807,10 @@
         return `audio/letters/${lower}.mp3`;
       }
       const match = WORDS_BANK.find(function (w) { return w.word.toLowerCase() === clean.toLowerCase(); });
-      if (match) return `audio/${String(match.id).padStart(3, `0`)}.mp3`;
+      if (match) {
+        if (match.audioSrc) return match.audioSrc;
+        return `audio/${String(match.id).padStart(3, `0`)}.mp3`;
+      }
       return null;
     }
 
@@ -2204,8 +2208,22 @@
         };
 
         if (token.type === `capital` && token.raw) {
-          // Pronuncia "capital letter" en audio/letters o Adam estricto sin TTS femenino
-          playAdamStrict(token.raw.toLowerCase(), 0.95, afterPart);
+          const capAudio = new Audio(`audio/letters/capital-letter.mp3`);
+          adamCurrentAudio = capAudio;
+          const playLetterOnly = function () {
+            if (currentRun !== spellRunId) return;
+            playAdamStrict(token.raw.toLowerCase(), 0.95, afterPart);
+          };
+          capAudio.onended = function () {
+            if (adamCurrentAudio === capAudio) adamCurrentAudio = null;
+            playLetterOnly();
+          };
+          capAudio.onerror = function () {
+            if (adamCurrentAudio === capAudio) adamCurrentAudio = null;
+            playLetterOnly();
+          };
+          const p = capAudio.play();
+          if (p && typeof p.catch === `function`) p.catch(playLetterOnly);
         } else if (token.raw && /^[a-zA-Z]$/.test(token.raw)) {
           playAdamStrict(token.raw.toLowerCase(), 0.95, afterPart);
         } else {
@@ -2370,6 +2388,10 @@
         const capMatch = /^capital letter ([a-zA-Z])$/i.exec(trimmed);
         const lower = capMatch ? capMatch[1].toLowerCase() : trimmed.toLowerCase();
         const candidates = [];
+        if (capMatch) {
+          // Si existe audio/letters/capital-letter.mp3 se reproduce antes; si no, va directo a la letra
+          candidates.push(`audio/letters/capital-letter.mp3`);
+        }
         if (/^[a-zA-Z]$/.test(lower)) {
           if (lower === `y`) {
             candidates.push(`audio/letters/why.mp3`, `audio/letters/y.mp3`);
@@ -2377,8 +2399,13 @@
             candidates.push(`audio/letters/${lower}.mp3`);
           }
         } else {
-          const src = getAdamAudioSrc(item);
-          if (src) candidates.push(src);
+          const match = WORDS_BANK.find(function (w) { return w.word.toLowerCase() === lower; });
+          if (match && match.audioSrc) {
+            candidates.push(match.audioSrc);
+          } else {
+            const src = getAdamAudioSrc(item);
+            if (src) candidates.push(src);
+          }
         }
 
         const advance = function () {
