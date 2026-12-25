@@ -333,11 +333,12 @@
         </div>
         <div class="pills" id="v-filters">
           <button type="button" class="pill active" data-f="all" onclick="setFilter('all')">Todas</button>
+          <button type="button" class="pill" data-f="upper" onclick="setFilter('upper')">Mayúsculas</button>
+          <button type="button" class="pill" data-f="repeat" onclick="setFilter('repeat')">Repetidas (Sin «double»)</button>
+          <button type="button" class="pill" data-f="hyphen" onclick="setFilter('hyphen')">Guiones</button>
           <button type="button" class="pill" data-f="basic" onclick="setFilter('basic')">Básico</button>
           <button type="button" class="pill" data-f="mid" onclick="setFilter('mid')">Intermedio</button>
           <button type="button" class="pill" data-f="adv" onclick="setFilter('adv')">Avanzado</button>
-          <button type="button" class="pill" data-f="special" onclick="setFilter('special')">Mayúsculas / Dobles / Guion</button>
-          <button type="button" class="pill" data-f="maya" onclick="setFilter('maya')">Puente Maya</button>
           <button type="button" class="pill" data-f="errors" onclick="setFilter('errors')">Mis Errores</button>
         </div>
         <div class="meta" id="v-count">Mostrando 250 palabras</div>
@@ -348,10 +349,12 @@
         <div class="row">
           <select class="field" id="fc-filter" onchange="resetFc()">
             <option value="all">Todas</option>
+            <option value="upper">Mayúsculas</option>
+            <option value="repeat">Repetidas (Sin «double»)</option>
+            <option value="hyphen">Guiones</option>
             <option value="basic">Básico</option>
             <option value="mid">Intermedio</option>
             <option value="adv">Avanzado</option>
-            <option value="special">Mayúsculas / Dobles / Guion</option>
             <option value="errors">Mis Errores</option>
           </select>
           <span class="meta" id="fc-counter">Tarjeta 1 / 250</span>
@@ -407,15 +410,39 @@
               <button type="button" class="btn" onclick="drawOrder('1°B')">Solo 1°B (10)</button>
             </div>
             <div class="order-list" id="order-list"></div>
+            <div style="margin-top:0.75rem; border-top:1px solid var(--line); padding-top:0.75rem; text-align:left;">
+              <div class="meta" style="margin-bottom:0.35rem;">Historial del sorteo</div>
+              <div id="u-history" class="meta" style="max-height:160px; overflow-y:auto; display:grid; gap:0.25rem;">Sin turnos registrados en esta sesión.</div>
+            </div>
           </div>
           <div class="draw-box">
-            <div class="meta">Urna digital de palabras (1–250)</div>
+            <div class="row" style="justify-content:center;">
+              <button type="button" class="pill active" id="u-mode-prac" onclick="setUrnaMode('practica')">Ronda de Práctica</button>
+              <button type="button" class="pill" id="u-mode-elim" onclick="setUrnaMode('eliminatoria')">Ronda Eliminatoria</button>
+            </div>
+            <div class="row" style="justify-content:space-between; align-items:center; width:100%;">
+              <span class="chip" id="u-remaining">Fichas en urna: 250 / 250</span>
+              <button type="button" class="btn" onclick="resetUrna()">Reiniciar urna</button>
+            </div>
+            <label class="meta" style="display:flex; gap:0.4rem; align-items:center; justify-content:center; cursor:pointer;">
+              <input type="checkbox" id="u-pronouncer" onchange="renderUrnaWord()"> Modo Pronunciador (ocultar palabra al concursante)
+            </label>
+            <div class="row" style="justify-content:center; align-items:center;">
+              <span class="chip" id="u-round-lbl">Ronda 1 · Práctica</span>
+              <span class="chip" id="u-timer">30.0s</span>
+            </div>
             <div class="draw-num" id="u-num">—</div>
             <div id="u-word" style="font-family:var(--font-head); font-size:1.55rem; color:var(--primary);">Urna lista</div>
-            <div class="meta" id="u-meta">Presiona «Sacar palabra»</div>
+            <div class="meta" id="u-meta">Presiona «Sacar ficha aleatoria»</div>
             <div class="row" style="justify-content:center;">
-              <button type="button" class="btn btn-primary" onclick="drawWord()">Sacar palabra</button>
-              <button type="button" class="btn" onclick="speakUrna()">Pronunciar</button>
+              <button type="button" class="btn btn-primary" onclick="drawWord()">Sacar ficha aleatoria</button>
+              <button type="button" class="btn" onclick="startUrnaTimer()">Iniciar 30s</button>
+              <button type="button" class="btn" onclick="speakUrna()">Anunciar palabra</button>
+              <button type="button" class="btn" onclick="toggleUrnaReveal()">Mostrar / Ocultar</button>
+            </div>
+            <div class="row" style="justify-content:center; margin-top:0.2rem;">
+              <button type="button" class="btn" style="border-color:var(--ok); color:var(--ok);" onclick="recordUrnaResult(true)">✓ Aprobado (Pasa ronda)</button>
+              <button type="button" class="btn" style="border-color:var(--err); color:var(--err);" onclick="recordUrnaResult(false)">✕ Error / Descalificación</button>
             </div>
           </div>
         </div>
@@ -1151,10 +1178,11 @@
         if (vFilter === 'basic' && item.level !== 'basic') return false;
         if (vFilter === 'mid' && item.level !== 'mid') return false;
         if (vFilter === 'adv' && item.level !== 'adv') return false;
-        if (vFilter === 'special' && !/[A-Z\- ]/.test(item.w)) return false;
-        if (vFilter === 'maya' && !item.maya) return false;
+        if (vFilter === 'upper' && !/[A-Z]/.test(item.w)) return false;
+        if (vFilter === 'repeat' && !/([a-zA-Z])\1/i.test(item.w)) return false;
+        if (vFilter === 'hyphen' && !item.w.includes('-')) return false;
         if (vFilter === 'errors' && !state.errors.includes(item.n)) return false;
-        if (q) return item.w.toLowerCase().includes(q) || String(item.n) === q;
+        if (q) return item.w.toLowerCase().includes(q) || item.def.toLowerCase().includes(q) || String(item.n) === q;
         return true;
       });
       if (s === 'alpha') list = [...list].sort((a, b) => a.w.localeCompare(b.w));
@@ -1182,7 +1210,9 @@
     function fcList() {
       const f = document.getElementById('fc-filter').value;
       if (f === 'errors') return WORDS.filter(x => state.errors.includes(x.n));
-      if (f === 'special') return WORDS.filter(x => /[A-Z\- ]/.test(x.w));
+      if (f === 'upper') return WORDS.filter(x => /[A-Z]/.test(x.w));
+      if (f === 'repeat') return WORDS.filter(x => /([a-zA-Z])\1/i.test(x.w));
+      if (f === 'hyphen') return WORDS.filter(x => x.w.includes('-'));
       if (f === 'all') return WORDS;
       return WORDS.filter(x => x.level === f);
     }
@@ -1241,14 +1271,94 @@
       const sh = [...list].sort(() => Math.random() - 0.5);
       document.getElementById('order-list').innerHTML = sh.map((r, i) => `<span class="order-item">#${i + 1} ${r.group} · ${r.code}</span>`).join('');
     }
-    function drawWord() {
-      uWord = WORDS[Math.floor(Math.random() * WORDS.length)];
-      document.getElementById('u-num').textContent = '#' + uWord.n;
-      document.getElementById('u-word').textContent = uWord.w;
-      document.getElementById('u-meta').textContent = uWord.def;
-      speakWord(uWord.w);
+    let uPool = WORDS.map(x => x.n);
+    let uMode = 'practica';
+    let uRound = 1;
+    let uHidden = false;
+    let uTime = 30.0;
+    let uTimerInt = null;
+    let uHistory = [];
+
+    function setUrnaMode(m) {
+      uMode = m;
+      document.getElementById('u-mode-prac').classList.toggle('active', m === 'practica');
+      document.getElementById('u-mode-elim').classList.toggle('active', m === 'eliminatoria');
+      updateUrnaRoundLabel();
     }
-    function speakUrna() { if (uWord) speakWord(uWord.w); }
+    function updateUrnaRoundLabel() {
+      const lbl = uMode === 'practica' ? 'Práctica' : 'Eliminatoria';
+      const el = document.getElementById('u-round-lbl');
+      if (el) el.textContent = `Ronda ${uRound} · ${lbl}`;
+    }
+    function resetUrna() {
+      clearInterval(uTimerInt);
+      uPool = WORDS.map(x => x.n);
+      uWord = null;
+      uRound = 1;
+      uTime = 30.0;
+      uHidden = false;
+      uHistory = [];
+      document.getElementById('u-remaining').textContent = `Fichas en urna: ${uPool.length} / ${WORDS.length}`;
+      document.getElementById('u-num').textContent = '—';
+      document.getElementById('u-word').textContent = 'Urna lista';
+      document.getElementById('u-meta').textContent = 'Presiona «Sacar ficha aleatoria»';
+      document.getElementById('u-timer').textContent = '30.0s';
+      document.getElementById('u-history').textContent = 'Sin turnos registrados en esta sesión.';
+      updateUrnaRoundLabel();
+    }
+    function renderUrnaWord() {
+      if (!uWord) return;
+      const pronouncerOn = document.getElementById('u-pronouncer').checked;
+      const shouldHide = pronouncerOn && uHidden;
+      document.getElementById('u-num').textContent = '#' + uWord.n;
+      document.getElementById('u-word').textContent = shouldHide ? '••••••••' : uWord.w;
+      document.getElementById('u-meta').textContent = shouldHide ? 'Palabra oculta (Modo Pronunciador activo).' : uWord.def;
+    }
+    function toggleUrnaReveal() {
+      if (!uWord) return;
+      uHidden = !uHidden;
+      renderUrnaWord();
+    }
+    function startUrnaTimer() {
+      clearInterval(uTimerInt);
+      uTime = 30.0;
+      document.getElementById('u-timer').textContent = uTime.toFixed(1) + 's';
+      uTimerInt = setInterval(() => {
+        uTime = Math.max(0, uTime - 0.1);
+        document.getElementById('u-timer').textContent = uTime.toFixed(1) + 's';
+        if (uTime <= 0) clearInterval(uTimerInt);
+      }, 100);
+    }
+    function drawWord() {
+      if (!uPool.length) {
+        document.getElementById('u-word').textContent = 'Urna vacía';
+        document.getElementById('u-meta').textContent = 'Presiona «Reiniciar urna» para volver a sortear.';
+        return;
+      }
+      const idx = Math.floor(Math.random() * uPool.length);
+      const pickedNum = uPool.splice(idx, 1)[0];
+      uWord = WORDS.find(x => x.n === pickedNum);
+      uHidden = document.getElementById('u-pronouncer').checked;
+      clearInterval(uTimerInt);
+      uTime = 30.0;
+      document.getElementById('u-timer').textContent = '30.0s';
+      document.getElementById('u-remaining').textContent = `Fichas en urna: ${uPool.length} / ${WORDS.length}`;
+      renderUrnaWord();
+      speakWord(uWord.w, uWord.n);
+    }
+    function recordUrnaResult(passed) {
+      if (!uWord) return;
+      clearInterval(uTimerInt);
+      const lbl = uMode === 'practica' ? 'Práctica' : 'Eliminatoria';
+      const status = passed ? '✓ Aprobado' : '✕ Error';
+      uHistory.unshift(`Ronda ${uRound} (${lbl}) · #${uWord.n} ${uWord.w} — ${status}`);
+      document.getElementById('u-history').innerHTML = uHistory.map(h => `<div>${h}</div>`).join('');
+      uRound += 1;
+      updateUrnaRoundLabel();
+      uHidden = false;
+      renderUrnaWord();
+    }
+    function speakUrna() { if (uWord) speakWord(uWord.w, uWord.n); }
 
     function renderKpis() {
       document.getElementById('k-mastered').textContent = `${state.mastered.length} / ${WORDS.length}`;
