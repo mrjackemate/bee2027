@@ -155,14 +155,55 @@
     }
     .pill.active { background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary); border-color: var(--primary); }
 
-    .word-list { display: grid; gap: 0.6rem; max-height: 580px; overflow-y: auto; padding-right: 0.25rem; }
+    .vocab-layout {
+      display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+      gap: 1rem; align-items: start;
+    }
+    .word-list { display: grid; gap: 0.5rem; max-height: 560px; overflow-y: auto; padding-right: 0.25rem; }
     .word-card {
       background: var(--bg); border: 1px solid var(--line);
-      border-radius: var(--r); padding: 0.85rem 1rem; display: grid; gap: 0.35rem;
+      border-radius: var(--r); padding: 0.72rem 0.85rem; display: grid; gap: 0.25rem;
+      cursor: pointer; text-align: left; transition: border-color 140ms ease, background 140ms ease;
     }
-    .word-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-    .word-text { font-family: var(--font-head); font-size: 1.4rem; font-weight: 600; color: var(--primary); }
+    .word-card:hover { border-color: var(--outline); background: var(--surface-low); }
+    .word-card.active { border-color: var(--primary); background: var(--primary-soft); }
+    .word-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .word-text { font-family: var(--font-head); font-size: 1.3rem; font-weight: 600; color: var(--primary); }
     .meta { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+    .detail-card {
+      background: var(--bg); border: 1px solid var(--outline);
+      border-radius: var(--r-lg); padding: 1.25rem 1.35rem; display: grid; gap: 0.9rem;
+    }
+    .detail-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; }
+    .detail-word { margin: 0; font-family: var(--font-head); font-size: 2.3rem; line-height: 1; color: var(--primary); }
+    .ipa-line { font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
+    .ex-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.25rem; }
+    .alert-box {
+      border: 1px solid color-mix(in srgb, var(--warn) 55%, transparent);
+      background: color-mix(in srgb, var(--warn) 10%, transparent);
+      border-radius: var(--r); padding: 0.7rem 0.9rem; font-size: 0.82rem;
+    }
+    .seq-box {
+      border: 1px solid var(--line); background: var(--surface-low);
+      border-radius: var(--r); padding: 0.85rem 0.95rem; display: grid; gap: 0.6rem;
+    }
+    .seq-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+    .seq-step {
+      border: 1px solid var(--line); background: var(--bg);
+      border-radius: var(--r); padding: 0.55rem 0.65rem; font-size: 0.78rem;
+    }
+    .seq-step.active { border-color: var(--primary); color: var(--primary); font-weight: 600; }
+    .tiles { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .tile {
+      min-width: 34px; padding: 0.28rem 0.5rem; border-radius: var(--r);
+      border: 1px solid var(--outline); background: var(--surface);
+      font-family: var(--font-mono); font-size: 0.78rem; text-align: center;
+    }
+    .tile.cap { border-color: var(--primary); color: var(--primary); font-weight: 700; }
+    @media (max-width: 820px) {
+      .vocab-layout { grid-template-columns: 1fr; }
+      .seq-steps { grid-template-columns: 1fr; }
+    }
 
     .flashcard {
       background: var(--bg); border: 1px solid var(--outline);
@@ -297,7 +338,6 @@
         <div class="row">
           <span class="chip" id="user-chip">Invitado</span>
           <span class="chip" id="streak-chip">🔥 0 Días</span>
-          <span class="chip" id="voice-chip" title="Estado del motor de audio">Audio: Adam</span>
         </div>
         <div class="row">
           <button type="button" class="btn" onclick="openModal('parents-modal')">Padres</button>
@@ -324,7 +364,7 @@
       <div class="pane active" id="pane-vocab">
         <div class="row">
           <button type="button" class="btn btn-primary" onclick="registerPractice()">Registrar práctica de hoy</button>
-          <input class="field" id="v-search" type="search" style="flex:1; min-width:200px;" placeholder="Buscar palabra o número (1–250)" oninput="renderVocab()">
+          <input class="field" id="v-search" type="search" style="flex:1; min-width:200px;" placeholder="Buscar palabra o definición (Ej. Hawaii, noon, harmonica)" oninput="renderVocab()">
           <select class="field" id="v-sort" onchange="renderVocab()">
             <option value="num">Numeración oficial (1–250)</option>
             <option value="alpha">Alfabético (A–Z)</option>
@@ -342,7 +382,10 @@
           <button type="button" class="pill" data-f="errors" onclick="setFilter('errors')">Mis Errores</button>
         </div>
         <div class="meta" id="v-count">Mostrando 250 palabras</div>
-        <div class="word-list" id="v-list"></div>
+        <div class="vocab-layout">
+          <div class="word-list" id="v-list"></div>
+          <div class="detail-card" id="v-detail"></div>
+        </div>
       </div>
 
       <div class="pane" id="pane-flash">
@@ -451,7 +494,7 @@
 
     <footer>
       <p class="f1">© 2026–2027 Spelling Bee Trainer · Lic. José Luis Sánchez</p>
-      <p class="f2">Esc. Sec. Estatal #77 Sor Juana Inés de la Cruz · Chacsinkín, Yucatán · Audio: Voz Adam</p>
+      <p class="f2">Esc. Sec. Estatal #77 Sor Juana Inés de la Cruz · Chacsinkín, Yucatán</p>
     </footer>
   </div>
 
@@ -482,8 +525,8 @@
       </div>
       <div class="row">
         <button type="button" class="btn btn-primary" onclick="exportCsv()">Exportar reporte CSV</button>
-        <button type="button" class="btn" onclick="testAdamVoice()">Probar voz de Adam</button>
-        <button type="button" class="btn" onclick="toggleAudioMode()" id="audio-mode-btn">Modo: Solo Adam MP3</button>
+        <button type="button" class="btn" onclick="testAudioVoice()">Probar audio</button>
+        <button type="button" class="btn" onclick="toggleAudioMode()" id="audio-mode-btn">Modo: Solo MP3</button>
         <button type="button" class="btn" onclick="stopAudio()">Detener audio</button>
       </div>
       <table>
@@ -829,7 +872,7 @@
     function pickBestEnglishVoice() {
       if (!('speechSynthesis' in window)) return null;
       const voices = window.speechSynthesis.getVoices() || [];
-      const preferred = ['adam', 'daniel', 'aaron', 'alex', 'david', 'mark', 'matthew', 'microsoft guy', 'google us english'];
+      const preferred = ['daniel', 'aaron', 'alex', 'david', 'mark', 'matthew', 'microsoft guy', 'google us english'];
       for (const name of preferred) {
         const v = voices.find(item => /^en[-_](US|GB)/i.test(item.lang) && item.name.toLowerCase().includes(name));
         if (v) return v;
@@ -855,8 +898,8 @@
       } else {
         setVoiceChip('Audio: Sistema');
       }
-      u.onend = () => { if (token === audioToken) setVoiceChip('Audio: Adam'); };
-      u.onerror = () => { if (token === audioToken) setVoiceChip('Audio: Adam'); };
+      u.onend = () => { if (token === audioToken) setVoiceChip('Audio: Listo'); };
+      u.onerror = () => { if (token === audioToken) setVoiceChip('Audio: Listo'); };
       window.speechSynthesis.speak(u);
     }
 
@@ -899,7 +942,7 @@
           if (settled || myToken !== audioToken) return;
           settled = true;
           currentAudio = null;
-          setVoiceChip('Audio: Adam MP3');
+          setVoiceChip('Audio: MP3');
         };
         audio.src = url;
         const p = audio.play();
@@ -907,7 +950,7 @@
           p.then(() => {
             if (myToken !== audioToken) return;
             playedAny = true;
-            setVoiceChip('Audio: Adam MP3');
+            setVoiceChip('Audio: MP3');
           }).catch(advanceOnce);
         }
       };
@@ -955,7 +998,7 @@
         if (token !== audioToken) return;
         if (idx >= urls.length) {
           currentAudio = null;
-          setVoiceChip('Audio: Adam MP3');
+          setVoiceChip('Audio: MP3');
           return;
         }
         const url = urls[idx++];
@@ -978,7 +1021,7 @@
         const p = audio.play();
         if (p && typeof p.then === 'function') {
           p.then(() => {
-            if (token === audioToken) setVoiceChip('Audio: Adam MP3');
+            if (token === audioToken) setVoiceChip('Audio: MP3');
           }).catch(advance);
         }
       };
@@ -1001,7 +1044,7 @@
         if (token !== audioToken) return;
         if (i >= items.length) {
           currentAudio = null;
-          setVoiceChip('Audio: Adam MP3');
+          setVoiceChip('Audio: MP3');
           return;
         }
         const entry = items[i++];
@@ -1030,7 +1073,7 @@
           const p = audio.play();
           if (p && typeof p.then === 'function') {
             p.then(() => {
-              if (token === audioToken) setVoiceChip('Audio: Adam MP3');
+              if (token === audioToken) setVoiceChip('Audio: MP3');
             }).catch(advance);
           }
         };
@@ -1066,11 +1109,11 @@
     function toggleAudioMode() {
       CONFIG.audioMode = CONFIG.audioMode === 'mp3' ? 'auto' : 'mp3';
       const btn = document.getElementById('audio-mode-btn');
-      if (btn) btn.textContent = CONFIG.audioMode === 'mp3' ? 'Modo: Solo Adam MP3' : 'Modo: Auto (MP3 + Voz)';
-      setVoiceChip(CONFIG.audioMode === 'mp3' ? 'Audio: Solo Adam MP3' : 'Audio: Auto');
+      if (btn) btn.textContent = CONFIG.audioMode === 'mp3' ? 'Modo: Solo MP3' : 'Modo: Auto (MP3 + Voz)';
+      setVoiceChip(CONFIG.audioMode === 'mp3' ? 'Audio: Solo MP3' : 'Audio: Auto');
     }
 
-    function testAdamVoice() {
+    function testAudioVoice() {
       speakWord('achievement');
     }
 
@@ -1171,6 +1214,139 @@
       renderVocab();
     }
 
+    let selectedWordNum = WORDS[0].n;
+
+    function levelLabel(lvl) {
+      if (lvl === 'basic') return 'Básico';
+      if (lvl === 'mid') return 'Intermedio';
+      if (lvl === 'adv') return 'Avanzado';
+      return 'Especial';
+    }
+
+    function selectWord(n) {
+      selectedWordNum = n;
+      renderVocab();
+    }
+
+    function buildTiles(word) {
+      return [...word].map(ch => {
+        if (ch === '-') return `<span class="tile cap">HYPHEN</span>`;
+        if (ch === ' ') return `<span class="tile cap">SPACE</span>`;
+        if (/[A-Z]/.test(ch)) return `<span class="tile cap">Cap ${ch}</span>`;
+        return `<span class="tile">${ch}</span>`;
+      }).join('');
+    }
+
+    function playSaySpellSay(word, num) {
+      const letterBase = (CONFIG.audioPaths.letters && CONFIG.audioPaths.letters[0]) || 'audio/letters/';
+      const wordSources = buildWordSources(word, num);
+      const items = [wordSources];
+      for (const ch of String(word || '').trim()) {
+        if (ch === '-') { items.push(`${letterBase}hyphen.mp3`); continue; }
+        if (ch === ' ') { items.push(`${letterBase}space.mp3`); continue; }
+        if (ch === "'") { items.push(`${letterBase}apostrophe.mp3`); continue; }
+        const lower = ch.toLowerCase();
+        if (/[a-z]/.test(lower)) {
+          if (/[A-Z]/.test(ch)) {
+            items.push(buildCapitalQueue(letterBase));
+            items.push(`${letterBase}${lower}.mp3`);
+          } else {
+            items.push(`${letterBase}${lower}.mp3`);
+          }
+        }
+      }
+      items.push(wordSources);
+      stopAudio();
+      const myToken = audioToken;
+      playQueueWithOptionalFallback(items, `${word}. ${word.split('').join(', ')}. ${word}`, myToken);
+    }
+
+    function inferPos(word) {
+      if (/^[A-Z]/.test(word)) return 'proper noun';
+      if (['act','ask','bow','win','use','tell','bear','mean','read','draw','type','play'].includes(word.toLowerCase())) return 'verb / noun';
+      if (['hot','new','old','high','low','cheap','clean','daily','heavy','acute','toxic','modern','mighty','wise','wisely','calm','fair'].includes(word.toLowerCase())) return 'adjective';
+      return 'noun';
+    }
+
+    function guessIpa(word) {
+      const map = {
+        'Cuba': '/ˈkjuː.bə/', 'art': '/ɑːrt/', 'sun': '/sʌn/', 'cell': '/sel/',
+        'noon': '/nuːn/', 'Hawaii': '/həˈwaɪ.i/', 'harmonica': '/hɑːrˈmɑː.nɪ.kə/'
+      };
+      if (map[word]) return map[word];
+      return `/${word.toLowerCase()}/`;
+    }
+
+    function speakSentence(text) {
+      stopAudio();
+      const myToken = audioToken;
+      if (CONFIG.audioMode === 'mp3') {
+        setVoiceChip('Audio: Solo MP3 (sin oración)');
+        return;
+      }
+      speakFallback(text, 0.92, myToken);
+    }
+
+    function renderVocabDetail(item) {
+      const box = document.getElementById('v-detail');
+      if (!item) {
+        box.innerHTML = '<div class="meta">No hay palabras que coincidan con el filtro actual.</div>';
+        return;
+      }
+      const isCap = /[A-Z]/.test(item.w);
+      const hasRep = /([a-zA-Z])\1/i.test(item.w);
+      const capChar = (item.w.match(/[A-Z]/) || [''])[0];
+      const isMastered = state.mastered.includes(item.n);
+      const escW = item.w.replace(/'/g, "\\'");
+      const escEx = String(item.ex || '').replace(/'/g, "\\'");
+      const ipa = item.ipa || guessIpa(item.w);
+      const pos = item.pos || inferPos(item.w);
+      box.innerHTML = `
+        <div class="detail-top">
+          <div>
+            <div class="meta">Banco #${String(item.n).padStart(3, '0')} / ${WORDS.length} · ${levelLabel(item.level)}</div>
+            <h2 class="detail-word">${item.w}</h2>
+            <div class="ipa-line">${ipa} · ${pos}</div>
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn-primary" onclick="playSaySpellSay('${escW}', ${item.n})">▶ Say–Spell–Say</button>
+            <button type="button" class="btn" onclick="speakWord('${escW}', ${item.n})">Pronunciar</button>
+            <button type="button" class="btn" onclick="markMastered(${item.n})">${isMastered ? '✓ Dominada' : 'Marcar dominada'}</button>
+          </div>
+        </div>
+        ${isCap ? `<div class="alert-box"><strong>ALERTA DE MAYÚSCULA:</strong> Pronuncia obligatoriamente <em>“Capital letter ${capChar}”</em> al iniciar esa letra.</div>` : ''}
+        ${hasRep ? `<div class="alert-box"><strong>REGLA SIN «DOUBLE»:</strong> Deletrea cada letra repetida por separado (no digas <em>double</em>).</div>` : ''}
+        <div class="seq-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <span class="meta">Secuencia sincronizada oficial</span>
+            <span class="meta">Listo para iniciar</span>
+          </div>
+          <div class="seq-steps">
+            <div class="seq-step active">1. SAY (Apertura)</div>
+            <div class="seq-step">2. SPELL (Letra × letra)</div>
+            <div class="seq-step">3. SAY (Cierre)</div>
+          </div>
+          <div class="tiles">${buildTiles(item.w)}</div>
+          <div class="meta">Protocolo oral: “${item.w}” · ${item.w.split('').join(' – ')} · “${item.w}”</div>
+        </div>
+        <div>
+          <div class="meta">Definición oficial (EN)</div>
+          <div style="font-size:0.94rem; margin-top:0.2rem;">${item.def}</div>
+        </div>
+        <div>
+          <div class="meta">Oración de ejemplo</div>
+          <div class="ex-row">
+            <span style="font-size:0.9rem; color:var(--muted);">“${item.ex}”</span>
+            <button type="button" class="btn" onclick="speakSentence('${escEx}')">Escuchar oración</button>
+          </div>
+        </div>
+        <div class="row">
+          <button type="button" class="btn" onclick="spellWord('${escW}', ${item.n})">Deletrear letra × letra</button>
+          <button type="button" class="btn" onclick="markError(${item.n})">Enviar a errores</button>
+        </div>
+      `;
+    }
+
     function renderVocab() {
       const q = (document.getElementById('v-search').value || '').trim().toLowerCase();
       const s = document.getElementById('v-sort').value;
@@ -1189,22 +1365,31 @@
       if (s === 'len') list = [...list].sort((a, b) => a.w.length - b.w.length);
 
       document.getElementById('v-count').textContent = `Mostrando ${list.length} palabras`;
-      document.getElementById('v-list').innerHTML = list.slice(0, 60).map(item => `
-        <div class="word-card">
-          <div class="word-head">
-            <span class="word-text">#${item.n} · ${item.w}</span>
-            <span class="meta">${item.level.toUpperCase()}${state.mastered.includes(item.n) ? ' · DOMINADA' : ''}${state.errors.includes(item.n) ? ' · A REFORZAR' : ''}</span>
-          </div>
-          <div style="font-size:0.86rem;"><strong>Definición:</strong> ${item.def}</div>
-          <div style="font-size:0.84rem; color:var(--muted);"><strong>Oración:</strong> “${item.ex}”</div>
-          <div class="row">
-            <button type="button" class="btn" onclick="speakWord('${item.w.replace(/'/g,"\\'")}', ${item.n})">Pronunciar</button>
-            <button type="button" class="btn" onclick="spellWord('${item.w.replace(/'/g,"\\'")}', ${item.n})">Deletrear</button>
-            <button type="button" class="btn" onclick="markMastered(${item.n})">Dominada</button>
-            <button type="button" class="btn" onclick="markError(${item.n})">A reforzar</button>
-          </div>
-        </div>
-      `).join('');
+      if (list.length && !list.some(x => x.n === selectedWordNum)) {
+        selectedWordNum = list[0].n;
+      }
+      const activeItem = list.find(x => x.n === selectedWordNum) || null;
+
+      document.getElementById('v-list').innerHTML = list.slice(0, 80).map(item => {
+        const isCap = /[A-Z]/.test(item.w);
+        const hasRep = /([a-zA-Z])\1/i.test(item.w);
+        const isDom = state.mastered.includes(item.n);
+        const tags = [levelLabel(item.level)];
+        if (isCap) tags.push('Mayúscula');
+        if (hasRep) tags.push('Sin «double»');
+        if (isDom) tags.push('Dominada');
+        return `
+          <button type="button" class="word-card ${item.n === selectedWordNum ? 'active' : ''}" onclick="selectWord(${item.n})">
+            <div class="word-head">
+              <span class="word-text">${item.w}</span>
+              <span class="meta">#${String(item.n).padStart(3, '0')}</span>
+            </div>
+            <div class="meta">${tags.join(' · ')}</div>
+          </button>
+        `;
+      }).join('');
+
+      renderVocabDetail(activeItem);
     }
 
     function fcList() {
