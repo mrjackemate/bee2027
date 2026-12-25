@@ -1,2524 +1,1329 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spelling Bee Trainer 2027 · SEGEY Fase Escuela</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Spelling Bee Trainer 2027 · Edición Docente · 1°A y 1°B · Esc. Sec. Estatal #77">
+  <title>Spelling Bee Trainer 2027 · 1°A y 1°B</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Ccircle cx='32' cy='32' r='29' stroke='%23d9b45b' stroke-width='2'/%3E%3Cline x1='29.5' y1='18.5' x2='25.5' y2='12' stroke='%23d9b45b' stroke-width='1.75' stroke-linecap='round'/%3E%3Cline x1='34.5' y1='18.5' x2='38.5' y2='12' stroke='%23d9b45b' stroke-width='1.75' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='22' r='4' stroke='%23d9b45b' stroke-width='1.75'/%3E%3Cpath d='M27.2 29 C16.5 22 12.5 31.5 21 35 C24 36.2 26.5 34 27.2 32' stroke='%23d9b45b' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M36.8 29 C47.5 22 51.5 31.5 43 35 C40 36.2 37.5 34 36.8 32' stroke='%23d9b45b' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cellipse cx='32' cy='37.5' rx='6.5' ry='11' stroke='%23d9b45b' stroke-width='1.75'/%3E%3Cline x1='25.7' y1='34.5' x2='38.3' y2='34.5' stroke='%23d9b45b' stroke-width='1.75'/%3E%3Cline x1='25.8' y1='40.5' x2='38.2' y2='40.5' stroke='%23d9b45b' stroke-width='1.75'/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f5efe6;
-      --card: #fbf8f3;
-      --card-2: #efe7da;
-      --border: #d9cbb5;
-      --text: #3b2f24;
-      --muted: #7b6a58;
-      --accent: #8c6d46;
-      --accent-dark: #6f5433;
-      --success: #3e6b48;
-      --danger: #a3433a;
-      --badge: #e6dac6;
-      --shadow: 0 2px 10px rgba(59, 47, 36, 0.06);
+      color-scheme: dark;
+      --bg: #121212;
+      --surface-low: #18181b;
+      --surface: #1e1e22;
+      --surface-high: #27272d;
+      --text: #e8e5de;
+      --muted: #a6a298;
+      --outline: #574e38;
+      --line: #2f2d27;
+      --primary: #d9b45b;
+      --on-primary: #121212;
+      --primary-soft: #2a2417;
+      --primary-hi: #f0dba6;
+      --ok: #6ec498;
+      --warn: #e0a954;
+      --err: #e57a74;
+      --font-head: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --r: 0.45rem;
+      --r-lg: 0.7rem;
+      --glow: radial-gradient(circle at 50% 0%, rgba(217, 180, 91, 0.08), transparent 60%);
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f6f2e8;
+      --surface-low: #efe9da;
+      --surface: #ffffff;
+      --surface-high: #e6dfd0;
+      --text: #1c1a16;
+      --muted: #575247;
+      --outline: #9e8240;
+      --line: #dcd3be;
+      --primary: #936b19;
+      --on-primary: #ffffff;
+      --primary-soft: #f5ebd2;
+      --primary-hi: #4d3708;
+      --ok: #1f7a4c;
+      --warn: #a1660a;
+      --err: #b83b35;
+      --glow: radial-gradient(circle at 50% 0%, rgba(147, 107, 25, 0.08), transparent 60%);
     }
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 20px 18px 60px;
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: var(--font-body); line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
+    button, input, select, textarea { font-family: inherit; }
+
+    .auth-gate {
+      min-height: 100vh; display: grid; place-items: center;
+      padding: 1.5rem 1rem; background-image: var(--glow);
     }
-    .title-group h1 {
-      margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.65rem;
-      letter-spacing: 0.2px;
+    .auth-card {
+      width: 100%; max-width: 470px;
+      background: var(--surface); border: 1px solid var(--outline);
+      border-radius: var(--r-lg); padding: 1.75rem; display: grid; gap: 1.1rem;
     }
+    .auth-step { display: none; gap: 0.85rem; }
+    .auth-step.active { display: grid; }
+
+    .app-shell {
+      max-width: 1180px; margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem; display: none; gap: 1.15rem;
+    }
+    .app-shell.active { display: grid; }
+
+    .hero {
+      background: var(--surface-low); background-image: var(--glow);
+      border: 1px solid var(--line); border-radius: var(--r-lg);
+      padding: 1.25rem 1.5rem; display: grid; gap: 0.9rem;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 0.95rem; }
+    .emblem { width: 52px; height: 52px; color: var(--primary); flex-shrink: 0; }
+    .title {
+      margin: 0; font-family: var(--font-head); font-weight: 500;
+      font-size: clamp(1.65rem, 1.25rem + 1.2vw, 2.25rem); line-height: 1.1;
+    }
+    .title em { font-style: italic; color: var(--primary); }
     .subtitle {
-      margin: 4px 0 0;
-      font-size: 0.78rem;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      margin: 0.22rem 0 0; font-family: var(--font-mono); font-size: 0.72rem;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
     }
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
+
+    .session-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+      flex-wrap: wrap; padding-top: 0.75rem; border-top: 1px solid var(--line);
     }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      min-height: 36px; padding: 0 0.85rem; border-radius: var(--r);
+      border: 1px solid var(--outline); background: var(--surface-low); color: var(--text);
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .btn:hover { background: var(--surface-high); border-color: var(--primary); }
+    .btn-primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hi); color: var(--on-primary); }
     .chip {
-      background: var(--badge);
-      color: var(--text);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      border: 1px solid var(--border);
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.24rem 0.65rem; border-radius: var(--r);
+      background: color-mix(in srgb, var(--primary) 13%, transparent);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      color: var(--primary); font-family: var(--font-mono); font-size: 0.72rem;
     }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(140px, 1fr));
-      gap: 12px;
-      margin: 16px 0;
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--r); padding: 0.85rem 1rem;
     }
-    @media (max-width: 720px) {
-      .stats { grid-template-columns: repeat(2, 1fr); }
-    }
-    .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
-    }
-    .stat-val {
-      font-size: 1.25rem;
-      font-weight: 700;
-      font-family: Georgia, serif;
-    }
-    .stat-label {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .tab-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 9px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-    .tab-btn.active {
-      background: var(--card-2);
-      color: var(--text);
-      border-color: var(--accent);
-    }
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-      align-items: center;
-    }
-    .filter-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 5px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.75rem;
-    }
-    .filter-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .search-input {
-      margin-left: auto;
-      padding: 6px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.82rem;
-      min-width: 190px;
-    }
+    .kpi-v { font-family: var(--font-mono); font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+    .kpi-l { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
     .panel {
-      display: none;
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--r-lg); padding: 1.25rem 1.4rem; display: grid; gap: 1rem;
     }
-    .panel.active {
-      display: block;
+    .tabs { display: flex; gap: 0.45rem; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 0.75rem; }
+    .tab-btn {
+      min-height: 36px; padding: 0 0.9rem; border-radius: var(--r);
+      border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+      font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase;
+      letter-spacing: 0.04em; cursor: pointer;
     }
-    .word-list {
-      display: grid;
-      gap: 12px;
+    .tab-btn.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); font-weight: 600; }
+    .pane { display: none; gap: 1rem; }
+    .pane.active { display: grid; }
+
+    .row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+    .field {
+      min-height: 38px; padding: 0.45rem 0.75rem; border-radius: var(--r);
+      border: 1px solid var(--outline); background: var(--bg); color: var(--text); font-size: 0.88rem;
     }
+    .pills { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+    .pill {
+      padding: 0.3rem 0.7rem; border-radius: var(--r); border: 1px solid var(--line);
+      background: var(--bg); color: var(--muted); font-size: 0.76rem; cursor: pointer;
+    }
+    .pill.active { background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary); border-color: var(--primary); }
+
+    .word-list { display: grid; gap: 0.6rem; max-height: 580px; overflow-y: auto; padding-right: 0.25rem; }
     .word-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 18px;
-      box-shadow: var(--shadow);
+      background: var(--bg); border: 1px solid var(--line);
+      border-radius: var(--r); padding: 0.85rem 1rem; display: grid; gap: 0.35rem;
     }
-    .word-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 6px;
+    .word-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .word-text { font-family: var(--font-head); font-size: 1.4rem; font-weight: 600; color: var(--primary); }
+    .meta { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+
+    .flashcard {
+      background: var(--bg); border: 1px solid var(--outline);
+      border-radius: var(--r-lg); padding: 2.2rem 1.5rem; text-align: center;
+      cursor: pointer; min-height: 220px; display: grid; place-content: center; gap: 0.5rem;
     }
-    .word-title {
-      font-family: Georgia, serif;
-      font-size: 1.2rem;
-      font-weight: 700;
+    .fc-word { font-family: var(--font-head); font-size: 2.4rem; color: var(--primary); }
+
+    .rules {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.5rem; background: var(--bg); border: 1px solid var(--line);
+      border-radius: var(--r); padding: 0.8rem 1rem; font-size: 0.82rem;
     }
-    .level-tag {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
+
+    .urna-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .draw-box {
+      background: var(--bg); border: 1px solid var(--line);
+      border-radius: var(--r); padding: 1.1rem; text-align: center; display: grid; gap: 0.6rem;
     }
-    .meta-line {
-      font-size: 0.86rem;
-      margin: 3px 0;
-      color: var(--text);
+    .draw-num { font-family: var(--font-mono); font-size: 2.2rem; font-weight: 700; color: var(--primary); }
+    .order-list { display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: center; margin-top: 0.35rem; }
+    .order-item {
+      padding: 0.24rem 0.55rem; border-radius: var(--r); border: 1px solid var(--line);
+      background: var(--surface-low); font-family: var(--font-mono); font-size: 0.72rem;
     }
-    .meta-line strong {
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    button.action {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-    button.action:hover {
-      border-color: var(--accent);
-    }
-    button.action.primary {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    button.action.primary:hover {
-      background: var(--accent-dark);
-    }
-    button.action.success {
-      background: var(--success);
-      color: #fff;
-      border-color: var(--success);
-    }
-    button.action.danger {
-      background: var(--danger);
-      color: #fff;
-      border-color: var(--danger);
-    }
-    .flashcard-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 42px 24px;
-      text-align: center;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
-    }
-    .fc-word {
-      font-family: Georgia, serif;
-      font-size: 2.3rem;
-      margin-bottom: 10px;
-    }
-    .fc-def {
-      font-size: 0.98rem;
-      color: var(--text);
-      max-width: 680px;
-      margin: 0 auto 6px;
-    }
-    .fc-sent {
-      font-size: 0.9rem;
-      color: var(--muted);
-      font-style: italic;
-      max-width: 680px;
-      margin: 0 auto;
-    }
-    .fc-controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-    }
-    .listen-box, .urna-box, .rules-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-    .listen-input {
-      width: 100%;
-      max-width: 360px;
-      padding: 10px 14px;
-      font-size: 1.05rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #fff;
-      color: var(--text);
-      text-align: center;
-      margin: 12px 0;
-    }
-    .feedback {
-      margin-top: 10px;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-    .feedback.ok { color: var(--success); }
-    .feedback.err { color: var(--danger); }
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(59, 47, 36, 0.45);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-backdrop.open {
-      display: flex;
-    }
+
     .modal {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      max-width: 640px;
-      width: 100%;
-      max-height: 85vh;
-      overflow-y: auto;
-      padding: 22px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
+      display: none; place-items: center; padding: 1rem; z-index: 50;
     }
-    .modal h2 {
-      margin-top: 0;
-      font-family: Georgia, serif;
+    .modal.open { display: grid; }
+    .modal-card {
+      width: 100%; max-width: 760px; max-height: 88vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--outline);
+      border-radius: var(--r-lg); padding: 1.4rem; display: grid; gap: 0.9rem;
     }
-    .count-note {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 10px;
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--line); text-align: left; }
+    th { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; color: var(--primary); }
+
+    footer {
+      margin-top: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--line);
+      text-align: center; color: var(--primary); display: grid; gap: 0.2rem;
     }
-    .rules-list li {
-      margin-bottom: 8px;
-      font-size: 0.9rem;
+    .f1 { margin: 0; font-size: 0.86rem; font-weight: 600; }
+    .f2 { margin: 0; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .urna-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="title-group">
-        <h1>Spelling Bee Trainer 2027</h1>
-        <p class="subtitle">1° A · 1° B · 1° C · 3° A — Esc. Sec. Estatal #77 "Sor Juana Inés de la Cruz", Chacsinkín, Yucatán</p>
-        <div class="chips">
-          <span class="chip">SEGEY · Fase Escuela</span>
-          <span class="chip" id="streakChip">Racha: 0 días</span>
-          <span class="chip">Audio: Adam</span>
-          <span class="chip">250 Palabras Oficiales</span>
-        </div>
+  <!-- AUTH GATE -->
+  <section class="auth-gate" id="auth-gate" aria-label="Acceso a la plataforma">
+    <div class="auth-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+        <span class="chip" id="auth-chip">SEC. #77 · 1°A y 1°B</span>
+        <button type="button" class="btn" onclick="toggleTheme()" id="auth-theme-btn">Modo Claro</button>
       </div>
       <div>
-        <button class="action" onclick="openRules()">Reglas del Concurso</button>
+        <h1 class="title" style="font-size:1.8rem;">Spelling Bee Trainer <em>2027</em></h1>
+        <p style="margin:0.3rem 0 0; font-size:0.84rem; color:var(--muted);">
+          Edición Docente · Esc. Sec. Estatal #77 Sor Juana Inés de la Cruz · Chacsinkín, Yucatán.
+        </p>
+      </div>
+
+      <div class="auth-step active" id="auth-step-1">
+        <label class="meta" for="group-key-input">Paso 1 · Clave del grupo</label>
+        <div class="row">
+          <input class="field" id="group-key-input" type="password" style="flex:1;" placeholder="Ingresa la clave del grupo">
+          <button type="button" class="btn" onclick="togglePass()">Mostrar</button>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="verifyKey()">Continuar</button>
+        <div id="err-1" class="meta" style="color:var(--err); min-height:16px;"></div>
+      </div>
+
+      <div class="auth-step" id="auth-step-2">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="meta">Paso 2 · Código anónimo y NIP</span>
+          <button type="button" class="btn" onclick="backToStep1()">Cambiar clave</button>
+        </div>
+        <div class="pills" id="group-pills"></div>
+        <select class="field" id="student-select"></select>
+        <input class="field" id="nip-input" type="password" maxlength="4" placeholder="NIP personal (ej. 101)">
+        <button type="button" class="btn btn-primary" onclick="loginUser()">Ingresar</button>
+        <div id="err-2" class="meta" style="color:var(--err); min-height:16px;"></div>
+      </div>
+
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:0.8rem;">
+        <button type="button" class="btn" onclick="loginGuest()">Acceso rápido como Invitado</button>
+        <button type="button" class="btn" onclick="openModal('nip-modal')">Ver códigos y NIPs</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP SHELL -->
+  <div class="app-shell" id="app-shell">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="emblem" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor">
+              <circle cx="32" cy="32" r="29" stroke-width="1.75"/>
+              <line x1="29.5" y1="18.5" x2="25.5" y2="12" stroke-width="1.6" stroke-linecap="round"/>
+              <line x1="34.5" y1="18.5" x2="38.5" y2="12" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="32" cy="22" r="4" stroke-width="1.6"/>
+              <path d="M27.2 29 C16.5 22 12.5 31.5 21 35 C24 36.2 26.5 34 27.2 32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M36.8 29 C47.5 22 51.5 31.5 43 35 C40 36.2 37.5 34 36.8 32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <ellipse cx="32" cy="37.5" rx="6.5" ry="11" stroke-width="1.6"/>
+              <line x1="25.7" y1="34.5" x2="38.3" y2="34.5" stroke-width="1.6"/>
+              <line x1="25.8" y1="40.5" x2="38.2" y2="40.5" stroke-width="1.6"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="title">Spelling Bee Trainer <em>2027</em></h1>
+            <p class="subtitle" id="header-sub">1°A y 1°B · Esc. Sec. Estatal #77 · Chacsinkín, Yucatán</p>
+          </div>
+        </div>
+        <div class="row">
+          <button type="button" class="btn" onclick="toggleTheme()" id="app-theme-btn">Modo Claro</button>
+          <button type="button" class="btn" onclick="resetProgress()">Reiniciar</button>
+          <button type="button" class="btn" onclick="logout()">Salir</button>
+        </div>
+      </div>
+
+      <div class="session-bar">
+        <div class="row">
+          <span class="chip" id="user-chip">Invitado</span>
+          <span class="chip" id="streak-chip">🔥 0 Días</span>
+          <span class="chip" id="voice-chip" title="Estado del motor de audio">Audio: Adam</span>
+        </div>
+        <div class="row">
+          <button type="button" class="btn" onclick="openModal('parents-modal')">Padres</button>
+          <button type="button" class="btn" id="teacher-btn" onclick="openModal('teacher-modal')">Panel Docente</button>
+        </div>
       </div>
     </header>
 
-    <div class="stats">
-      <div class="stat-card">
-        <div class="stat-val" id="statMastered">0 / 250</div>
-        <div class="stat-label">Palabras dominadas · Fase Escuela</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val" id="statPoints">0 pts</div>
-        <div class="stat-label">Puntaje acumulado</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val" id="statErrors">0</div>
-        <div class="stat-label">Por reforzar · Lista de errores</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val" id="statAccuracy">0%</div>
-        <div class="stat-label" id="statAttempts">Precisión · 0 intentos</div>
-      </div>
-    </div>
-
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="vocab" onclick="switchTab('vocab')">Vocabulario (250)</button>
-      <button class="tab-btn" data-tab="flash" onclick="switchTab('flash')">Flashcards</button>
-      <button class="tab-btn" data-tab="listen" onclick="switchTab('listen')">Listening Challenge</button>
-      <button class="tab-btn" data-tab="urna" onclick="switchTab('urna')">Urna / Sorteo</button>
-    </div>
-
-    <!-- VOCABULARIO -->
-    <section id="tab-vocab" class="panel active">
-      <div class="filters" id="vocabFilters">
-        <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">Todas</button>
-        <button class="filter-btn" data-filter="basic" onclick="setFilter('basic')">Básico</button>
-        <button class="filter-btn" data-filter="intermediate" onclick="setFilter('intermediate')">Intermedio</button>
-        <button class="filter-btn" data-filter="advanced" onclick="setFilter('advanced')">Avanzado</button>
-        <button class="filter-btn" data-filter="special" onclick="setFilter('special')">Mayúsculas / Dobles</button>
-        <button class="filter-btn" data-filter="errors" onclick="setFilter('errors')">Mis Errores</button>
-        <input class="search-input" id="searchInput" type="text" placeholder="Buscar palabra..." oninput="renderVocab()" />
-      </div>
-      <div class="count-note" id="vocabCount">Mostrando 250 palabras</div>
-      <div class="word-list" id="wordList"></div>
+    <section class="kpi-grid" aria-label="Indicadores de avance">
+      <div class="kpi"><div class="kpi-v" id="k-mastered">0 / 250</div><div class="kpi-l" id="k-phase">Palabras dominadas · Fase Escuela</div></div>
+      <div class="kpi"><div class="kpi-v" id="k-points">0 pts</div><div class="kpi-l" id="k-streak">Puntaje · Racha: 0</div></div>
+      <div class="kpi"><div class="kpi-v" id="k-errors">0</div><div class="kpi-l">Por reforzar · Lista de errores</div></div>
+      <div class="kpi"><div class="kpi-v" id="k-acc">0%</div><div class="kpi-l" id="k-att">Precisión · 0 intentos</div></div>
     </section>
 
-    <!-- FLASHCARDS -->
-    <section id="tab-flash" class="panel">
-      <div class="filters" style="justify-content: space-between;">
-        <div>
-          <select id="fcFilter" class="search-input" style="margin-left:0;" onchange="resetFlashcards()">
-            <option value="all">Todas (250)</option>
-            <option value="basic">Básico (1–75)</option>
-            <option value="intermediate">Intermedio (76–150)</option>
-            <option value="advanced">Avanzado (151–250)</option>
-            <option value="special">Mayúsculas / Dobles</option>
-            <option value="errors">Mis Errores</option>
+    <section class="panel">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-t="vocab" onclick="switchTab('vocab')">Vocabulario (250)</button>
+        <button type="button" class="tab-btn" data-t="flash" onclick="switchTab('flash')">Flashcards</button>
+        <button type="button" class="tab-btn" data-t="challenge" onclick="switchTab('challenge')">Listening Challenge</button>
+        <button type="button" class="tab-btn" data-t="urna" onclick="switchTab('urna')">Urna / Sorteo</button>
+      </div>
+
+      <div class="pane active" id="pane-vocab">
+        <div class="row">
+          <button type="button" class="btn btn-primary" onclick="registerPractice()">Registrar práctica de hoy</button>
+          <input class="field" id="v-search" type="search" style="flex:1; min-width:200px;" placeholder="Buscar palabra o número (1–250)" oninput="renderVocab()">
+          <select class="field" id="v-sort" onchange="renderVocab()">
+            <option value="num">Numeración oficial (1–250)</option>
+            <option value="alpha">Alfabético (A–Z)</option>
+            <option value="len">Longitud creciente</option>
           </select>
         </div>
-        <div class="count-note" id="fcProgress" style="margin:0;">Tarjeta 1 / 250</div>
+        <div class="pills" id="v-filters">
+          <button type="button" class="pill active" data-f="all" onclick="setFilter('all')">Todas</button>
+          <button type="button" class="pill" data-f="basic" onclick="setFilter('basic')">Básico</button>
+          <button type="button" class="pill" data-f="mid" onclick="setFilter('mid')">Intermedio</button>
+          <button type="button" class="pill" data-f="adv" onclick="setFilter('adv')">Avanzado</button>
+          <button type="button" class="pill" data-f="special" onclick="setFilter('special')">Mayúsculas / Dobles / Guion</button>
+          <button type="button" class="pill" data-f="maya" onclick="setFilter('maya')">Puente Maya</button>
+          <button type="button" class="pill" data-f="errors" onclick="setFilter('errors')">Mis Errores</button>
+        </div>
+        <div class="meta" id="v-count">Mostrando 250 palabras</div>
+        <div class="word-list" id="v-list"></div>
       </div>
-      <div class="flashcard-box">
-        <div class="level-tag" id="fcMeta" style="display:inline-block;margin-bottom:10px;">#1 · BASIC</div>
-        <div class="fc-word" id="fcWord">act</div>
-        <div class="fc-def" id="fcDef"></div>
-        <div class="fc-sent" id="fcSent"></div>
+
+      <div class="pane" id="pane-flash">
+        <div class="row">
+          <select class="field" id="fc-filter" onchange="resetFc()">
+            <option value="all">Todas</option>
+            <option value="basic">Básico</option>
+            <option value="mid">Intermedio</option>
+            <option value="adv">Avanzado</option>
+            <option value="special">Mayúsculas / Dobles / Guion</option>
+            <option value="errors">Mis Errores</option>
+          </select>
+          <span class="meta" id="fc-counter">Tarjeta 1 / 250</span>
+        </div>
+        <div class="flashcard" onclick="flipFc()">
+          <div class="fc-word" id="fc-word">act</div>
+          <div class="meta" id="fc-hint">Toca para ver definición y oración</div>
+        </div>
+        <div class="row" style="justify-content:center;">
+          <button type="button" class="btn" onclick="prevFc()">Anterior</button>
+          <button type="button" class="btn" onclick="fcSpeak()">Pronunciar</button>
+          <button type="button" class="btn" onclick="fcSpell()">Deletrear</button>
+          <button type="button" class="btn btn-primary" onclick="fcMaster()">Dominada (+10 pts)</button>
+          <button type="button" class="btn" onclick="fcError()">A errores</button>
+          <button type="button" class="btn" onclick="nextFc()">Siguiente</button>
+        </div>
       </div>
-      <div class="fc-controls">
-        <button class="action" onclick="prevCard()">Anterior</button>
-        <button class="action" onclick="speakWordObj(getCurrentFc())">Pronunciar</button>
-        <button class="action" onclick="spellWordObj(getCurrentFc())">Deletrear</button>
-        <button class="action primary" onclick="markMastered(getCurrentFc().id, true)">Dominada (+10 pts)</button>
-        <button class="action danger" onclick="markError(getCurrentFc().id, true)">A errores</button>
-        <button class="action" onclick="nextCard()">Siguiente</button>
+
+      <div class="pane" id="pane-challenge">
+        <div class="rules">
+          <div><strong>Say–Spell–Say:</strong> Abre y cierra con la palabra.</div>
+          <div><strong>Cero «double»:</strong> Repite cada letra por separado.</div>
+          <div><strong>30s + 1 comodín:</strong> Repetición, definición u oración.</div>
+        </div>
+        <div class="row">
+          <span class="chip" id="ch-round">Ronda #1</span>
+          <span class="chip" id="ch-timer">30s</span>
+          <button type="button" class="btn btn-primary" onclick="nextChallenge()">Nueva palabra y escuchar</button>
+          <button type="button" class="btn" onclick="repeatChallenge()">Repetir audio</button>
+        </div>
+        <div class="row">
+          <button type="button" class="btn" onclick="lifeline('repeat')">“Could you repeat the word?”</button>
+          <button type="button" class="btn" onclick="lifeline('def')">“Could you give me the definition?”</button>
+          <button type="button" class="btn" onclick="lifeline('sent')">“Could you use it in a sentence?”</button>
+        </div>
+        <div id="ch-life" style="font-size:0.86rem; color:var(--muted); min-height:20px;"></div>
+        <input class="field" id="ch-input" type="text" placeholder="Escribe la palabra exactamente (respeta mayúsculas y guiones)">
+        <div class="row">
+          <label class="meta" style="display:flex; gap:0.35rem; align-items:center;"><input type="checkbox" id="chk-sss" checked> Say–Spell–Say</label>
+          <label class="meta" style="display:flex; gap:0.35rem; align-items:center;"><input type="checkbox" id="chk-nd" checked> Sin «double»</label>
+          <button type="button" class="btn btn-primary" onclick="checkChallenge()">Validar respuesta</button>
+        </div>
+        <div id="ch-fb" style="font-size:0.88rem; min-height:22px;"></div>
+      </div>
+
+      <div class="pane" id="pane-urna">
+        <div class="urna-grid">
+          <div class="draw-box">
+            <div class="meta">Sorteo de orden (20 alumnos · 1°A y 1°B)</div>
+            <div class="row" style="justify-content:center;">
+              <button type="button" class="btn btn-primary" onclick="drawOrder('all')">Sortear 20 alumnos</button>
+              <button type="button" class="btn" onclick="drawOrder('1°A')">Solo 1°A (10)</button>
+              <button type="button" class="btn" onclick="drawOrder('1°B')">Solo 1°B (10)</button>
+            </div>
+            <div class="order-list" id="order-list"></div>
+          </div>
+          <div class="draw-box">
+            <div class="meta">Urna digital de palabras (1–250)</div>
+            <div class="draw-num" id="u-num">—</div>
+            <div id="u-word" style="font-family:var(--font-head); font-size:1.55rem; color:var(--primary);">Urna lista</div>
+            <div class="meta" id="u-meta">Presiona «Sacar palabra»</div>
+            <div class="row" style="justify-content:center;">
+              <button type="button" class="btn btn-primary" onclick="drawWord()">Sacar palabra</button>
+              <button type="button" class="btn" onclick="speakUrna()">Pronunciar</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- LISTENING CHALLENGE -->
-    <section id="tab-listen" class="panel">
-      <div class="listen-box" style="text-align:center;">
-        <h2 style="font-family:Georgia,serif;margin-top:0;">Listening Challenge</h2>
-        <p style="color:var(--muted);font-size:0.9rem;">Escucha la palabra, pide definición u oración (máx. 1 vez por ronda) y escríbela correctamente. Recuerda respetar mayúsculas en nombres propios.</p>
-        <div class="btn-row" style="justify-content:center;">
-          <button class="action primary" onclick="listenPlay()">Escuchar palabra</button>
-          <button class="action" onclick="listenDef()">Definición</button>
-          <button class="action" onclick="listenSent()">Oración</button>
-          <button class="action" onclick="listenNext()">Nueva palabra</button>
-        </div>
-        <div id="listenHint" style="margin-top:12px;font-size:0.9rem;color:var(--muted);min-height:24px;"></div>
-        <div>
-          <input id="listenInput" class="listen-input" type="text" placeholder="Escribe la palabra aquí..." autocomplete="off" onkeydown="if(event.key==='Enter') listenCheck()" />
-        </div>
-        <button class="action success" onclick="listenCheck()">Comprobar</button>
-        <div id="listenFeedback" class="feedback"></div>
-      </div>
-    </section>
-
-    <!-- URNA / SORTEO -->
-    <section id="tab-urna" class="panel">
-      <div class="urna-box" style="text-align:center;">
-        <h2 style="font-family:Georgia,serif;margin-top:0;">Urna / Sorteo de Palabras</h2>
-        <p style="color:var(--muted);font-size:0.9rem;">Simula la extracción oficial de la urna para práctica frente al grupo.</p>
-        <div class="flashcard-box" style="margin:18px auto;max-width:600px;">
-          <div class="level-tag" id="urnaMeta" style="display:inline-block;margin-bottom:8px;">Listo</div>
-          <div class="fc-word" id="urnaWord">—</div>
-          <div class="fc-def" id="urnaDef"></div>
-          <div class="fc-sent" id="urnaSent"></div>
-        </div>
-        <div class="btn-row" style="justify-content:center;">
-          <button class="action primary" onclick="drawUrna()">Sacar palabra al azar</button>
-          <button class="action" onclick="if(currentUrna) speakWordObj(currentUrna)">Pronunciar</button>
-          <button class="action" onclick="if(currentUrna) spellWordObj(currentUrna)">Deletrear</button>
-        </div>
-      </div>
-    </section>
+    <footer>
+      <p class="f1">© 2026–2027 Spelling Bee Trainer · Lic. José Luis Sánchez</p>
+      <p class="f2">Esc. Sec. Estatal #77 Sor Juana Inés de la Cruz · Chacsinkín, Yucatán · Audio: Voz Adam</p>
+    </footer>
   </div>
 
-  <!-- MODAL REGLAS -->
-  <div class="modal-backdrop" id="rulesModal" onclick="if(event.target===this) closeRules()">
-    <div class="modal">
-      <h2>Reglas Oficiales — Spelling Bee SEGEY</h2>
-      <ul class="rules-list">
-        <li>El tiempo máximo para iniciar a deletrear es de <strong>30 segundos</strong> después de escuchar la palabra.</li>
-        <li>Debes decir la palabra en voz alta <strong>antes y después</strong> de deletrearla.</li>
-        <li>Antes de empezar, puedes pedir una vez por ronda: <em>“Could you repeat the word, please?”</em>, <em>“Could you use the word in a sentence, please?”</em> o <em>“Could you give me the definition, please?”</em>.</li>
-        <li>Una vez iniciado el deletreo, no puedes cambiar letras ya pronunciadas. Solo puedes pedir reiniciar una vez por ronda si no has cometido errores: <em>“May I start again?”</em>.</li>
-        <li>Para <strong>dobles letras</strong>, di la letra dos veces (no digas “double”). Ejemplo: <em>dress → d-r-e-s-s</em>.</li>
-        <li>Para <strong>nombres propios</strong>, menciona <em>“Capital Letter”</em> antes de la mayúscula. Ejemplo: <em>Cuba → Capital Letter C-u-b-a</em>.</li>
-        <li>Para espacios, guiones o apóstrofes, di <em>space</em>, <em>hyphen</em> o <em>apostrophe</em>.</li>
-      </ul>
-      <div style="text-align:right;margin-top:16px;">
-        <button class="action primary" onclick="closeRules()">Cerrar</button>
+  <!-- MODAL: PADRES -->
+  <div class="modal" id="parents-modal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 class="title" style="font-size:1.45rem;">Guía para Padres de Familia</h2>
+        <button type="button" class="btn" onclick="closeModal('parents-modal')">Cerrar</button>
       </div>
+      <p><strong>1. Say–Spell–Say:</strong> Decir la palabra antes y después de deletrearla.</p>
+      <p><strong>2. Cero «double»:</strong> Deletrear cada letra por separado (<em>less → l-e-s-s</em>).</p>
+      <p><strong>3. Mayúsculas y guiones:</strong> Anunciar <em>Capital Letter</em>, <em>hyphen</em> o <em>space</em>.</p>
+      <p><strong>4. 30 segundos y 1 comodín:</strong> Repetición, definición u oración en inglés.</p>
+      <p><strong>5. Privacidad anónima:</strong> Códigos 1A-AL01 a 1B-AL10 con NIP; sin nombres reales.</p>
+    </div>
+  </div>
+
+  <!-- MODAL: DOCENTE -->
+  <div class="modal" id="teacher-modal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h2 class="title" style="font-size:1.45rem;">Panel Docente · 1°A y 1°B</h2>
+          <div class="meta">Lic. José Luis Sánchez · Cédula Profesional No. 15885511</div>
+        </div>
+        <button type="button" class="btn" onclick="closeModal('teacher-modal')">Cerrar</button>
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-primary" onclick="exportCsv()">Exportar reporte CSV</button>
+        <button type="button" class="btn" onclick="testAdamVoice()">Probar voz de Adam</button>
+        <button type="button" class="btn" onclick="toggleAudioMode()" id="audio-mode-btn">Modo: Solo Adam MP3</button>
+        <button type="button" class="btn" onclick="stopAudio()">Detener audio</button>
+      </div>
+      <table>
+        <thead><tr><th>Grupo</th><th>Código</th><th>NIP</th><th>Dominadas</th><th>Puntaje</th><th>Racha</th><th>Precisión</th></tr></thead>
+        <tbody id="teacher-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MODAL: NIPs -->
+  <div class="modal" id="nip-modal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 class="title" style="font-size:1.45rem;">Códigos y NIPs (1°A y 1°B)</h2>
+        <button type="button" class="btn" onclick="closeModal('nip-modal')">Cerrar</button>
+      </div>
+      <table>
+        <thead><tr><th>Grupo</th><th>Código</th><th>Rol</th><th>NIP</th></tr></thead>
+        <tbody id="nip-tbody"></tbody>
+      </table>
     </div>
   </div>
 
   <script>
-    const WORDS = [
-  {
-    "id": 1,
-    "word": "act",
-    "level": "basic",
-    "def": "To do something or behave in a particular way; a short performance.",
-    "sent": "Every student must act with respect during the contest."
-  },
-  {
-    "id": 2,
-    "word": "age",
-    "level": "basic",
-    "def": "The number of years a person or thing has lived or existed.",
-    "sent": "At her age, she already speaks two languages fluently."
-  },
-  {
-    "id": 3,
-    "word": "aid",
-    "level": "basic",
-    "def": "Help, support, or assistance given to someone in need.",
-    "sent": "The community sent food and medical aid after the storm."
-  },
-  {
-    "id": 4,
-    "word": "art",
-    "level": "basic",
-    "def": "The expression of human creativity through painting, music, or sculpture.",
-    "sent": "Our school exhibited traditional Maya art in the courtyard."
-  },
-  {
-    "id": 5,
-    "word": "ask",
-    "level": "basic",
-    "def": "To say something in order to obtain an answer or information.",
-    "sent": "Before spelling, you may ask for the definition once."
-  },
-  {
-    "id": 6,
-    "word": "bow",
-    "level": "basic",
-    "def": "To bend forward as a sign of respect, or a curved weapon for arrows.",
-    "sent": "The contestants bow politely to the judges at the end."
-  },
-  {
-    "id": 7,
-    "word": "day",
-    "level": "basic",
-    "def": "A period of twenty-four hours, or the time when the sun shines.",
-    "sent": "Today is a very important day for our secondary school."
-  },
-  {
-    "id": 8,
-    "word": "end",
-    "level": "basic",
-    "def": "The final part or point in time where something stops.",
-    "sent": "Repeat the word at the beginning and at the end."
-  },
-  {
-    "id": 9,
-    "word": "gym",
-    "level": "basic",
-    "def": "A room or building equipped for physical exercise and sports.",
-    "sent": "Students practice basketball inside the school gym every Friday."
-  },
-  {
-    "id": 10,
-    "word": "hot",
-    "level": "basic",
-    "def": "Having a high temperature; very warm.",
-    "sent": "In Yucatan, the afternoon sun feels very hot in May."
-  },
-  {
-    "id": 11,
-    "word": "hug",
-    "level": "basic",
-    "def": "To hold someone tightly in your arms to show affection.",
-    "sent": "She gave her mother a warm hug after winning."
-  },
-  {
-    "id": 12,
-    "word": "joy",
-    "level": "basic",
-    "def": "A feeling of great happiness and pleasure.",
-    "sent": "The team jumped with joy when they heard the results."
-  },
-  {
-    "id": 13,
-    "word": "law",
-    "level": "basic",
-    "def": "A rule created by a government or authority that people must follow.",
-    "sent": "Every citizen should respect the law of the country."
-  },
-  {
-    "id": 14,
-    "word": "new",
-    "level": "basic",
-    "def": "Recently made, discovered, or not used before.",
-    "sent": "We learned ten new English words in class today."
-  },
-  {
-    "id": 15,
-    "word": "nod",
-    "level": "basic",
-    "def": "To move your head up and down to show agreement.",
-    "sent": "The judge gave a quick nod to confirm the answer."
-  },
-  {
-    "id": 16,
-    "word": "ode",
-    "level": "basic",
-    "def": "A lyric poem expressing deep feelings or praise for something.",
-    "sent": "The poet wrote an ode to the beauty of nature."
-  },
-  {
-    "id": 17,
-    "word": "oil",
-    "level": "basic",
-    "def": "A thick liquid used for cooking, fuel, or lubrication.",
-    "sent": "Add a spoonful of olive oil to the salad."
-  },
-  {
-    "id": 18,
-    "word": "old",
-    "level": "basic",
-    "def": "Having lived for a long time; not new or young.",
-    "sent": "That old stone church stands in the town center."
-  },
-  {
-    "id": 19,
-    "word": "out",
-    "level": "basic",
-    "def": "Away from the inside or center of a place.",
-    "sent": "Please take out your notebook for the spelling quiz."
-  },
-  {
-    "id": 20,
-    "word": "own",
-    "level": "basic",
-    "def": "Belonging to oneself; to possess something.",
-    "sent": "Each student should bring their own pencil to class."
-  },
-  {
-    "id": 21,
-    "word": "pet",
-    "level": "basic",
-    "def": "A domestic animal kept at home for companionship.",
-    "sent": "My younger brother feeds our pet dog every morning."
-  },
-  {
-    "id": 22,
-    "word": "red",
-    "level": "basic",
-    "def": "The color of blood, rubies, or ripe tomatoes.",
-    "sent": "She wore a red ribbon in her hair today."
-  },
-  {
-    "id": 23,
-    "word": "set",
-    "level": "basic",
-    "def": "To put or place something in a specific position or ready state.",
-    "sent": "The teacher set the timer for thirty seconds."
-  },
-  {
-    "id": 24,
-    "word": "sun",
-    "level": "basic",
-    "def": "The star that gives light and heat to the Earth.",
-    "sent": "The sun rises brightly over the trees in Chacsinkin."
-  },
-  {
-    "id": 25,
-    "word": "use",
-    "level": "basic",
-    "def": "To employ something for a particular purpose.",
-    "sent": "You may use the word in a sentence before spelling."
-  },
-  {
-    "id": 26,
-    "word": "win",
-    "level": "basic",
-    "def": "To be the best or first in a competition or game.",
-    "sent": "They practiced every afternoon hoping to win the contest."
-  },
-  {
-    "id": 27,
-    "word": "yet",
-    "level": "basic",
-    "def": "Up until the present time; so far.",
-    "sent": "We have not received the final scores yet."
-  },
-  {
-    "id": 28,
-    "word": "acid",
-    "level": "basic",
-    "def": "A chemical substance that tastes sour and can react with metals.",
-    "sent": "Lemon juice contains a mild natural acid."
-  },
-  {
-    "id": 29,
-    "word": "bear",
-    "level": "basic",
-    "def": "A large heavy mammal with thick fur, or to carry a weight.",
-    "sent": "The brown bear walked slowly through the forest."
-  },
-  {
-    "id": 30,
-    "word": "bond",
-    "level": "basic",
-    "def": "A strong connection or tie between people or atoms.",
-    "sent": "Teamwork creates a strong bond among classmates."
-  },
-  {
-    "id": 31,
-    "word": "cave",
-    "level": "basic",
-    "def": "A large natural underground chamber in a hillside or rock.",
-    "sent": "Explorers found ancient drawings inside the limestone cave."
-  },
-  {
-    "id": 32,
-    "word": "cell",
-    "level": "basic",
-    "def": "The smallest basic unit of life in all living organisms.",
-    "sent": "Under the microscope, we observed a single plant cell."
-  },
-  {
-    "id": 33,
-    "word": "code",
-    "level": "basic",
-    "def": "A system of words, letters, or instructions used in programming or secrecy.",
-    "sent": "Students wrote simple code to control the robotics kit."
-  },
-  {
-    "id": 34,
-    "word": "Cuba",
-    "level": "basic",
-    "def": "An island nation in the Caribbean Sea.",
-    "sent": "Havana is the historic capital city of Cuba."
-  },
-  {
-    "id": 35,
-    "word": "data",
-    "level": "basic",
-    "def": "Facts, numbers, or statistics collected for analysis.",
-    "sent": "The survey provided useful data about reading habits."
-  },
-  {
-    "id": 36,
-    "word": "dish",
-    "level": "basic",
-    "def": "A plate or bowl, or a particular type of prepared food.",
-    "sent": "Cochinita pibil is a famous traditional dish from Yucatan."
-  },
-  {
-    "id": 37,
-    "word": "goal",
-    "level": "basic",
-    "def": "An aim, objective, or desired result a person works toward.",
-    "sent": "Her main goal is to reach the state spelling round."
-  },
-  {
-    "id": 38,
-    "word": "high",
-    "level": "basic",
-    "def": "Of great vertical extent; far above the ground or average.",
-    "sent": "The kite flew high above the schoolyard."
-  },
-  {
-    "id": 39,
-    "word": "hymn",
-    "level": "basic",
-    "def": "A religious or solemn song of praise.",
-    "sent": "Everyone stood quietly to sing the school hymn."
-  },
-  {
-    "id": 40,
-    "word": "lack",
-    "level": "basic",
-    "def": "The state of being without or not having enough of something.",
-    "sent": "A lack of sleep can make it hard to concentrate."
-  },
-  {
-    "id": 41,
-    "word": "less",
-    "level": "basic",
-    "def": "A smaller amount, degree, or quantity of something.",
-    "sent": "This route takes less time than the main highway."
-  },
-  {
-    "id": 42,
-    "word": "mass",
-    "level": "basic",
-    "def": "The amount of matter in an object.",
-    "sent": "In science class, we measured the mass of the rock."
-  },
-  {
-    "id": 43,
-    "word": "mean",
-    "level": "basic",
-    "def": "To intend to express something, or to be unkind.",
-    "sent": "What does this English word mean in Spanish?"
-  },
-  {
-    "id": 44,
-    "word": "mine",
-    "level": "basic",
-    "def": "Belonging to me, or an excavation in the earth for minerals.",
-    "sent": "That green dictionary on the table is mine."
-  },
-  {
-    "id": 45,
-    "word": "myth",
-    "level": "basic",
-    "def": "A traditional story explaining history or natural events.",
-    "sent": "The ancient myth tells how the stars were created."
-  },
-  {
-    "id": 46,
-    "word": "noon",
-    "level": "basic",
-    "def": "Twelve o'clock in the middle of the day.",
-    "sent": "The bell for recess rings sharply at noon."
-  },
-  {
-    "id": 47,
-    "word": "pins",
-    "level": "basic",
-    "def": "Thin pointed pieces of metal used for fastening things.",
-    "sent": "She used small pins to attach the map to the board."
-  },
-  {
-    "id": 48,
-    "word": "plot",
-    "level": "basic",
-    "def": "The main sequence of events in a story, or a small piece of land.",
-    "sent": "The novel has an exciting plot full of surprises."
-  },
-  {
-    "id": 49,
-    "word": "puma",
-    "level": "basic",
-    "def": "A large wild cat native to the Americas.",
-    "sent": "A puma can jump great distances in the jungle."
-  },
-  {
-    "id": 50,
-    "word": "rule",
-    "level": "basic",
-    "def": "An official instruction or principle telling what is allowed.",
-    "sent": "Follow every contest rule carefully during your turn."
-  },
-  {
-    "id": 51,
-    "word": "size",
-    "level": "basic",
-    "def": "How big or small something is.",
-    "sent": "Please check the size of your font before printing."
-  },
-  {
-    "id": 52,
-    "word": "tale",
-    "level": "basic",
-    "def": "A story, especially one that is imaginative or traditional.",
-    "sent": "My grandmother told us a fascinating tale before dinner."
-  },
-  {
-    "id": 53,
-    "word": "tell",
-    "level": "basic",
-    "def": "To communicate information or a story to someone.",
-    "sent": "Could you tell me how to pronounce this word?"
-  },
-  {
-    "id": 54,
-    "word": "test",
-    "level": "basic",
-    "def": "A procedure to check knowledge, quality, or ability.",
-    "sent": "We have a short English test on Friday morning."
-  },
-  {
-    "id": 55,
-    "word": "wink",
-    "level": "basic",
-    "def": "To close and open one eye quickly as a signal.",
-    "sent": "He gave his friend a quick wink of encouragement."
-  },
-  {
-    "id": 56,
-    "word": "yarn",
-    "level": "basic",
-    "def": "Spun thread used for knitting, weaving, or sewing.",
-    "sent": "She bought colorful cotton yarn to weave a hammock."
-  },
-  {
-    "id": 57,
-    "word": "yoga",
-    "level": "basic",
-    "def": "A practice of physical postures and breathing for relaxation.",
-    "sent": "Morning yoga helps students stay calm and focused."
-  },
-  {
-    "id": 58,
-    "word": "acute",
-    "level": "basic",
-    "def": "Sharp, severe, or measuring less than ninety degrees.",
-    "sent": "In geometry, an acute angle is smaller than a right angle."
-  },
-  {
-    "id": 59,
-    "word": "angle",
-    "level": "basic",
-    "def": "The space between two intersecting lines, measured in degrees.",
-    "sent": "Draw a forty-five-degree angle with your protractor."
-  },
-  {
-    "id": 60,
-    "word": "aroma",
-    "level": "basic",
-    "def": "A pleasant, distinctive smell, often from food or flowers.",
-    "sent": "The aroma of fresh coffee filled the kitchen."
-  },
-  {
-    "id": 61,
-    "word": "astro",
-    "level": "basic",
-    "def": "A prefix relating to stars, planets, or outer space.",
-    "sent": "The museum opened an astro exhibit about the solar system."
-  },
-  {
-    "id": 62,
-    "word": "cheap",
-    "level": "basic",
-    "def": "Low in price; costing very little money.",
-    "sent": "The market offers cheap fresh fruit every Sunday."
-  },
-  {
-    "id": 63,
-    "word": "chips",
-    "level": "basic",
-    "def": "Thin crispy slices of potato or small electronic circuits.",
-    "sent": "Computer chips process thousands of instructions per second."
-  },
-  {
-    "id": 64,
-    "word": "clean",
-    "level": "basic",
-    "def": "Free from dirt, marks, or stains.",
-    "sent": "Keep your desk clean and organized during the exam."
-  },
-  {
-    "id": 65,
-    "word": "daily",
-    "level": "basic",
-    "def": "Happening, done, or produced every day.",
-    "sent": "Daily practice improves your spelling speed and confidence."
-  },
-  {
-    "id": 66,
-    "word": "depth",
-    "level": "basic",
-    "def": "The distance from the top or surface to the bottom.",
-    "sent": "The diver measured the depth of the cenote carefully."
-  },
-  {
-    "id": 67,
-    "word": "donor",
-    "level": "basic",
-    "def": "A person who gives money, blood, or help freely.",
-    "sent": "A generous donor provided new books for the library."
-  },
-  {
-    "id": 68,
-    "word": "draft",
-    "level": "basic",
-    "def": "A preliminary version of a piece of writing.",
-    "sent": "Write a rough draft of your essay before editing it."
-  },
-  {
-    "id": 69,
-    "word": "fable",
-    "level": "basic",
-    "def": "A short story, often with animals, that teaches a moral lesson.",
-    "sent": "The fable of the tortoise and the hare teaches patience."
-  },
-  {
-    "id": 70,
-    "word": "farce",
-    "level": "basic",
-    "def": "A comic dramatic work using exaggerated and silly situations.",
-    "sent": "The school play was a lighthearted farce that made everyone laugh."
-  },
-  {
-    "id": 71,
-    "word": "first",
-    "level": "basic",
-    "def": "Coming before all others in time, order, or importance.",
-    "sent": "She was the first contestant called to the microphone."
-  },
-  {
-    "id": 72,
-    "word": "flask",
-    "level": "basic",
-    "def": "A narrow-necked glass bottle used in laboratories.",
-    "sent": "Pour the water carefully into the glass flask."
-  },
-  {
-    "id": 73,
-    "word": "glass",
-    "level": "basic",
-    "def": "A hard, transparent material used for windows and bottles.",
-    "sent": "Recycle every empty glass jar after using it."
-  },
-  {
-    "id": 74,
-    "word": "heart",
-    "level": "basic",
-    "def": "The organ that pumps blood through the body.",
-    "sent": "Regular exercise keeps your heart strong and healthy."
-  },
-  {
-    "id": 75,
-    "word": "heavy",
-    "level": "basic",
-    "def": "Of great weight; difficult to lift or move.",
-    "sent": "That box of textbooks is too heavy to carry alone."
-  },
-  {
-    "id": 76,
-    "word": "humus",
-    "level": "intermediate",
-    "def": "Rich dark organic soil formed from decayed plants and leaves.",
-    "sent": "Farmers add humus to the garden to help crops grow."
-  },
-  {
-    "id": 77,
-    "word": "index",
-    "level": "intermediate",
-    "def": "An alphabetical list of names or topics at the back of a book.",
-    "sent": "Check the index to find the chapter on grammar."
-  },
-  {
-    "id": 78,
-    "word": "light",
-    "level": "intermediate",
-    "def": "The natural agent that makes things visible; not heavy.",
-    "sent": "Open the window to let natural light into the room."
-  },
-  {
-    "id": 79,
-    "word": "media",
-    "level": "intermediate",
-    "def": "The main means of mass communication, such as TV, radio, and the internet.",
-    "sent": "Digital media helps students learn languages faster."
-  },
-  {
-    "id": 80,
-    "word": "moral",
-    "level": "intermediate",
-    "def": "A lesson about right and wrong behavior taught by a story.",
-    "sent": "The moral of the story is to always tell the truth."
-  },
-  {
-    "id": 81,
-    "word": "needs",
-    "level": "intermediate",
-    "def": "Things that are essential or required to live or succeed.",
-    "sent": "Clean water and education are basic human needs."
-  },
-  {
-    "id": 82,
-    "word": "novel",
-    "level": "intermediate",
-    "def": "A long printed story about imaginary characters and events.",
-    "sent": "He finished reading an adventure novel over the weekend."
-  },
-  {
-    "id": 83,
-    "word": "paint",
-    "level": "intermediate",
-    "def": "A colored liquid applied to surfaces to decorate or protect them.",
-    "sent": "They used bright blue paint for the classroom wall."
-  },
-  {
-    "id": 84,
-    "word": "panic",
-    "level": "intermediate",
-    "def": "Sudden uncontrollable fear or anxiety.",
-    "sent": "Stay calm and do not panic if you forget a letter."
-  },
-  {
-    "id": 85,
-    "word": "place",
-    "level": "intermediate",
-    "def": "A particular position, area, or location.",
-    "sent": "Peto is a welcoming place in southern Yucatan."
-  },
-  {
-    "id": 86,
-    "word": "right",
-    "level": "intermediate",
-    "def": "Morally good, correct, or opposite of left.",
-    "sent": "Turn right at the corner to reach the school gate."
-  },
-  {
-    "id": 87,
-    "word": "scene",
-    "level": "intermediate",
-    "def": "A part of a play, movie, or place where an event happens.",
-    "sent": "The opening scene of the film takes place at dawn."
-  },
-  {
-    "id": 88,
-    "word": "seeds",
-    "level": "intermediate",
-    "def": "The small parts of a plant from which new plants grow.",
-    "sent": "We planted pumpkin seeds in the school garden."
-  },
-  {
-    "id": 89,
-    "word": "shame",
-    "level": "intermediate",
-    "def": "A painful feeling of regret or embarrassment.",
-    "sent": "There is no shame in making a mistake while learning."
-  },
-  {
-    "id": 90,
-    "word": "share",
-    "level": "intermediate",
-    "def": "To give a portion of something to others or use it together.",
-    "sent": "Please share your headphones with your partner."
-  },
-  {
-    "id": 91,
-    "word": "storm",
-    "level": "intermediate",
-    "def": "A violent weather condition with strong winds and heavy rain.",
-    "sent": "The summer storm brought thunder and cool breezes."
-  },
-  {
-    "id": 92,
-    "word": "style",
-    "level": "intermediate",
-    "def": "A distinctive way of doing, writing, or wearing something.",
-    "sent": "Each writer develops a unique style over time."
-  },
-  {
-    "id": 93,
-    "word": "topic",
-    "level": "intermediate",
-    "def": "A matter or subject discussed in a text or conversation.",
-    "sent": "Our science topic today is renewable energy."
-  },
-  {
-    "id": 94,
-    "word": "toxic",
-    "level": "intermediate",
-    "def": "Poisonous or capable of causing serious harm.",
-    "sent": "Never mix toxic household cleaning chemicals together."
-  },
-  {
-    "id": 95,
-    "word": "waste",
-    "level": "intermediate",
-    "def": "To use carelessly, or unwanted material thrown away.",
-    "sent": "Turn off the lights so we do not waste electricity."
-  },
-  {
-    "id": 96,
-    "word": "adults",
-    "level": "intermediate",
-    "def": "People who are fully grown and legally responsible.",
-    "sent": "Parents and teachers are the adults guiding the event."
-  },
-  {
-    "id": 97,
-    "word": "author",
-    "level": "intermediate",
-    "def": "A writer of a book, article, or report.",
-    "sent": "The author signed copies of her book at the fair."
-  },
-  {
-    "id": 98,
-    "word": "buffer",
-    "level": "intermediate",
-    "def": "Something that lessens shock or protects between two things.",
-    "sent": "Trees act as a natural buffer against strong winds."
-  },
-  {
-    "id": 99,
-    "word": "Celtic",
-    "level": "intermediate",
-    "def": "Relating to the ancient peoples or languages of western Europe.",
-    "sent": "The museum displayed ancient Celtic silver jewelry."
-  },
-  {
-    "id": 100,
-    "word": "crayon",
-    "level": "intermediate",
-    "def": "A stick of colored wax used for drawing.",
-    "sent": "The child drew a yellow sun with a thick crayon."
-  },
-  {
-    "id": 101,
-    "word": "Creole",
-    "level": "intermediate",
-    "def": "A stable natural language or culture developed from mixed roots.",
-    "sent": "Creole languages blend vocabulary from multiple origins."
-  },
-  {
-    "id": 102,
-    "word": "damage",
-    "level": "intermediate",
-    "def": "Physical harm that impairs the value or usefulness of something.",
-    "sent": "Strong winds caused minor damage to the roof."
-  },
-  {
-    "id": 103,
-    "word": "debate",
-    "level": "intermediate",
-    "def": "A formal discussion where opposing arguments are presented.",
-    "sent": "The class held a respectful debate on recycling."
-  },
-  {
-    "id": 104,
-    "word": "design",
-    "level": "intermediate",
-    "def": "A plan or drawing created to show how something will look or work.",
-    "sent": "She created a clean design for the school poster."
-  },
-  {
-    "id": 105,
-    "word": "empire",
-    "level": "intermediate",
-    "def": "A large group of territories ruled by a single authority.",
-    "sent": "Students studied the rise of the ancient Roman empire."
-  },
-  {
-    "id": 106,
-    "word": "energy",
-    "level": "intermediate",
-    "def": "The strength and vitality required for physical or mental activity.",
-    "sent": "Solar panels turn sunlight into clean electrical energy."
-  },
-  {
-    "id": 107,
-    "word": "ethics",
-    "level": "intermediate",
-    "def": "Moral principles that govern a person's behavior.",
-    "sent": "Honesty is an important part of academic ethics."
-  },
-  {
-    "id": 108,
-    "word": "farmer",
-    "level": "intermediate",
-    "def": "A person who owns or manages a farm and grows crops.",
-    "sent": "The local farmer harvested fresh corn early in the morning."
-  },
-  {
-    "id": 109,
-    "word": "father",
-    "level": "intermediate",
-    "def": "A male parent.",
-    "sent": "My father taught me how to fix a flat bicycle tire."
-  },
-  {
-    "id": 110,
-    "word": "genome",
-    "level": "intermediate",
-    "def": "The complete set of genetic material in an organism.",
-    "sent": "Scientists mapped the human genome to study diseases."
-  },
-  {
-    "id": 111,
-    "word": "gloves",
-    "level": "intermediate",
-    "def": "Coverings for the hands that keep them warm or protected.",
-    "sent": "Wear protective gloves when handling hot tools."
-  },
-  {
-    "id": 112,
-    "word": "growth",
-    "level": "intermediate",
-    "def": "The process of increasing in size, maturity, or progress.",
-    "sent": "Good soil promotes the rapid growth of young trees."
-  },
-  {
-    "id": 113,
-    "word": "Hawaii",
-    "level": "intermediate",
-    "def": "A U.S. state made up of volcanic islands in the Pacific Ocean.",
-    "sent": "Tourists visit Hawaii to see its beaches and volcanoes."
-  },
-  {
-    "id": 114,
-    "word": "health",
-    "level": "intermediate",
-    "def": "The state of being free from illness or injury.",
-    "sent": "Balanced meals and rest are essential for good health."
-  },
-  {
-    "id": 115,
-    "word": "height",
-    "level": "intermediate",
-    "def": "The measurement of someone or something from base to top.",
-    "sent": "We measured the height of the flagpole for math class."
-  },
-  {
-    "id": 116,
-    "word": "legacy",
-    "level": "intermediate",
-    "def": "Something handed down from the past or from an ancestor.",
-    "sent": "Language and music are part of our cultural legacy."
-  },
-  {
-    "id": 117,
-    "word": "modern",
-    "level": "intermediate",
-    "def": "Relating to the present or recent times; contemporary.",
-    "sent": "The library uses a modern digital catalog system."
-  },
-  {
-    "id": 118,
-    "word": "mighty",
-    "level": "intermediate",
-    "def": "Possessing great and impressive power or strength.",
-    "sent": "A mighty river carved the deep canyon over centuries."
-  },
-  {
-    "id": 119,
-    "word": "poetry",
-    "level": "intermediate",
-    "def": "Literary work expressing feelings through rhythm and imagery.",
-    "sent": "We read classic English poetry every Wednesday."
-  },
-  {
-    "id": 120,
-    "word": "Polish",
-    "level": "intermediate",
-    "def": "Relating to Poland, its people, or its language.",
-    "sent": "She cooked a traditional Polish soup for her friends."
-  },
-  {
-    "id": 121,
-    "word": "proton",
-    "level": "intermediate",
-    "def": "A positively charged particle inside the nucleus of an atom.",
-    "sent": "Every hydrogen atom contains a single proton."
-  },
-  {
-    "id": 122,
-    "word": "recipe",
-    "level": "intermediate",
-    "def": "A set of instructions for preparing a particular dish.",
-    "sent": "Follow the recipe carefully to bake the banana bread."
-  },
-  {
-    "id": 123,
-    "word": "reduce",
-    "level": "intermediate",
-    "def": "To make smaller or less in amount, degree, or size.",
-    "sent": "We should reduce plastic waste at our school."
-  },
-  {
-    "id": 124,
-    "word": "refuse",
-    "level": "intermediate",
-    "def": "To indicate that one is not willing to do or accept something.",
-    "sent": "He had to refuse the extra soda before running."
-  },
-  {
-    "id": 125,
-    "word": "Romans",
-    "level": "intermediate",
-    "def": "Citizens or inhabitants of ancient Rome.",
-    "sent": "The ancient Romans built long stone roads across Europe."
-  },
-  {
-    "id": 126,
-    "word": "satire",
-    "level": "intermediate",
-    "def": "The use of humor or irony to criticize people's flaws or society.",
-    "sent": "The cartoon used clever satire to discuss traffic."
-  },
-  {
-    "id": 127,
-    "word": "screen",
-    "level": "intermediate",
-    "def": "A flat surface on a device where images and text are displayed.",
-    "sent": "Adjust the brightness of your laptop screen indoors."
-  },
-  {
-    "id": 128,
-    "word": "script",
-    "level": "intermediate",
-    "def": "The written text of a play, movie, or broadcast.",
-    "sent": "The actors memorized the script before the final rehearsal."
-  },
-  {
-    "id": 129,
-    "word": "shadow",
-    "level": "intermediate",
-    "def": "A dark area produced by an object blocking rays of light.",
-    "sent": "The tall tree cast a cool shadow across the bench."
-  },
-  {
-    "id": 130,
-    "word": "wisely",
-    "level": "intermediate",
-    "def": "In a way that shows good judgment and experience.",
-    "sent": "Use your thirty seconds wisely before you start spelling."
-  },
-  {
-    "id": 131,
-    "word": "already",
-    "level": "intermediate",
-    "def": "Before or by now or the time in question.",
-    "sent": "She has already memorized the first fifty words."
-  },
-  {
-    "id": 132,
-    "word": "analyst",
-    "level": "intermediate",
-    "def": "A person who studies data or systems in detail.",
-    "sent": "The data analyst presented a chart of the test results."
-  },
-  {
-    "id": 133,
-    "word": "biology",
-    "level": "intermediate",
-    "def": "The scientific study of living organisms and life.",
-    "sent": "In biology class, we learned how plants make food."
-  },
-  {
-    "id": 134,
-    "word": "bowling",
-    "level": "intermediate",
-    "def": "A game in which players roll a heavy ball to knock down pins.",
-    "sent": "They played bowling together on Saturday afternoon."
-  },
-  {
-    "id": 135,
-    "word": "complex",
-    "level": "intermediate",
-    "def": "Consisting of many different and connected parts.",
-    "sent": "The human brain is an amazingly complex organ."
-  },
-  {
-    "id": 136,
-    "word": "compost",
-    "level": "intermediate",
-    "def": "Decayed organic material used as a plant fertilizer.",
-    "sent": "Fruit peels can be turned into rich garden compost."
-  },
-  {
-    "id": 137,
-    "word": "culture",
-    "level": "intermediate",
-    "def": "The customs, arts, and achievements of a particular group.",
-    "sent": "Yucatecan culture is rich in music, dance, and language."
-  },
-  {
-    "id": 138,
-    "word": "dangers",
-    "level": "intermediate",
-    "def": "Possibilities of suffering harm, injury, or risk.",
-    "sent": "The sign warns hikers about the dangers of the cliff."
-  },
-  {
-    "id": 139,
-    "word": "decimal",
-    "level": "intermediate",
-    "def": "Relating to a system of numbers based on ten.",
-    "sent": "Convert the fraction one half into a decimal number."
-  },
-  {
-    "id": 140,
-    "word": "density",
-    "level": "intermediate",
-    "def": "The degree of compactness or mass per unit volume of a substance.",
-    "sent": "Oil floats on water because it has lower density."
-  },
-  {
-    "id": 141,
-    "word": "dialect",
-    "level": "intermediate",
-    "def": "A particular form of a language specific to a region.",
-    "sent": "Each region may speak a slightly different dialect."
-  },
-  {
-    "id": 142,
-    "word": "digital",
-    "level": "intermediate",
-    "def": "Using electronic technology or numeric code.",
-    "sent": "We created a digital flashcards app for English practice."
-  },
-  {
-    "id": 143,
-    "word": "dignity",
-    "level": "intermediate",
-    "def": "The state of being worthy of honor and respect.",
-    "sent": "Treat every participant with kindness and dignity."
-  },
-  {
-    "id": 144,
-    "word": "drawing",
-    "level": "intermediate",
-    "def": "A picture or diagram made with a pencil, pen, or crayon.",
-    "sent": "Her pencil drawing won first place in the art show."
-  },
-  {
-    "id": 145,
-    "word": "evening",
-    "level": "intermediate",
-    "def": "The period of time at the end of the day before night.",
-    "sent": "In the evening, families gather to talk on the porch."
-  },
-  {
-    "id": 146,
-    "word": "exhibit",
-    "level": "intermediate",
-    "def": "To publicly display a work of art or scientific item.",
-    "sent": "Students will exhibit their robotics projects in the hall."
-  },
-  {
-    "id": 147,
-    "word": "fantasy",
-    "level": "intermediate",
-    "def": "A genre of imaginative fiction involving magic or other worlds.",
-    "sent": "He loves reading fantasy books about dragons and wizards."
-  },
-  {
-    "id": 148,
-    "word": "fossils",
-    "level": "intermediate",
-    "def": "The preserved remains or traces of ancient living things.",
-    "sent": "Scientists discovered marine fossils in the desert rock."
-  },
-  {
-    "id": 149,
-    "word": "freedom",
-    "level": "intermediate",
-    "def": "The power or right to act, speak, and think freely.",
-    "sent": "Education gives young people the freedom to choose their path."
-  },
-  {
-    "id": 150,
-    "word": "gallery",
-    "level": "intermediate",
-    "def": "A room or building for displaying works of art.",
-    "sent": "The photography gallery displayed portraits from Yucatan."
-  },
-  {
-    "id": 151,
-    "word": "graphic",
-    "level": "advanced",
-    "def": "Relating to visual art, especially drawing, design, or printing.",
-    "sent": "She studied graphic design to create modern posters."
-  },
-  {
-    "id": 152,
-    "word": "hammock",
-    "level": "advanced",
-    "def": "A hanging bed made of net or canvas suspended by ropes.",
-    "sent": "Resting in a cotton hammock feels wonderful on a warm afternoon."
-  },
-  {
-    "id": 153,
-    "word": "Holland",
-    "level": "advanced",
-    "def": "A region in the western Netherlands famous for tulips and windmills.",
-    "sent": "The painting showed colorful tulip fields in Holland."
-  },
-  {
-    "id": 154,
-    "word": "hydrant",
-    "level": "advanced",
-    "def": "An upright pipe in the street providing water for fighting fires.",
-    "sent": "Keep cars parked far away from the red fire hydrant."
-  },
-  {
-    "id": 155,
-    "word": "igneous",
-    "level": "advanced",
-    "def": "Rock formed by the cooling and solidifying of magma or lava.",
-    "sent": "Granite and basalt are common types of igneous rock."
-  },
-  {
-    "id": 156,
-    "word": "inquire",
-    "level": "advanced",
-    "def": "To ask for information in a formal or polite way.",
-    "sent": "You may inquire about the word's definition before spelling."
-  },
-  {
-    "id": 157,
-    "word": "invaded",
-    "level": "advanced",
-    "def": "Entered a place by force or in large numbers.",
-    "sent": "Locusts invaded the cornfields after the dry season."
-  },
-  {
-    "id": 158,
-    "word": "journal",
-    "level": "advanced",
-    "def": "A daily record of news, events, or personal reflections.",
-    "sent": "She writes three sentences in her English journal every night."
-  },
-  {
-    "id": 159,
-    "word": "justice",
-    "level": "advanced",
-    "def": "Fair behavior, moral rightness, or equal treatment under law.",
-    "sent": "The judge listened carefully to ensure fairness and justice."
-  },
-  {
-    "id": 160,
-    "word": "message",
-    "level": "advanced",
-    "def": "A verbal, written, or recorded communication sent to someone.",
-    "sent": "Please leave a clear message after the beep."
-  },
-  {
-    "id": 161,
-    "word": "opinion",
-    "level": "advanced",
-    "def": "A personal view or judgment not necessarily based on fact.",
-    "sent": "Everyone is welcome to share their opinion respectfully."
-  },
-  {
-    "id": 162,
-    "word": "opossum",
-    "level": "advanced",
-    "def": "A nocturnal marsupial native to the Americas.",
-    "sent": "An opossum often climbs trees at night looking for fruit."
-  },
-  {
-    "id": 163,
-    "word": "ostrich",
-    "level": "advanced",
-    "def": "A large flightless African bird with long legs and fast speed.",
-    "sent": "The ostrich is the largest and heaviest living bird."
-  },
-  {
-    "id": 164,
-    "word": "plotter",
-    "level": "advanced",
-    "def": "A printer that draws large precise diagrams or maps.",
-    "sent": "The engineer printed the blueprint on a wide plotter."
-  },
-  {
-    "id": 165,
-    "word": "problem",
-    "level": "advanced",
-    "def": "A matter or situation regarded as unwelcome and needing a solution.",
-    "sent": "Solve the math problem step by step on paper."
-  },
-  {
-    "id": 166,
-    "word": "promote",
-    "level": "advanced",
-    "def": "To support, encourage, or advance the progress of something.",
-    "sent": "Reading clubs promote vocabulary growth across all grades."
-  },
-  {
-    "id": 167,
-    "word": "propose",
-    "level": "advanced",
-    "def": "To put forward an idea or plan for others to consider.",
-    "sent": "I propose we hold a practice round before Friday."
-  },
-  {
-    "id": 168,
-    "word": "reading",
-    "level": "advanced",
-    "def": "The action or skill of looking at and understanding written words.",
-    "sent": "Daily reading builds strong spelling and comprehension skills."
-  },
-  {
-    "id": 169,
-    "word": "respect",
-    "level": "advanced",
-    "def": "Due regard for the feelings, wishes, or rights of others.",
-    "sent": "Listen in silence to show respect for the contestant."
-  },
-  {
-    "id": 170,
-    "word": "rituals",
-    "level": "advanced",
-    "def": "Solemn ceremonies consisting of a series of traditional actions.",
-    "sent": "Many communities preserve ancient seasonal rituals."
-  },
-  {
-    "id": 171,
-    "word": "sadness",
-    "level": "advanced",
-    "def": "The condition or quality of feeling unhappy or sorrowful.",
-    "sent": "The movie ended with a touch of quiet sadness."
-  },
-  {
-    "id": 172,
-    "word": "sulfide",
-    "level": "advanced",
-    "def": "A chemical compound containing sulfur combined with another element.",
-    "sent": "Iron sulfide is a mineral often called fool's gold."
-  },
-  {
-    "id": 173,
-    "word": "thought",
-    "level": "advanced",
-    "def": "An idea or opinion produced by thinking.",
-    "sent": "She paused for a thoughtful moment before answering."
-  },
-  {
-    "id": 174,
-    "word": "tragedy",
-    "level": "advanced",
-    "def": "An event causing great suffering, or a serious dramatic play.",
-    "sent": "The story turned from comedy into a moving tragedy."
-  },
-  {
-    "id": 175,
-    "word": "venture",
-    "level": "advanced",
-    "def": "A risky or daring journey or business undertaking.",
-    "sent": "Starting a school robotics club was an exciting venture."
-  },
-  {
-    "id": 176,
-    "word": "Vikings",
-    "level": "advanced",
-    "def": "Ancient Scandinavian seafaring warriors and traders.",
-    "sent": "The Vikings sailed across the northern seas in longships."
-  },
-  {
-    "id": 177,
-    "word": "ancestor",
-    "level": "advanced",
-    "def": "A person from whom one is descended, typically earlier than a grandparent.",
-    "sent": "Each family celebrates the memory of a beloved ancestor."
-  },
-  {
-    "id": 178,
-    "word": "argument",
-    "level": "advanced",
-    "def": "A reason or set of reasons given to persuade others.",
-    "sent": "She supported her argument with clear scientific facts."
-  },
-  {
-    "id": 179,
-    "word": "artistic",
-    "level": "advanced",
-    "def": "Having or revealing natural creative skill in the arts.",
-    "sent": "The mural showed the students' great artistic talent."
-  },
-  {
-    "id": 180,
-    "word": "athletic",
-    "level": "advanced",
-    "def": "Physically strong, fit, and active in sports.",
-    "sent": "Daily training makes the runners more athletic."
-  },
-  {
-    "id": 181,
-    "word": "benefits",
-    "level": "advanced",
-    "def": "Advantages or profits gained from something.",
-    "sent": "Bilingual education offers many cognitive benefits for youth."
-  },
-  {
-    "id": 182,
-    "word": "bungalow",
-    "level": "advanced",
-    "def": "A low house having only one story or a small upper level.",
-    "sent": "They stayed in a cozy wooden bungalow near the beach."
-  },
-  {
-    "id": 183,
-    "word": "chemical",
-    "level": "advanced",
-    "def": "A substance with a distinct molecular composition.",
-    "sent": "Wear safety glasses during every chemical experiment."
-  },
-  {
-    "id": 184,
-    "word": "conflict",
-    "level": "advanced",
-    "def": "A serious disagreement or struggle between opposing forces.",
-    "sent": "Dialogue helps resolve a conflict peacefully."
-  },
-  {
-    "id": 185,
-    "word": "conquest",
-    "level": "advanced",
-    "def": "The act of taking control of a place or overcoming a challenge.",
-    "sent": "History books describe the conquest of ancient kingdoms."
-  },
-  {
-    "id": 186,
-    "word": "cultural",
-    "level": "advanced",
-    "def": "Relating to the ideas, customs, and social behavior of a society.",
-    "sent": "The festival celebrates the cultural heritage of Yucatan."
-  },
-  {
-    "id": 187,
-    "word": "decision",
-    "level": "advanced",
-    "def": "A conclusion or resolution reached after consideration.",
-    "sent": "The judges made a fair decision after the final round."
-  },
-  {
-    "id": 188,
-    "word": "diseases",
-    "level": "advanced",
-    "def": "Disorders of structure or function affecting people, animals, or plants.",
-    "sent": "Vaccines help prevent many serious contagious diseases."
-  },
-  {
-    "id": 189,
-    "word": "dressing",
-    "level": "advanced",
-    "def": "A sauce for salads, or a covering for a wound.",
-    "sent": "She poured a light citrus dressing over the greens."
-  },
-  {
-    "id": 190,
-    "word": "dynamite",
-    "level": "advanced",
-    "def": "A powerful explosive used in mining and construction.",
-    "sent": "Workers used dynamite safely to clear the mountain road."
-  },
-  {
-    "id": 191,
-    "word": "electron",
-    "level": "advanced",
-    "def": "A negatively charged particle moving around an atom's nucleus.",
-    "sent": "An electron has a much smaller mass than a proton."
-  },
-  {
-    "id": 192,
-    "word": "elements",
-    "level": "advanced",
-    "def": "Pure chemical substances listed on the periodic table.",
-    "sent": "Hydrogen and oxygen are the elements that form water."
-  },
-  {
-    "id": 193,
-    "word": "emotions",
-    "level": "advanced",
-    "def": "Strong feelings such as joy, fear, anger, or love.",
-    "sent": "Music has the power to express deep human emotions."
-  },
-  {
-    "id": 194,
-    "word": "engineer",
-    "level": "advanced",
-    "def": "A person who designs, builds, or maintains engines, structures, or systems.",
-    "sent": "The civil engineer inspected the bridge after the rain."
-  },
-  {
-    "id": 195,
-    "word": "exercise",
-    "level": "advanced",
-    "def": "Activity requiring physical or mental effort to improve fitness.",
-    "sent": "Spell ten words aloud as a daily warm-up exercise."
-  },
-  {
-    "id": 196,
-    "word": "feelings",
-    "level": "advanced",
-    "def": "Emotional states or reactions experienced by a person.",
-    "sent": "Stories help readers understand other people's feelings."
-  },
-  {
-    "id": 197,
-    "word": "feminism",
-    "level": "advanced",
-    "def": "The advocacy of equal rights and opportunities for women.",
-    "sent": "The essay explored the history of feminism in society."
-  },
-  {
-    "id": 198,
-    "word": "floating",
-    "level": "advanced",
-    "def": "Resting or moving on the surface of a liquid or in air.",
-    "sent": "A wooden leaf was floating gently on the clear water."
-  },
-  {
-    "id": 199,
-    "word": "football",
-    "level": "advanced",
-    "def": "A popular team sport played by kicking a ball toward a goal.",
-    "sent": "Students played football on the field after classes."
-  },
-  {
-    "id": 200,
-    "word": "heritage",
-    "level": "advanced",
-    "def": "Valued traditions, objects, and qualities passed down through generations.",
-    "sent": "Maya and Spanish roots form our shared heritage."
-  },
-  {
-    "id": 201,
-    "word": "hologram",
-    "level": "advanced",
-    "def": "A three-dimensional image formed by light beams.",
-    "sent": "The science fair displayed a glowing blue hologram."
-  },
-  {
-    "id": 202,
-    "word": "irrigate",
-    "level": "advanced",
-    "def": "To supply land or crops with water to help growth.",
-    "sent": "Farmers irrigate the citrus groves during the dry months."
-  },
-  {
-    "id": 203,
-    "word": "journeys",
-    "level": "advanced",
-    "def": "Acts of traveling from one place to another.",
-    "sent": "Long journeys across the peninsula require careful planning."
-  },
-  {
-    "id": 204,
-    "word": "machines",
-    "level": "advanced",
-    "def": "Devices using mechanical or electrical power to perform tasks.",
-    "sent": "Modern machines help factories work faster and safer."
-  },
-  {
-    "id": 205,
-    "word": "Martians",
-    "level": "advanced",
-    "def": "Imaginary inhabitants of the planet Mars.",
-    "sent": "Classic science fiction stories often feature friendly Martians."
-  },
-  {
-    "id": 206,
-    "word": "material",
-    "level": "advanced",
-    "def": "The matter or substance from which a thing is made.",
-    "sent": "Cotton is a breathable material for warm climates."
-  },
-  {
-    "id": 207,
-    "word": "mediocre",
-    "level": "advanced",
-    "def": "Of only average or moderate quality; not very good.",
-    "sent": "Consistent effort turns mediocre work into excellence."
-  },
-  {
-    "id": 208,
-    "word": "minerals",
-    "level": "advanced",
-    "def": "Naturally occurring solid substances found in the earth.",
-    "sent": "Calcium and iron are essential minerals for the body."
-  },
-  {
-    "id": 209,
-    "word": "ointment",
-    "level": "advanced",
-    "def": "A smooth oily substance applied to the skin for healing.",
-    "sent": "Apply a thin layer of ointment to the minor scrape."
-  },
-  {
-    "id": 210,
-    "word": "outcomes",
-    "level": "advanced",
-    "def": "The results or consequences of an action or process.",
-    "sent": "Careful preparation leads to positive learning outcomes."
-  },
-  {
-    "id": 211,
-    "word": "overflow",
-    "level": "advanced",
-    "def": "To flow over the brim or limits of a container.",
-    "sent": "Heavy rain caused the small fountain to overflow."
-  },
-  {
-    "id": 212,
-    "word": "physical",
-    "level": "advanced",
-    "def": "Relating to the body or to tangible material things.",
-    "sent": "Physical activity keeps both the body and mind alert."
-  },
-  {
-    "id": 213,
-    "word": "pizzeria",
-    "level": "advanced",
-    "def": "A restaurant or shop that makes and sells pizza.",
-    "sent": "The family ordered dinner from the corner pizzeria."
-  },
-  {
-    "id": 214,
-    "word": "question",
-    "level": "advanced",
-    "def": "A sentence worded to ask for information or clarification.",
-    "sent": "Raise your hand if you have a question about the rule."
-  },
-  {
-    "id": 215,
-    "word": "reporter",
-    "level": "advanced",
-    "def": "A person who gathers and reports news for media.",
-    "sent": "The local reporter interviewed the spelling bee winner."
-  },
-  {
-    "id": 216,
-    "word": "resource",
-    "level": "advanced",
-    "def": "A stock or supply of materials or assets that can be used.",
-    "sent": "Fresh water is a precious natural resource for everyone."
-  },
-  {
-    "id": 217,
-    "word": "security",
-    "level": "advanced",
-    "def": "The state of being free from danger or threat.",
-    "sent": "Strong passwords improve the security of your accounts."
-  },
-  {
-    "id": 218,
-    "word": "sketches",
-    "level": "advanced",
-    "def": "Rough or quickly made drawings.",
-    "sent": "The artist drew several sketches before painting the canvas."
-  },
-  {
-    "id": 219,
-    "word": "spectrum",
-    "level": "advanced",
-    "def": "A band of colors produced by splitting light, like a rainbow.",
-    "sent": "A prism separates white light into a visible spectrum."
-  },
-  {
-    "id": 220,
-    "word": "struggle",
-    "level": "advanced",
-    "def": "To make forceful efforts to overcome a difficult obstacle.",
-    "sent": "Even great speakers sometimes struggle with long words."
-  },
-  {
-    "id": 221,
-    "word": "unfairly",
-    "level": "advanced",
-    "def": "In a manner that is not equal, just, or impartial.",
-    "sent": "The team complained that the penalty was called unfairly."
-  },
-  {
-    "id": 222,
-    "word": "wildlife",
-    "level": "advanced",
-    "def": "Wild animals and plants living in their natural environment.",
-    "sent": "Protecting forests helps preserve native wildlife."
-  },
-  {
-    "id": 223,
-    "word": "abilities",
-    "level": "advanced",
-    "def": "Skills, talents, or capacities to do something well.",
-    "sent": "The contest highlights the students' English abilities."
-  },
-  {
-    "id": 224,
-    "word": "accordion",
-    "level": "advanced",
-    "def": "A portable musical instrument with keys and folding bellows.",
-    "sent": "The musician played a cheerful tune on the accordion."
-  },
-  {
-    "id": 225,
-    "word": "ambitious",
-    "level": "advanced",
-    "def": "Having a strong desire and determination to succeed.",
-    "sent": "She is an ambitious student who practices every evening."
-  },
-  {
-    "id": 226,
-    "word": "animation",
-    "level": "advanced",
-    "def": "The technique of creating moving images from drawings or models.",
-    "sent": "The short film used colorful hand-drawn animation."
-  },
-  {
-    "id": 227,
-    "word": "assertive",
-    "level": "advanced",
-    "def": "Having a confident and forceful yet respectful personality.",
-    "sent": "Speak in a clear, assertive voice during your turn."
-  },
-  {
-    "id": 228,
-    "word": "authentic",
-    "level": "advanced",
-    "def": "Of undisputed origin; genuine and real.",
-    "sent": "The market sells authentic handmade crafts from the region."
-  },
-  {
-    "id": 229,
-    "word": "breakdown",
-    "level": "advanced",
-    "def": "A mechanical failure or a detailed analysis of parts.",
-    "sent": "The teacher gave a clear breakdown of the spelling rules."
-  },
-  {
-    "id": 230,
-    "word": "broadcast",
-    "level": "advanced",
-    "def": "To transmit a program or information by radio or television.",
-    "sent": "The regional finals will be broadcast live online."
-  },
-  {
-    "id": 231,
-    "word": "character",
-    "level": "advanced",
-    "def": "The mental and moral qualities distinctive to an individual or a story figure.",
-    "sent": "Patience and honesty build strong personal character."
-  },
-  {
-    "id": 232,
-    "word": "cognitive",
-    "level": "advanced",
-    "def": "Relating to mental processes of perception, memory, and reasoning.",
-    "sent": "Learning a second language boosts cognitive flexibility."
-  },
-  {
-    "id": 233,
-    "word": "colonizer",
-    "level": "advanced",
-    "def": "A person who settles in and establishes control over a new territory.",
-    "sent": "History examines how each colonizer reshaped local trade."
-  },
-  {
-    "id": 234,
-    "word": "conscious",
-    "level": "advanced",
-    "def": "Aware of and responding to one's surroundings.",
-    "sent": "Be conscious of double letters when spelling quickly."
-  },
-  {
-    "id": 235,
-    "word": "craftsman",
-    "level": "advanced",
-    "def": "A person who is skilled in a particular manual art or trade.",
-    "sent": "The skilled craftsman carved a wooden figure by hand."
-  },
-  {
-    "id": 236,
-    "word": "dictating",
-    "level": "advanced",
-    "def": "Saying or reading words aloud for someone else to write down.",
-    "sent": "The teacher is dictating five sentences for practice."
-  },
-  {
-    "id": 237,
-    "word": "different",
-    "level": "advanced",
-    "def": "Not the same as another or each other; distinct.",
-    "sent": "English and Maya use different vowel sound systems."
-  },
-  {
-    "id": 238,
-    "word": "dominance",
-    "level": "advanced",
-    "def": "Power and influence over others or within a field.",
-    "sent": "The team maintained dominance throughout the tournament."
-  },
-  {
-    "id": 239,
-    "word": "dramatize",
-    "level": "advanced",
-    "def": "To adapt a story for stage performance or present vividly.",
-    "sent": "Students will dramatize a short scene from the novel."
-  },
-  {
-    "id": 240,
-    "word": "ecosystem",
-    "level": "advanced",
-    "def": "A biological community of interacting organisms and their environment.",
-    "sent": "The mangrove forest forms a vital coastal ecosystem."
-  },
-  {
-    "id": 241,
-    "word": "education",
-    "level": "advanced",
-    "def": "The process of receiving or giving systematic instruction.",
-    "sent": "Quality education opens doors to future opportunities."
-  },
-  {
-    "id": 242,
-    "word": "ethnicity",
-    "level": "advanced",
-    "def": "The fact or state of belonging to a shared cultural tradition.",
-    "sent": "Diversity of ethnicity enriches our school community."
-  },
-  {
-    "id": 243,
-    "word": "extension",
-    "level": "advanced",
-    "def": "A part added to enlarge or prolong something.",
-    "sent": "The contest granted a short extension for registration."
-  },
-  {
-    "id": 244,
-    "word": "fisherman",
-    "level": "advanced",
-    "def": "A person who catches fish for a living or for sport.",
-    "sent": "The fisherman repaired his net before sailing at dawn."
-  },
-  {
-    "id": 245,
-    "word": "forgotten",
-    "level": "advanced",
-    "def": "Failed to be remembered or recalled.",
-    "sent": "She rescued a forgotten melody from her childhood."
-  },
-  {
-    "id": 246,
-    "word": "fraternal",
-    "level": "advanced",
-    "def": "Of or like a brother or brothers; warm and friendly.",
-    "sent": "The schools shared a fraternal spirit during the meet."
-  },
-  {
-    "id": 247,
-    "word": "gentleman",
-    "level": "advanced",
-    "def": "A polite, courteous, and honorable man.",
-    "sent": "The young gentleman offered his seat to the guest."
-  },
-  {
-    "id": 248,
-    "word": "geography",
-    "level": "advanced",
-    "def": "The study of the Earth's physical features, places, and populations.",
-    "sent": "In geography class, we located all states of Mexico."
-  },
-  {
-    "id": 249,
-    "word": "greatness",
-    "level": "advanced",
-    "def": "The quality of being great, distinguished, or remarkable.",
-    "sent": "Consistent practice is the quiet path to greatness."
-  },
-  {
-    "id": 250,
-    "word": "harmonica",
-    "level": "advanced",
-    "def": "A small rectangular wind instrument played by blowing and inhaling.",
-    "sent": "He played a folk song on a silver harmonica."
-  }
-];
-
-    const STATE_KEY = 'bee2027_state_v10';
-    let state = JSON.parse(localStorage.getItem(STATE_KEY) || '{}');
-    state.mastered = state.mastered || [];
-    state.errors = state.errors || [];
-    state.points = state.points || 0;
-    state.attempts = state.attempts || 0;
-    state.correct = state.correct || 0;
-
-    function saveState() {
-      localStorage.setItem(STATE_KEY, JSON.stringify(state));
-      updateStats();
-    }
-
-    function updateStats() {
-      document.getElementById('statMastered').textContent = `${state.mastered.length} / 250`;
-      document.getElementById('statPoints').textContent = `${state.points} pts`;
-      document.getElementById('statErrors').textContent = `${state.errors.length}`;
-      const acc = state.attempts ? Math.round((state.correct / state.attempts) * 100) : 0;
-      document.getElementById('statAccuracy').textContent = `${acc}%`;
-      document.getElementById('statAttempts').textContent = `Precisión · ${state.attempts} intentos`;
-    }
-
-    function hasDoubleOrCap(word) {
-      if (/[A-Z]/.test(word)) return true;
-      for (let i = 1; i < word.length; i++) {
-        if (word[i].toLowerCase() === word[i - 1].toLowerCase()) return true;
+    // =========================================================
+    // PLANTILLA MAESTRA · CONFIGURACIÓN
+    // =========================================================
+    const CONFIG = {
+      cct: '31EES0077X',
+      school: 'Esc. Sec. Estatal #77 Sor Juana Inés de la Cruz',
+      location: 'Chacsinkín, Yucatán',
+      phase: 'Fase Escuela',
+      groupKey: 'jlsc2027',
+      groups: ['1°A', '1°B'],
+      perGroup: 10,
+      audioMode: 'mp3',
+      audioPaths: {
+        words: ['audio/'],
+        letters: ['audio/letters/'],
+        spells: ['audio/spells/', 'audio/letters/'],
+        capitalCandidates: ['capital-letter.mp3', 'capital.mp3']
       }
-      return /[-' ]/.test(word);
+    };
+
+    const ROSTER = [];
+    CONFIG.groups.forEach((grp, gIdx) => {
+      for (let i = 1; i <= CONFIG.perGroup; i++) {
+        ROSTER.push({
+          group: grp,
+          code: `${grp.replace('°', '')}-AL${String(i).padStart(2, '0')}`,
+          role: 'alumno',
+          nip: String((gIdx === 0 ? 100 : 200) + i)
+        });
+      }
+    });
+    ROSTER.push({ group: 'Docente', code: 'DOC-01', role: 'docente', nip: '777' });
+
+    const WORDS = [
+      { n: 1, w: 'act', level: 'basic', def: 'Official entry #1 (basic).', ex: 'Practice word #1.', maya: '' },
+      { n: 2, w: 'age', level: 'basic', def: 'Official entry #2 (basic).', ex: 'Practice word #2.', maya: '' },
+      { n: 3, w: 'aid', level: 'basic', def: 'Official entry #3 (basic).', ex: 'Practice word #3.', maya: '' },
+      { n: 4, w: 'art', level: 'basic', def: 'Official entry #4 (basic).', ex: 'Practice word #4.', maya: '' },
+      { n: 5, w: 'ask', level: 'basic', def: 'Official entry #5 (basic).', ex: 'Practice word #5.', maya: '' },
+      { n: 6, w: 'bow', level: 'basic', def: 'Official entry #6 (basic).', ex: 'Practice word #6.', maya: '' },
+      { n: 7, w: 'day', level: 'basic', def: 'Official entry #7 (basic).', ex: 'Practice word #7.', maya: '' },
+      { n: 8, w: 'end', level: 'basic', def: 'Official entry #8 (basic).', ex: 'Practice word #8.', maya: '' },
+      { n: 9, w: 'gym', level: 'basic', def: 'Official entry #9 (basic).', ex: 'Practice word #9.', maya: '' },
+      { n: 10, w: 'hot', level: 'basic', def: 'Official entry #10 (basic).', ex: 'Practice word #10.', maya: '' },
+      { n: 11, w: 'hug', level: 'basic', def: 'Official entry #11 (basic).', ex: 'Practice word #11.', maya: 'Puente Maya–Inglés' },
+      { n: 12, w: 'joy', level: 'basic', def: 'Official entry #12 (basic).', ex: 'Practice word #12.', maya: '' },
+      { n: 13, w: 'law', level: 'basic', def: 'Official entry #13 (basic).', ex: 'Practice word #13.', maya: '' },
+      { n: 14, w: 'new', level: 'basic', def: 'Official entry #14 (basic).', ex: 'Practice word #14.', maya: '' },
+      { n: 15, w: 'nod', level: 'basic', def: 'Official entry #15 (basic).', ex: 'Practice word #15.', maya: '' },
+      { n: 16, w: 'ode', level: 'basic', def: 'Official entry #16 (basic).', ex: 'Practice word #16.', maya: '' },
+      { n: 17, w: 'oil', level: 'basic', def: 'Official entry #17 (basic).', ex: 'Practice word #17.', maya: '' },
+      { n: 18, w: 'old', level: 'basic', def: 'Official entry #18 (basic).', ex: 'Practice word #18.', maya: '' },
+      { n: 19, w: 'out', level: 'basic', def: 'Official entry #19 (basic).', ex: 'Practice word #19.', maya: '' },
+      { n: 20, w: 'own', level: 'basic', def: 'Official entry #20 (basic).', ex: 'Practice word #20.', maya: '' },
+      { n: 21, w: 'pet', level: 'basic', def: 'Official entry #21 (basic).', ex: 'Practice word #21.', maya: '' },
+      { n: 22, w: 'red', level: 'basic', def: 'Official entry #22 (basic).', ex: 'Practice word #22.', maya: 'Puente Maya–Inglés' },
+      { n: 23, w: 'set', level: 'basic', def: 'Official entry #23 (basic).', ex: 'Practice word #23.', maya: '' },
+      { n: 24, w: 'sun', level: 'basic', def: 'Official entry #24 (basic).', ex: 'Practice word #24.', maya: '' },
+      { n: 25, w: 'use', level: 'basic', def: 'Official entry #25 (basic).', ex: 'Practice word #25.', maya: '' },
+      { n: 26, w: 'win', level: 'basic', def: 'Official entry #26 (basic).', ex: 'Practice word #26.', maya: '' },
+      { n: 27, w: 'yet', level: 'basic', def: 'Official entry #27 (basic).', ex: 'Practice word #27.', maya: '' },
+      { n: 28, w: 'acid', level: 'mid', def: 'Official entry #28 (mid).', ex: 'Practice word #28.', maya: '' },
+      { n: 29, w: 'bear', level: 'mid', def: 'Official entry #29 (mid).', ex: 'Practice word #29.', maya: '' },
+      { n: 30, w: 'bond', level: 'mid', def: 'Official entry #30 (mid).', ex: 'Practice word #30.', maya: '' },
+      { n: 31, w: 'cave', level: 'mid', def: 'Official entry #31 (mid).', ex: 'Practice word #31.', maya: '' },
+      { n: 32, w: 'cell', level: 'mid', def: 'Official entry #32 (mid).', ex: 'Practice word #32.', maya: '' },
+      { n: 33, w: 'code', level: 'mid', def: 'Official entry #33 (mid).', ex: 'Practice word #33.', maya: 'Puente Maya–Inglés' },
+      { n: 34, w: 'Cuba', level: 'special', def: 'Official entry #34 (special).', ex: 'Practice word #34.', maya: '' },
+      { n: 35, w: 'data', level: 'mid', def: 'Official entry #35 (mid).', ex: 'Practice word #35.', maya: '' },
+      { n: 36, w: 'dish', level: 'mid', def: 'Official entry #36 (mid).', ex: 'Practice word #36.', maya: '' },
+      { n: 37, w: 'goal', level: 'mid', def: 'Official entry #37 (mid).', ex: 'Practice word #37.', maya: '' },
+      { n: 38, w: 'high', level: 'mid', def: 'Official entry #38 (mid).', ex: 'Practice word #38.', maya: '' },
+      { n: 39, w: 'hymn', level: 'mid', def: 'Official entry #39 (mid).', ex: 'Practice word #39.', maya: '' },
+      { n: 40, w: 'lack', level: 'mid', def: 'Official entry #40 (mid).', ex: 'Practice word #40.', maya: '' },
+      { n: 41, w: 'less', level: 'mid', def: 'Official entry #41 (mid).', ex: 'Practice word #41.', maya: '' },
+      { n: 42, w: 'mass', level: 'mid', def: 'Official entry #42 (mid).', ex: 'Practice word #42.', maya: '' },
+      { n: 43, w: 'mean', level: 'mid', def: 'Official entry #43 (mid).', ex: 'Practice word #43.', maya: '' },
+      { n: 44, w: 'mine', level: 'mid', def: 'Official entry #44 (mid).', ex: 'Practice word #44.', maya: 'Puente Maya–Inglés' },
+      { n: 45, w: 'myth', level: 'mid', def: 'Official entry #45 (mid).', ex: 'Practice word #45.', maya: '' },
+      { n: 46, w: 'noon', level: 'mid', def: 'Official entry #46 (mid).', ex: 'Practice word #46.', maya: '' },
+      { n: 47, w: 'pins', level: 'mid', def: 'Official entry #47 (mid).', ex: 'Practice word #47.', maya: '' },
+      { n: 48, w: 'plot', level: 'mid', def: 'Official entry #48 (mid).', ex: 'Practice word #48.', maya: '' },
+      { n: 49, w: 'puma', level: 'mid', def: 'Official entry #49 (mid).', ex: 'Practice word #49.', maya: '' },
+      { n: 50, w: 'rule', level: 'mid', def: 'Official entry #50 (mid).', ex: 'Practice word #50.', maya: '' },
+      { n: 51, w: 'size', level: 'mid', def: 'Official entry #51 (mid).', ex: 'Practice word #51.', maya: '' },
+      { n: 52, w: 'tale', level: 'mid', def: 'Official entry #52 (mid).', ex: 'Practice word #52.', maya: '' },
+      { n: 53, w: 'tell', level: 'mid', def: 'Official entry #53 (mid).', ex: 'Practice word #53.', maya: '' },
+      { n: 54, w: 'test', level: 'mid', def: 'Official entry #54 (mid).', ex: 'Practice word #54.', maya: '' },
+      { n: 55, w: 'wink', level: 'mid', def: 'Official entry #55 (mid).', ex: 'Practice word #55.', maya: 'Puente Maya–Inglés' },
+      { n: 56, w: 'yarn', level: 'mid', def: 'Official entry #56 (mid).', ex: 'Practice word #56.', maya: '' },
+      { n: 57, w: 'yoga', level: 'mid', def: 'Official entry #57 (mid).', ex: 'Practice word #57.', maya: '' },
+      { n: 58, w: 'acute', level: 'mid', def: 'Official entry #58 (mid).', ex: 'Practice word #58.', maya: '' },
+      { n: 59, w: 'angle', level: 'mid', def: 'Official entry #59 (mid).', ex: 'Practice word #59.', maya: '' },
+      { n: 60, w: 'aroma', level: 'mid', def: 'Official entry #60 (mid).', ex: 'Practice word #60.', maya: '' },
+      { n: 61, w: 'astro', level: 'mid', def: 'Official entry #61 (mid).', ex: 'Practice word #61.', maya: '' },
+      { n: 62, w: 'cheap', level: 'mid', def: 'Official entry #62 (mid).', ex: 'Practice word #62.', maya: '' },
+      { n: 63, w: 'chips', level: 'mid', def: 'Official entry #63 (mid).', ex: 'Practice word #63.', maya: '' },
+      { n: 64, w: 'clean', level: 'mid', def: 'Official entry #64 (mid).', ex: 'Practice word #64.', maya: '' },
+      { n: 65, w: 'daily', level: 'mid', def: 'Official entry #65 (mid).', ex: 'Practice word #65.', maya: '' },
+      { n: 66, w: 'depth', level: 'mid', def: 'Official entry #66 (mid).', ex: 'Practice word #66.', maya: 'Puente Maya–Inglés' },
+      { n: 67, w: 'donor', level: 'mid', def: 'Official entry #67 (mid).', ex: 'Practice word #67.', maya: '' },
+      { n: 68, w: 'draft', level: 'mid', def: 'Official entry #68 (mid).', ex: 'Practice word #68.', maya: '' },
+      { n: 69, w: 'fable', level: 'mid', def: 'Official entry #69 (mid).', ex: 'Practice word #69.', maya: '' },
+      { n: 70, w: 'farce', level: 'mid', def: 'Official entry #70 (mid).', ex: 'Practice word #70.', maya: '' },
+      { n: 71, w: 'first', level: 'mid', def: 'Official entry #71 (mid).', ex: 'Practice word #71.', maya: '' },
+      { n: 72, w: 'flask', level: 'mid', def: 'Official entry #72 (mid).', ex: 'Practice word #72.', maya: '' },
+      { n: 73, w: 'glass', level: 'mid', def: 'Official entry #73 (mid).', ex: 'Practice word #73.', maya: '' },
+      { n: 74, w: 'heart', level: 'mid', def: 'Official entry #74 (mid).', ex: 'Practice word #74.', maya: '' },
+      { n: 75, w: 'heavy', level: 'mid', def: 'Official entry #75 (mid).', ex: 'Practice word #75.', maya: '' },
+      { n: 76, w: 'humus', level: 'mid', def: 'Official entry #76 (mid).', ex: 'Practice word #76.', maya: '' },
+      { n: 77, w: 'index', level: 'mid', def: 'Official entry #77 (mid).', ex: 'Practice word #77.', maya: 'Puente Maya–Inglés' },
+      { n: 78, w: 'light', level: 'mid', def: 'Official entry #78 (mid).', ex: 'Practice word #78.', maya: '' },
+      { n: 79, w: 'media', level: 'mid', def: 'Official entry #79 (mid).', ex: 'Practice word #79.', maya: '' },
+      { n: 80, w: 'moral', level: 'mid', def: 'Official entry #80 (mid).', ex: 'Practice word #80.', maya: '' },
+      { n: 81, w: 'needs', level: 'mid', def: 'Official entry #81 (mid).', ex: 'Practice word #81.', maya: '' },
+      { n: 82, w: 'novel', level: 'mid', def: 'Official entry #82 (mid).', ex: 'Practice word #82.', maya: '' },
+      { n: 83, w: 'paint', level: 'mid', def: 'Official entry #83 (mid).', ex: 'Practice word #83.', maya: '' },
+      { n: 84, w: 'panic', level: 'mid', def: 'Official entry #84 (mid).', ex: 'Practice word #84.', maya: '' },
+      { n: 85, w: 'place', level: 'mid', def: 'Official entry #85 (mid).', ex: 'Practice word #85.', maya: '' },
+      { n: 86, w: 'right', level: 'mid', def: 'Official entry #86 (mid).', ex: 'Practice word #86.', maya: '' },
+      { n: 87, w: 'scene', level: 'adv', def: 'Official entry #87 (adv).', ex: 'Practice word #87.', maya: '' },
+      { n: 88, w: 'seeds', level: 'adv', def: 'Official entry #88 (adv).', ex: 'Practice word #88.', maya: 'Puente Maya–Inglés' },
+      { n: 89, w: 'shame', level: 'adv', def: 'Official entry #89 (adv).', ex: 'Practice word #89.', maya: '' },
+      { n: 90, w: 'share', level: 'adv', def: 'Official entry #90 (adv).', ex: 'Practice word #90.', maya: '' },
+      { n: 91, w: 'storm', level: 'adv', def: 'Official entry #91 (adv).', ex: 'Practice word #91.', maya: '' },
+      { n: 92, w: 'style', level: 'adv', def: 'Official entry #92 (adv).', ex: 'Practice word #92.', maya: '' },
+      { n: 93, w: 'topic', level: 'adv', def: 'Official entry #93 (adv).', ex: 'Practice word #93.', maya: '' },
+      { n: 94, w: 'toxic', level: 'adv', def: 'Official entry #94 (adv).', ex: 'Practice word #94.', maya: '' },
+      { n: 95, w: 'waste', level: 'adv', def: 'Official entry #95 (adv).', ex: 'Practice word #95.', maya: '' },
+      { n: 96, w: 'adults', level: 'adv', def: 'Official entry #96 (adv).', ex: 'Practice word #96.', maya: '' },
+      { n: 97, w: 'author', level: 'adv', def: 'Official entry #97 (adv).', ex: 'Practice word #97.', maya: '' },
+      { n: 98, w: 'buffer', level: 'adv', def: 'Official entry #98 (adv).', ex: 'Practice word #98.', maya: '' },
+      { n: 99, w: 'Celtic', level: 'special', def: 'Official entry #99 (special).', ex: 'Practice word #99.', maya: 'Puente Maya–Inglés' },
+      { n: 100, w: 'crayon', level: 'adv', def: 'Official entry #100 (adv).', ex: 'Practice word #100.', maya: '' },
+      { n: 101, w: 'Creole', level: 'special', def: 'Official entry #101 (special).', ex: 'Practice word #101.', maya: '' },
+      { n: 102, w: 'damage', level: 'adv', def: 'Official entry #102 (adv).', ex: 'Practice word #102.', maya: '' },
+      { n: 103, w: 'debate', level: 'adv', def: 'Official entry #103 (adv).', ex: 'Practice word #103.', maya: '' },
+      { n: 104, w: 'design', level: 'adv', def: 'Official entry #104 (adv).', ex: 'Practice word #104.', maya: '' },
+      { n: 105, w: 'empire', level: 'adv', def: 'Official entry #105 (adv).', ex: 'Practice word #105.', maya: '' },
+      { n: 106, w: 'energy', level: 'adv', def: 'Official entry #106 (adv).', ex: 'Practice word #106.', maya: '' },
+      { n: 107, w: 'ethics', level: 'adv', def: 'Official entry #107 (adv).', ex: 'Practice word #107.', maya: '' },
+      { n: 108, w: 'farmer', level: 'adv', def: 'Official entry #108 (adv).', ex: 'Practice word #108.', maya: '' },
+      { n: 109, w: 'father', level: 'adv', def: 'Official entry #109 (adv).', ex: 'Practice word #109.', maya: '' },
+      { n: 110, w: 'genome', level: 'adv', def: 'Official entry #110 (adv).', ex: 'Practice word #110.', maya: 'Puente Maya–Inglés' },
+      { n: 111, w: 'gloves', level: 'adv', def: 'Official entry #111 (adv).', ex: 'Practice word #111.', maya: '' },
+      { n: 112, w: 'growth', level: 'adv', def: 'Official entry #112 (adv).', ex: 'Practice word #112.', maya: '' },
+      { n: 113, w: 'Hawaii', level: 'special', def: 'Official entry #113 (special).', ex: 'Practice word #113.', maya: '' },
+      { n: 114, w: 'health', level: 'adv', def: 'Official entry #114 (adv).', ex: 'Practice word #114.', maya: '' },
+      { n: 115, w: 'height', level: 'adv', def: 'Official entry #115 (adv).', ex: 'Practice word #115.', maya: '' },
+      { n: 116, w: 'legacy', level: 'adv', def: 'Official entry #116 (adv).', ex: 'Practice word #116.', maya: '' },
+      { n: 117, w: 'modern', level: 'adv', def: 'Official entry #117 (adv).', ex: 'Practice word #117.', maya: '' },
+      { n: 118, w: 'mighty', level: 'adv', def: 'Official entry #118 (adv).', ex: 'Practice word #118.', maya: '' },
+      { n: 119, w: 'poetry', level: 'adv', def: 'Official entry #119 (adv).', ex: 'Practice word #119.', maya: '' },
+      { n: 120, w: 'Polish', level: 'special', def: 'Official entry #120 (special).', ex: 'Practice word #120.', maya: '' },
+      { n: 121, w: 'proton', level: 'adv', def: 'Official entry #121 (adv).', ex: 'Practice word #121.', maya: 'Puente Maya–Inglés' },
+      { n: 122, w: 'recipe', level: 'adv', def: 'Official entry #122 (adv).', ex: 'Practice word #122.', maya: '' },
+      { n: 123, w: 'reduce', level: 'adv', def: 'Official entry #123 (adv).', ex: 'Practice word #123.', maya: '' },
+      { n: 124, w: 'refuse', level: 'adv', def: 'Official entry #124 (adv).', ex: 'Practice word #124.', maya: '' },
+      { n: 125, w: 'Romans', level: 'special', def: 'Official entry #125 (special).', ex: 'Practice word #125.', maya: '' },
+      { n: 126, w: 'satire', level: 'adv', def: 'Official entry #126 (adv).', ex: 'Practice word #126.', maya: '' },
+      { n: 127, w: 'screen', level: 'adv', def: 'Official entry #127 (adv).', ex: 'Practice word #127.', maya: '' },
+      { n: 128, w: 'script', level: 'adv', def: 'Official entry #128 (adv).', ex: 'Practice word #128.', maya: '' },
+      { n: 129, w: 'shadow', level: 'adv', def: 'Official entry #129 (adv).', ex: 'Practice word #129.', maya: '' },
+      { n: 130, w: 'wisely', level: 'adv', def: 'Official entry #130 (adv).', ex: 'Practice word #130.', maya: '' },
+      { n: 131, w: 'already', level: 'adv', def: 'Official entry #131 (adv).', ex: 'Practice word #131.', maya: '' },
+      { n: 132, w: 'analyst', level: 'adv', def: 'Official entry #132 (adv).', ex: 'Practice word #132.', maya: 'Puente Maya–Inglés' },
+      { n: 133, w: 'biology', level: 'adv', def: 'Official entry #133 (adv).', ex: 'Practice word #133.', maya: '' },
+      { n: 134, w: 'bowling', level: 'adv', def: 'Official entry #134 (adv).', ex: 'Practice word #134.', maya: '' },
+      { n: 135, w: 'complex', level: 'adv', def: 'Official entry #135 (adv).', ex: 'Practice word #135.', maya: '' },
+      { n: 136, w: 'compost', level: 'adv', def: 'Official entry #136 (adv).', ex: 'Practice word #136.', maya: '' },
+      { n: 137, w: 'culture', level: 'adv', def: 'Official entry #137 (adv).', ex: 'Practice word #137.', maya: '' },
+      { n: 138, w: 'dangers', level: 'adv', def: 'Official entry #138 (adv).', ex: 'Practice word #138.', maya: '' },
+      { n: 139, w: 'decimal', level: 'adv', def: 'Official entry #139 (adv).', ex: 'Practice word #139.', maya: '' },
+      { n: 140, w: 'density', level: 'adv', def: 'Official entry #140 (adv).', ex: 'Practice word #140.', maya: '' },
+      { n: 141, w: 'dialect', level: 'adv', def: 'Official entry #141 (adv).', ex: 'Practice word #141.', maya: '' },
+      { n: 142, w: 'digital', level: 'adv', def: 'Official entry #142 (adv).', ex: 'Practice word #142.', maya: '' },
+      { n: 143, w: 'dignity', level: 'adv', def: 'Official entry #143 (adv).', ex: 'Practice word #143.', maya: 'Puente Maya–Inglés' },
+      { n: 144, w: 'drawing', level: 'adv', def: 'Official entry #144 (adv).', ex: 'Practice word #144.', maya: '' },
+      { n: 145, w: 'evening', level: 'adv', def: 'Official entry #145 (adv).', ex: 'Practice word #145.', maya: '' },
+      { n: 146, w: 'exhibit', level: 'adv', def: 'Official entry #146 (adv).', ex: 'Practice word #146.', maya: '' },
+      { n: 147, w: 'fantasy', level: 'adv', def: 'Official entry #147 (adv).', ex: 'Practice word #147.', maya: '' },
+      { n: 148, w: 'fossils', level: 'adv', def: 'Official entry #148 (adv).', ex: 'Practice word #148.', maya: '' },
+      { n: 149, w: 'freedom', level: 'adv', def: 'Official entry #149 (adv).', ex: 'Practice word #149.', maya: '' },
+      { n: 150, w: 'gallery', level: 'adv', def: 'Official entry #150 (adv).', ex: 'Practice word #150.', maya: '' },
+      { n: 151, w: 'graphic', level: 'adv', def: 'Official entry #151 (adv).', ex: 'Practice word #151.', maya: '' },
+      { n: 152, w: 'hammock', level: 'adv', def: 'Official entry #152 (adv).', ex: 'Practice word #152.', maya: '' },
+      { n: 153, w: 'Holland', level: 'special', def: 'Official entry #153 (special).', ex: 'Practice word #153.', maya: '' },
+      { n: 154, w: 'hydrant', level: 'adv', def: 'Official entry #154 (adv).', ex: 'Practice word #154.', maya: 'Puente Maya–Inglés' },
+      { n: 155, w: 'igneous', level: 'adv', def: 'Official entry #155 (adv).', ex: 'Practice word #155.', maya: '' },
+      { n: 156, w: 'inquire', level: 'adv', def: 'Official entry #156 (adv).', ex: 'Practice word #156.', maya: '' },
+      { n: 157, w: 'invaded', level: 'adv', def: 'Official entry #157 (adv).', ex: 'Practice word #157.', maya: '' },
+      { n: 158, w: 'journal', level: 'adv', def: 'Official entry #158 (adv).', ex: 'Practice word #158.', maya: '' },
+      { n: 159, w: 'justice', level: 'adv', def: 'Official entry #159 (adv).', ex: 'Practice word #159.', maya: '' },
+      { n: 160, w: 'message', level: 'adv', def: 'Official entry #160 (adv).', ex: 'Practice word #160.', maya: '' },
+      { n: 161, w: 'opinion', level: 'adv', def: 'Official entry #161 (adv).', ex: 'Practice word #161.', maya: '' },
+      { n: 162, w: 'opossum', level: 'adv', def: 'Official entry #162 (adv).', ex: 'Practice word #162.', maya: '' },
+      { n: 163, w: 'ostrich', level: 'adv', def: 'Official entry #163 (adv).', ex: 'Practice word #163.', maya: '' },
+      { n: 164, w: 'plotter', level: 'adv', def: 'Official entry #164 (adv).', ex: 'Practice word #164.', maya: '' },
+      { n: 165, w: 'problem', level: 'adv', def: 'Official entry #165 (adv).', ex: 'Practice word #165.', maya: 'Puente Maya–Inglés' },
+      { n: 166, w: 'promote', level: 'adv', def: 'Official entry #166 (adv).', ex: 'Practice word #166.', maya: '' },
+      { n: 167, w: 'propose', level: 'adv', def: 'Official entry #167 (adv).', ex: 'Practice word #167.', maya: '' },
+      { n: 168, w: 'reading', level: 'adv', def: 'Official entry #168 (adv).', ex: 'Practice word #168.', maya: '' },
+      { n: 169, w: 'respect', level: 'adv', def: 'Official entry #169 (adv).', ex: 'Practice word #169.', maya: '' },
+      { n: 170, w: 'rituals', level: 'adv', def: 'Official entry #170 (adv).', ex: 'Practice word #170.', maya: '' },
+      { n: 171, w: 'sadness', level: 'adv', def: 'Official entry #171 (adv).', ex: 'Practice word #171.', maya: '' },
+      { n: 172, w: 'sulfide', level: 'adv', def: 'Official entry #172 (adv).', ex: 'Practice word #172.', maya: '' },
+      { n: 173, w: 'thought', level: 'adv', def: 'Official entry #173 (adv).', ex: 'Practice word #173.', maya: '' },
+      { n: 174, w: 'tragedy', level: 'adv', def: 'Official entry #174 (adv).', ex: 'Practice word #174.', maya: '' },
+      { n: 175, w: 'venture', level: 'adv', def: 'Official entry #175 (adv).', ex: 'Practice word #175.', maya: '' },
+      { n: 176, w: 'Vikings', level: 'special', def: 'Official entry #176 (special).', ex: 'Practice word #176.', maya: 'Puente Maya–Inglés' },
+      { n: 177, w: 'ancestor', level: 'adv', def: 'Official entry #177 (adv).', ex: 'Practice word #177.', maya: '' },
+      { n: 178, w: 'argument', level: 'adv', def: 'Official entry #178 (adv).', ex: 'Practice word #178.', maya: '' },
+      { n: 179, w: 'artistic', level: 'adv', def: 'Official entry #179 (adv).', ex: 'Practice word #179.', maya: '' },
+      { n: 180, w: 'athletic', level: 'adv', def: 'Official entry #180 (adv).', ex: 'Practice word #180.', maya: '' },
+      { n: 181, w: 'benefits', level: 'adv', def: 'Official entry #181 (adv).', ex: 'Practice word #181.', maya: '' },
+      { n: 182, w: 'bungalow', level: 'adv', def: 'Official entry #182 (adv).', ex: 'Practice word #182.', maya: '' },
+      { n: 183, w: 'chemical', level: 'adv', def: 'Official entry #183 (adv).', ex: 'Practice word #183.', maya: '' },
+      { n: 184, w: 'conflict', level: 'adv', def: 'Official entry #184 (adv).', ex: 'Practice word #184.', maya: '' },
+      { n: 185, w: 'conquest', level: 'adv', def: 'Official entry #185 (adv).', ex: 'Practice word #185.', maya: '' },
+      { n: 186, w: 'cultural', level: 'adv', def: 'Official entry #186 (adv).', ex: 'Practice word #186.', maya: '' },
+      { n: 187, w: 'decision', level: 'adv', def: 'Official entry #187 (adv).', ex: 'Practice word #187.', maya: 'Puente Maya–Inglés' },
+      { n: 188, w: 'diseases', level: 'adv', def: 'Official entry #188 (adv).', ex: 'Practice word #188.', maya: '' },
+      { n: 189, w: 'dressing', level: 'adv', def: 'Official entry #189 (adv).', ex: 'Practice word #189.', maya: '' },
+      { n: 190, w: 'dynamite', level: 'adv', def: 'Official entry #190 (adv).', ex: 'Practice word #190.', maya: '' },
+      { n: 191, w: 'electron', level: 'adv', def: 'Official entry #191 (adv).', ex: 'Practice word #191.', maya: '' },
+      { n: 192, w: 'elements', level: 'adv', def: 'Official entry #192 (adv).', ex: 'Practice word #192.', maya: '' },
+      { n: 193, w: 'emotions', level: 'adv', def: 'Official entry #193 (adv).', ex: 'Practice word #193.', maya: '' },
+      { n: 194, w: 'engineer', level: 'adv', def: 'Official entry #194 (adv).', ex: 'Practice word #194.', maya: '' },
+      { n: 195, w: 'exercise', level: 'adv', def: 'Official entry #195 (adv).', ex: 'Practice word #195.', maya: '' },
+      { n: 196, w: 'feelings', level: 'adv', def: 'Official entry #196 (adv).', ex: 'Practice word #196.', maya: '' },
+      { n: 197, w: 'feminism', level: 'adv', def: 'Official entry #197 (adv).', ex: 'Practice word #197.', maya: '' },
+      { n: 198, w: 'floating', level: 'adv', def: 'Official entry #198 (adv).', ex: 'Practice word #198.', maya: 'Puente Maya–Inglés' },
+      { n: 199, w: 'football', level: 'adv', def: 'Official entry #199 (adv).', ex: 'Practice word #199.', maya: '' },
+      { n: 200, w: 'heritage', level: 'adv', def: 'Official entry #200 (adv).', ex: 'Practice word #200.', maya: '' },
+      { n: 201, w: 'hologram', level: 'adv', def: 'Official entry #201 (adv).', ex: 'Practice word #201.', maya: '' },
+      { n: 202, w: 'irrigate', level: 'adv', def: 'Official entry #202 (adv).', ex: 'Practice word #202.', maya: '' },
+      { n: 203, w: 'journeys', level: 'adv', def: 'Official entry #203 (adv).', ex: 'Practice word #203.', maya: '' },
+      { n: 204, w: 'machines', level: 'adv', def: 'Official entry #204 (adv).', ex: 'Practice word #204.', maya: '' },
+      { n: 205, w: 'Martians', level: 'special', def: 'Official entry #205 (special).', ex: 'Practice word #205.', maya: '' },
+      { n: 206, w: 'material', level: 'adv', def: 'Official entry #206 (adv).', ex: 'Practice word #206.', maya: '' },
+      { n: 207, w: 'mediocre', level: 'adv', def: 'Official entry #207 (adv).', ex: 'Practice word #207.', maya: '' },
+      { n: 208, w: 'minerals', level: 'adv', def: 'Official entry #208 (adv).', ex: 'Practice word #208.', maya: '' },
+      { n: 209, w: 'ointment', level: 'adv', def: 'Official entry #209 (adv).', ex: 'Practice word #209.', maya: 'Puente Maya–Inglés' },
+      { n: 210, w: 'outcomes', level: 'adv', def: 'Official entry #210 (adv).', ex: 'Practice word #210.', maya: '' },
+      { n: 211, w: 'overflow', level: 'adv', def: 'Official entry #211 (adv).', ex: 'Practice word #211.', maya: '' },
+      { n: 212, w: 'physical', level: 'adv', def: 'Official entry #212 (adv).', ex: 'Practice word #212.', maya: '' },
+      { n: 213, w: 'pizzeria', level: 'adv', def: 'Official entry #213 (adv).', ex: 'Practice word #213.', maya: '' },
+      { n: 214, w: 'question', level: 'adv', def: 'Official entry #214 (adv).', ex: 'Practice word #214.', maya: '' },
+      { n: 215, w: 'reporter', level: 'adv', def: 'Official entry #215 (adv).', ex: 'Practice word #215.', maya: '' },
+      { n: 216, w: 'resource', level: 'adv', def: 'Official entry #216 (adv).', ex: 'Practice word #216.', maya: '' },
+      { n: 217, w: 'security', level: 'adv', def: 'Official entry #217 (adv).', ex: 'Practice word #217.', maya: '' },
+      { n: 218, w: 'sketches', level: 'adv', def: 'Official entry #218 (adv).', ex: 'Practice word #218.', maya: '' },
+      { n: 219, w: 'spectrum', level: 'adv', def: 'Official entry #219 (adv).', ex: 'Practice word #219.', maya: '' },
+      { n: 220, w: 'struggle', level: 'adv', def: 'Official entry #220 (adv).', ex: 'Practice word #220.', maya: 'Puente Maya–Inglés' },
+      { n: 221, w: 'unfairly', level: 'adv', def: 'Official entry #221 (adv).', ex: 'Practice word #221.', maya: '' },
+      { n: 222, w: 'wildlife', level: 'adv', def: 'Official entry #222 (adv).', ex: 'Practice word #222.', maya: '' },
+      { n: 223, w: 'abilities', level: 'adv', def: 'Official entry #223 (adv).', ex: 'Practice word #223.', maya: '' },
+      { n: 224, w: 'accordion', level: 'adv', def: 'Official entry #224 (adv).', ex: 'Practice word #224.', maya: '' },
+      { n: 225, w: 'ambitious', level: 'adv', def: 'Official entry #225 (adv).', ex: 'Practice word #225.', maya: '' },
+      { n: 226, w: 'animation', level: 'adv', def: 'Official entry #226 (adv).', ex: 'Practice word #226.', maya: '' },
+      { n: 227, w: 'assertive', level: 'adv', def: 'Official entry #227 (adv).', ex: 'Practice word #227.', maya: '' },
+      { n: 228, w: 'authentic', level: 'adv', def: 'Official entry #228 (adv).', ex: 'Practice word #228.', maya: '' },
+      { n: 229, w: 'breakdown', level: 'adv', def: 'Official entry #229 (adv).', ex: 'Practice word #229.', maya: '' },
+      { n: 230, w: 'broadcast', level: 'adv', def: 'Official entry #230 (adv).', ex: 'Practice word #230.', maya: '' },
+      { n: 231, w: 'character', level: 'adv', def: 'Official entry #231 (adv).', ex: 'Practice word #231.', maya: 'Puente Maya–Inglés' },
+      { n: 232, w: 'cognitive', level: 'adv', def: 'Official entry #232 (adv).', ex: 'Practice word #232.', maya: '' },
+      { n: 233, w: 'colonizer', level: 'adv', def: 'Official entry #233 (adv).', ex: 'Practice word #233.', maya: '' },
+      { n: 234, w: 'conscious', level: 'adv', def: 'Official entry #234 (adv).', ex: 'Practice word #234.', maya: '' },
+      { n: 235, w: 'craftsman', level: 'adv', def: 'Official entry #235 (adv).', ex: 'Practice word #235.', maya: '' },
+      { n: 236, w: 'dictating', level: 'adv', def: 'Official entry #236 (adv).', ex: 'Practice word #236.', maya: '' },
+      { n: 237, w: 'different', level: 'adv', def: 'Official entry #237 (adv).', ex: 'Practice word #237.', maya: '' },
+      { n: 238, w: 'dominance', level: 'adv', def: 'Official entry #238 (adv).', ex: 'Practice word #238.', maya: '' },
+      { n: 239, w: 'dramatize', level: 'adv', def: 'Official entry #239 (adv).', ex: 'Practice word #239.', maya: '' },
+      { n: 240, w: 'ecosystem', level: 'adv', def: 'Official entry #240 (adv).', ex: 'Practice word #240.', maya: '' },
+      { n: 241, w: 'education', level: 'adv', def: 'Official entry #241 (adv).', ex: 'Practice word #241.', maya: '' },
+      { n: 242, w: 'ethnicity', level: 'adv', def: 'Official entry #242 (adv).', ex: 'Practice word #242.', maya: 'Puente Maya–Inglés' },
+      { n: 243, w: 'extension', level: 'adv', def: 'Official entry #243 (adv).', ex: 'Practice word #243.', maya: '' },
+      { n: 244, w: 'fisherman', level: 'adv', def: 'Official entry #244 (adv).', ex: 'Practice word #244.', maya: '' },
+      { n: 245, w: 'forgotten', level: 'adv', def: 'Official entry #245 (adv).', ex: 'Practice word #245.', maya: '' },
+      { n: 246, w: 'fraternal', level: 'adv', def: 'Official entry #246 (adv).', ex: 'Practice word #246.', maya: '' },
+      { n: 247, w: 'gentleman', level: 'adv', def: 'Official entry #247 (adv).', ex: 'Practice word #247.', maya: '' },
+      { n: 248, w: 'geography', level: 'adv', def: 'Official entry #248 (adv).', ex: 'Practice word #248.', maya: '' },
+      { n: 249, w: 'greatness', level: 'adv', def: 'Official entry #249 (adv).', ex: 'Practice word #249.', maya: '' },
+      { n: 250, w: 'harmonica', level: 'adv', def: 'Official entry #250 (adv).', ex: 'Practice word #250.', maya: '' }
+    ];
+
+    // =========================================================
+    // MOTOR DE AUDIO SIN EMPALMES NI DOBLE DISPARO (TOKEN LOCK)
+    // =========================================================
+    let currentAudio = null;
+    let audioToken = 0;
+
+    function setVoiceChip(label) {
+      const el = document.getElementById('voice-chip');
+      if (el) el.textContent = label;
     }
 
-    function filterWords(filter, search = '') {
-      const q = search.trim().toLowerCase();
-      return WORDS.filter(w => {
-        if (filter === 'basic' && w.level !== 'basic') return false;
-        if (filter === 'intermediate' && w.level !== 'intermediate') return false;
-        if (filter === 'advanced' && w.level !== 'advanced') return false;
-        if (filter === 'special' && !hasDoubleOrCap(w.word)) return false;
-        if (filter === 'errors' && !state.errors.includes(w.id)) return false;
-        if (q && !w.word.toLowerCase().includes(q) && !String(w.id).includes(q)) return false;
-        return true;
+    function stopAudio() {
+      audioToken += 1;
+      if (currentAudio) {
+        try {
+          currentAudio.onended = null;
+          currentAudio.onerror = null;
+          currentAudio.pause();
+          currentAudio.src = '';
+        } catch (e) {}
+        currentAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.pause();
+          window.speechSynthesis.resume();
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+    }
+
+    function pickBestEnglishVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const preferred = ['adam', 'daniel', 'aaron', 'alex', 'david', 'mark', 'matthew', 'microsoft guy', 'google us english'];
+      for (const name of preferred) {
+        const v = voices.find(item => /^en[-_](US|GB)/i.test(item.lang) && item.name.toLowerCase().includes(name));
+        if (v) return v;
+      }
+      return voices.find(item => /^en[-_]US/i.test(item.lang)) || voices.find(item => /^en/i.test(item.lang)) || null;
+    }
+
+    function speakFallback(text, rate, token) {
+      if (token !== audioToken) return;
+      if (!('speechSynthesis' in window)) {
+        setVoiceChip('Audio: sin soporte');
+        return;
+      }
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = rate;
+      u.pitch = 0.96;
+      const v = pickBestEnglishVoice();
+      if (v) {
+        u.voice = v;
+        setVoiceChip(`Audio: ${v.name.split(' ')[0]}`);
+      } else {
+        setVoiceChip('Audio: Sistema');
+      }
+      u.onend = () => { if (token === audioToken) setVoiceChip('Audio: Adam'); };
+      u.onerror = () => { if (token === audioToken) setVoiceChip('Audio: Adam'); };
+      window.speechSynthesis.speak(u);
+    }
+
+    function playSingleSequence(sources, fallbackText, rate = 0.9) {
+      stopAudio();
+      const myToken = audioToken;
+
+      if (CONFIG.audioMode === 'speech') {
+        speakFallback(fallbackText, rate, myToken);
+        return;
+      }
+
+      let idx = 0;
+      let playedAny = false;
+      const tryNext = () => {
+        if (myToken !== audioToken) return;
+        if (idx >= sources.length) {
+          if (!playedAny && CONFIG.audioMode === 'auto') {
+            speakFallback(fallbackText, rate, myToken);
+          } else if (!playedAny) {
+            setVoiceChip('Audio: MP3 no hallado');
+          }
+          return;
+        }
+        const url = sources[idx++];
+        let settled = false;
+        const advanceOnce = () => {
+          if (settled || myToken !== audioToken) return;
+          settled = true;
+          tryNext();
+        };
+
+        const audio = new Audio();
+        audio.preload = 'auto';
+        currentAudio = audio;
+
+        audio.oncanplaythrough = null;
+        audio.onerror = advanceOnce;
+        audio.onended = () => {
+          if (settled || myToken !== audioToken) return;
+          settled = true;
+          currentAudio = null;
+          setVoiceChip('Audio: Adam MP3');
+        };
+        audio.src = url;
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            if (myToken !== audioToken) return;
+            playedAny = true;
+            setVoiceChip('Audio: Adam MP3');
+          }).catch(advanceOnce);
+        }
+      };
+      tryNext();
+    }
+
+    function toSlug(w) {
+      return String(w || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    }
+
+    function buildWordSources(word, num) {
+      const raw = String(word || '').trim();
+      const slug = toSlug(raw);
+      const pad = num ? String(num).padStart(3, '0') : '';
+      const names = [];
+      if (pad) names.push(pad, `${pad}-${slug}`);
+      if (slug) names.push(slug);
+      const uniqueNames = [...new Set(names.filter(Boolean))];
+      const urls = [];
+      CONFIG.audioPaths.words.forEach(p => {
+        uniqueNames.forEach(name => urls.push(`${p}${name}.mp3`));
       });
+      return [...new Set(urls)];
     }
 
-    let activeFilter = 'all';
+    function findWordNumber(word) {
+      const found = WORDS.find(item => item.w === word);
+      return found ? found.n : null;
+    }
+
+    function speakWord(word, num = null) {
+      const resolvedNum = num ?? findWordNumber(word);
+      const sources = buildWordSources(word, resolvedNum);
+      playSingleSequence(sources, word, 0.9);
+    }
+
+    function playLetterQueue(urls, fallbackText, token) {
+      if (token !== audioToken) return;
+      if (!urls.length) {
+        if (CONFIG.audioMode === 'auto') speakFallback(fallbackText, 0.84, token);
+        return;
+      }
+      let idx = 0;
+      const next = () => {
+        if (token !== audioToken) return;
+        if (idx >= urls.length) {
+          currentAudio = null;
+          setVoiceChip('Audio: Adam MP3');
+          return;
+        }
+        const url = urls[idx++];
+        let settled = false;
+        const advance = () => {
+          if (settled || token !== audioToken) return;
+          settled = true;
+          next();
+        };
+        const audio = new Audio();
+        audio.preload = 'auto';
+        currentAudio = audio;
+        audio.onerror = advance;
+        audio.onended = () => {
+          if (settled || token !== audioToken) return;
+          settled = true;
+          advance();
+        };
+        audio.src = url;
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            if (token === audioToken) setVoiceChip('Audio: Adam MP3');
+          }).catch(advance);
+        }
+      };
+      next();
+    }
+
+    function buildCapitalQueue(letterBase) {
+      const caps = CONFIG.audioPaths.capitalCandidates || ['capital-letter.mp3', 'capital.mp3'];
+      return caps.map(fn => `${letterBase}${fn}`);
+    }
+
+    function playQueueWithOptionalFallback(items, fallbackText, token) {
+      if (token !== audioToken) return;
+      if (!items.length) {
+        if (CONFIG.audioMode === 'auto') speakFallback(fallbackText, 0.84, token);
+        return;
+      }
+      let i = 0;
+      const runNext = () => {
+        if (token !== audioToken) return;
+        if (i >= items.length) {
+          currentAudio = null;
+          setVoiceChip('Audio: Adam MP3');
+          return;
+        }
+        const entry = items[i++];
+        const urls = Array.isArray(entry) ? entry : [entry];
+        let uIdx = 0;
+        const tryUrl = () => {
+          if (token !== audioToken) return;
+          if (uIdx >= urls.length) { runNext(); return; }
+          const url = urls[uIdx++];
+          let settled = false;
+          const advance = () => {
+            if (settled || token !== audioToken) return;
+            settled = true;
+            tryUrl();
+          };
+          const audio = new Audio();
+          audio.preload = 'auto';
+          currentAudio = audio;
+          audio.onerror = advance;
+          audio.onended = () => {
+            if (settled || token !== audioToken) return;
+            settled = true;
+            runNext();
+          };
+          audio.src = url;
+          const p = audio.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              if (token === audioToken) setVoiceChip('Audio: Adam MP3');
+            }).catch(advance);
+          }
+        };
+        tryUrl();
+      };
+      runNext();
+    }
+
+    function spellWord(word, num = null) {
+      stopAudio();
+      const myToken = audioToken;
+      const raw = String(word || '').trim();
+      const letterBase = (CONFIG.audioPaths.letters && CONFIG.audioPaths.letters[0]) || 'audio/letters/';
+      const items = [];
+      for (const ch of raw) {
+        if (ch === '-') { items.push(`${letterBase}hyphen.mp3`); continue; }
+        if (ch === ' ') { items.push(`${letterBase}space.mp3`); continue; }
+        if (ch === "'") { items.push(`${letterBase}apostrophe.mp3`); continue; }
+        const lower = ch.toLowerCase();
+        if (/[a-z]/.test(lower)) {
+          if (/[A-Z]/.test(ch)) {
+            items.push(buildCapitalQueue(letterBase));
+            items.push(`${letterBase}${lower}.mp3`);
+          } else {
+            items.push(`${letterBase}${lower}.mp3`);
+          }
+        }
+      }
+      const fallback = `${raw}. ${raw.split('').join(', ')}. ${raw}`;
+      playQueueWithOptionalFallback(items, fallback, myToken);
+    }
+
+    function toggleAudioMode() {
+      CONFIG.audioMode = CONFIG.audioMode === 'mp3' ? 'auto' : 'mp3';
+      const btn = document.getElementById('audio-mode-btn');
+      if (btn) btn.textContent = CONFIG.audioMode === 'mp3' ? 'Modo: Solo Adam MP3' : 'Modo: Auto (MP3 + Voz)';
+      setVoiceChip(CONFIG.audioMode === 'mp3' ? 'Audio: Solo Adam MP3' : 'Audio: Auto');
+    }
+
+    function testAdamVoice() {
+      speakWord('achievement');
+    }
+
+    // =========================================================
+    // ESTADO Y SESIÓN
+    // =========================================================
+    let session = { group: 'Invitado', code: 'INVITADO', role: 'invitado', nip: '—' };
+    let vFilter = 'all', fcIdx = 0, fcFlip = false, chCur = WORDS[0], chRound = 1, chTime = 30, chInt = null, uWord = null;
+
+    const STORE_KEY = () => `sbt2027_${CONFIG.cct}_${session.code}`;
+    function loadState() {
+      try { const r = localStorage.getItem(STORE_KEY()); if (r) return JSON.parse(r); } catch (e) {}
+      return { mastered: [], errors: [], points: 0, streak: 0, lastDay: '', attempts: 0, hits: 0 };
+    }
+    let state = loadState();
+    function saveState() { try { localStorage.setItem(STORE_KEY(), JSON.stringify(state)); } catch (e) {} }
+
+    function togglePass() {
+      const el = document.getElementById('group-key-input');
+      el.type = el.type === 'password' ? 'text' : 'password';
+    }
+    function verifyKey() {
+      const v = (document.getElementById('group-key-input').value || '').trim();
+      if (v !== CONFIG.groupKey) {
+        document.getElementById('err-1').textContent = 'Clave incorrecta. Intenta de nuevo o usa Acceso rápido.';
+        return;
+      }
+      document.getElementById('err-1').textContent = '';
+      document.getElementById('auth-step-1').classList.remove('active');
+      document.getElementById('auth-step-2').classList.add('active');
+      renderGroupPills(CONFIG.groups[0]);
+    }
+    function backToStep1() {
+      document.getElementById('auth-step-2').classList.remove('active');
+      document.getElementById('auth-step-1').classList.add('active');
+    }
+    function renderGroupPills(activeGrp) {
+      const box = document.getElementById('group-pills');
+      box.innerHTML = '';
+      CONFIG.groups.forEach(g => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'pill' + (g === activeGrp ? ' active' : '');
+        b.textContent = g; b.onclick = () => renderGroupPills(g);
+        box.appendChild(b);
+      });
+      const sel = document.getElementById('student-select');
+      sel.innerHTML = ROSTER.filter(r => r.group === activeGrp || r.role === 'docente')
+        .map(r => `<option value="${r.code}">${r.code} (${r.role})</option>`).join('');
+    }
+    function loginUser() {
+      const code = document.getElementById('student-select').value;
+      const nip = (document.getElementById('nip-input').value || '').trim();
+      const found = ROSTER.find(r => r.code === code && r.nip === nip);
+      if (!found) { document.getElementById('err-2').textContent = 'NIP inválido para ese código.'; return; }
+      document.getElementById('err-2').textContent = '';
+      session = found; state = loadState(); enterApp();
+    }
+    function loginGuest() {
+      session = { group: 'Invitado', code: 'INVITADO', role: 'invitado', nip: '—' };
+      state = loadState(); enterApp();
+    }
+    function logout() {
+      stopAudio();
+      document.getElementById('app-shell').classList.remove('active');
+      document.getElementById('auth-gate').style.display = 'grid';
+    }
+    function enterApp() {
+      document.getElementById('auth-gate').style.display = 'none';
+      document.getElementById('app-shell').classList.add('active');
+      document.getElementById('user-chip').textContent = `${session.group} · ${session.code}`;
+      document.getElementById('teacher-btn').style.display = session.role === 'docente' ? 'inline-flex' : 'none';
+      renderAll();
+    }
+
+    function switchTab(t) {
+      stopAudio();
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.t === t));
+      document.querySelectorAll('.pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + t));
+    }
+
+    function registerPractice() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (state.lastDay !== today) { state.streak += 1; state.lastDay = today; state.points += 15; saveState(); }
+      renderKpis();
+    }
+    function markMastered(n) {
+      if (!state.mastered.includes(n)) { state.mastered.push(n); state.points += 10; }
+      state.errors = state.errors.filter(x => x !== n);
+      saveState(); renderAll();
+    }
+    function markError(n) {
+      if (!state.errors.includes(n)) state.errors.push(n);
+      saveState(); renderAll();
+    }
     function setFilter(f) {
-      activeFilter = f;
-      document.querySelectorAll('#vocabFilters .filter-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.filter === f);
-      });
+      vFilter = f;
+      document.querySelectorAll('#v-filters .pill').forEach(p => p.classList.toggle('active', p.dataset.f === f));
       renderVocab();
     }
 
     function renderVocab() {
-      const search = document.getElementById('searchInput').value;
-      const list = filterWords(activeFilter, search);
-      document.getElementById('vocabCount').textContent = `Mostrando ${list.length} palabra${list.length === 1 ? '' : 's'}`;
-      const container = document.getElementById('wordList');
-      container.innerHTML = list.map(w => {
-        const isM = state.mastered.includes(w.id);
-        const isE = state.errors.includes(w.id);
-        return `
-          <div class="word-card">
-            <div class="word-head">
-              <div class="word-title">#${w.id} · ${w.word} ${isM ? '✓' : ''} ${isE ? '!' : ''}</div>
-              <span class="level-tag">${w.level}</span>
-            </div>
-            <div class="meta-line"><strong>Definición:</strong> ${w.def}</div>
-            <div class="meta-line"><strong>Oración:</strong> "${w.sent}"</div>
-            <div class="btn-row">
-              <button class="action" onclick="speakById(${w.id})">Pronunciar</button>
-              <button class="action" onclick="spellById(${w.id})">Deletrear</button>
-              <button class="action ${isM ? 'success' : ''}" onclick="markMastered(${w.id})">Dominada</button>
-              <button class="action ${isE ? 'danger' : ''}" onclick="markError(${w.id})">A reforzar</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function markMastered(id, advance = false) {
-      if (!state.mastered.includes(id)) {
-        state.mastered.push(id);
-        state.points += 10;
-      }
-      state.errors = state.errors.filter(e => e !== id);
-      saveState();
-      renderVocab();
-      if (advance) nextCard();
-    }
-
-    function markError(id, advance = false) {
-      if (!state.errors.includes(id)) {
-        state.errors.push(id);
-      }
-      saveState();
-      renderVocab();
-      if (advance) nextCard();
-    }
-
-    function switchTab(tab) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tab}`));
-      if (tab === 'flash') renderFlashcard();
-    }
-
-    // FLASHCARDS
-    let fcList = [...WORDS];
-    let fcIndex = 0;
-    function resetFlashcards() {
-      const f = document.getElementById('fcFilter').value;
-      fcList = filterWords(f);
-      fcIndex = 0;
-      renderFlashcard();
-    }
-    function getCurrentFc() {
-      return fcList[fcIndex] || WORDS[0];
-    }
-    function renderFlashcard() {
-      if (!fcList.length) {
-        document.getElementById('fcMeta').textContent = 'Sin palabras';
-        document.getElementById('fcWord').textContent = '—';
-        document.getElementById('fcDef').textContent = 'No hay palabras en este filtro.';
-        document.getElementById('fcSent').textContent = '';
-        document.getElementById('fcProgress').textContent = '0 / 0';
-        return;
-      }
-      const w = getCurrentFc();
-      document.getElementById('fcMeta').textContent = `#${w.id} · ${w.level.toUpperCase()}`;
-      document.getElementById('fcWord').textContent = w.word;
-      document.getElementById('fcDef').textContent = w.def;
-      document.getElementById('fcSent').textContent = `"${w.sent}"`;
-      document.getElementById('fcProgress').textContent = `Tarjeta ${fcIndex + 1} / ${fcList.length}`;
-    }
-    function nextCard() {
-      if (!fcList.length) return;
-      fcIndex = (fcIndex + 1) % fcList.length;
-      renderFlashcard();
-    }
-    function prevCard() {
-      if (!fcList.length) return;
-      fcIndex = (fcIndex - 1 + fcList.length) % fcList.length;
-      renderFlashcard();
-    }
-
-    // LISTENING CHALLENGE
-    let listenCurrent = WORDS[Math.floor(Math.random() * WORDS.length)];
-    function listenNext() {
-      listenCurrent = WORDS[Math.floor(Math.random() * WORDS.length)];
-      document.getElementById('listenInput').value = '';
-      document.getElementById('listenHint').textContent = '';
-      document.getElementById('listenFeedback').textContent = '';
-      document.getElementById('listenFeedback').className = 'feedback';
-      speakWordObj(listenCurrent);
-    }
-    function listenPlay() { speakWordObj(listenCurrent); }
-    function listenDef() {
-      document.getElementById('listenHint').textContent = `Definición: ${listenCurrent.def}`;
-      speakText(listenCurrent.def);
-    }
-    function listenSent() {
-      document.getElementById('listenHint').textContent = `Oración: "${listenCurrent.sent.replace(new RegExp(listenCurrent.word, 'gi'), '_____')}"`;
-      speakText(listenCurrent.sent);
-    }
-    function listenCheck() {
-      const val = document.getElementById('listenInput').value.trim();
-      const fb = document.getElementById('listenFeedback');
-      if (!val) return;
-      state.attempts += 1;
-      if (val === listenCurrent.word) {
-        state.correct += 1;
-        state.points += 15;
-        if (!state.mastered.includes(listenCurrent.id)) state.mastered.push(listenCurrent.id);
-        fb.textContent = `¡Correcto! "${listenCurrent.word}" (+15 pts)`;
-        fb.className = 'feedback ok';
-      } else {
-        if (!state.errors.includes(listenCurrent.id)) state.errors.push(listenCurrent.id);
-        fb.textContent = `Incorrecto. Escribiste "${val}" — la respuesta correcta es "${listenCurrent.word}".`;
-        fb.className = 'feedback err';
-      }
-      saveState();
-    }
-
-    // URNA
-    let currentUrna = null;
-    function drawUrna() {
-      currentUrna = WORDS[Math.floor(Math.random() * WORDS.length)];
-      document.getElementById('urnaMeta').textContent = `#${currentUrna.id} · ${currentUrna.level.toUpperCase()}`;
-      document.getElementById('urnaWord').textContent = currentUrna.word;
-      document.getElementById('urnaDef').textContent = currentUrna.def;
-      document.getElementById('urnaSent').textContent = `"${currentUrna.sent}"`;
-      speakWordObj(currentUrna);
-    }
-
-    // AUDIO ENGINE (Adam MP3s in audio/letters/ with token lock + TTS fallback)
-    let playToken = 0;
-    let activeAudio = null;
-
-    function stopAudio() {
-      playToken++;
-      if (activeAudio) {
-        activeAudio.pause();
-        activeAudio = null;
-      }
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    }
-
-    function playMp3(src, token) {
-      return new Promise((resolve) => {
-        if (token !== playToken) return resolve(false);
-        const a = new Audio(src);
-        activeAudio = a;
-        a.onended = () => resolve(true);
-        a.onerror = () => resolve(false);
-        a.play().catch(() => resolve(false));
+      const q = (document.getElementById('v-search').value || '').trim().toLowerCase();
+      const s = document.getElementById('v-sort').value;
+      let list = WORDS.filter(item => {
+        if (vFilter === 'basic' && item.level !== 'basic') return false;
+        if (vFilter === 'mid' && item.level !== 'mid') return false;
+        if (vFilter === 'adv' && item.level !== 'adv') return false;
+        if (vFilter === 'special' && !/[A-Z\- ]/.test(item.w)) return false;
+        if (vFilter === 'maya' && !item.maya) return false;
+        if (vFilter === 'errors' && !state.errors.includes(item.n)) return false;
+        if (q) return item.w.toLowerCase().includes(q) || String(item.n) === q;
+        return true;
       });
+      if (s === 'alpha') list = [...list].sort((a, b) => a.w.localeCompare(b.w));
+      if (s === 'len') list = [...list].sort((a, b) => a.w.length - b.w.length);
+
+      document.getElementById('v-count').textContent = `Mostrando ${list.length} palabras`;
+      document.getElementById('v-list').innerHTML = list.slice(0, 60).map(item => `
+        <div class="word-card">
+          <div class="word-head">
+            <span class="word-text">#${item.n} · ${item.w}</span>
+            <span class="meta">${item.level.toUpperCase()}${state.mastered.includes(item.n) ? ' · DOMINADA' : ''}${state.errors.includes(item.n) ? ' · A REFORZAR' : ''}</span>
+          </div>
+          <div style="font-size:0.86rem;"><strong>Definición:</strong> ${item.def}</div>
+          <div style="font-size:0.84rem; color:var(--muted);"><strong>Oración:</strong> “${item.ex}”</div>
+          <div class="row">
+            <button type="button" class="btn" onclick="speakWord('${item.w.replace(/'/g,"\\'")}', ${item.n})">Pronunciar</button>
+            <button type="button" class="btn" onclick="spellWord('${item.w.replace(/'/g,"\\'")}', ${item.n})">Deletrear</button>
+            <button type="button" class="btn" onclick="markMastered(${item.n})">Dominada</button>
+            <button type="button" class="btn" onclick="markError(${item.n})">A reforzar</button>
+          </div>
+        </div>
+      `).join('');
     }
 
-    function speakText(text) {
-      stopAudio();
-      if (!('speechSynthesis' in window)) return;
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-US';
-      u.rate = 0.92;
-      window.speechSynthesis.speak(u);
+    function fcList() {
+      const f = document.getElementById('fc-filter').value;
+      if (f === 'errors') return WORDS.filter(x => state.errors.includes(x.n));
+      if (f === 'special') return WORDS.filter(x => /[A-Z\- ]/.test(x.w));
+      if (f === 'all') return WORDS;
+      return WORDS.filter(x => x.level === f);
+    }
+    function resetFc() { fcIdx = 0; fcFlip = false; renderFc(); }
+    function renderFc() {
+      const l = fcList();
+      if (!l.length) { document.getElementById('fc-word').textContent = 'Sin tarjetas'; document.getElementById('fc-hint').textContent = 'Cambia el filtro.'; return; }
+      const item = l[fcIdx % l.length];
+      document.getElementById('fc-counter').textContent = `Tarjeta ${(fcIdx % l.length) + 1} / ${l.length}`;
+      document.getElementById('fc-word').textContent = item.w;
+      document.getElementById('fc-hint').textContent = fcFlip ? `${item.def} · “${item.ex}”` : 'Toca para ver definición y oración';
+    }
+    function flipFc() { fcFlip = !fcFlip; renderFc(); }
+    function nextFc() { stopAudio(); fcIdx += 1; fcFlip = false; renderFc(); }
+    function prevFc() { stopAudio(); fcIdx = Math.max(0, fcIdx - 1); fcFlip = false; renderFc(); }
+    function fcSpeak() { const l = fcList(); if (l.length) speakWord(l[fcIdx % l.length].w); }
+    function fcSpell() { const l = fcList(); if (l.length) spellWord(l[fcIdx % l.length].w); }
+    function fcMaster() { const l = fcList(); if (l.length) { markMastered(l[fcIdx % l.length].n); nextFc(); } }
+    function fcError() { const l = fcList(); if (l.length) { markError(l[fcIdx % l.length].n); nextFc(); } }
+
+    function nextChallenge() {
+      chCur = WORDS[Math.floor(Math.random() * WORDS.length)];
+      chRound += 1;
+      document.getElementById('ch-round').textContent = `Ronda #${chRound}`;
+      document.getElementById('ch-life').textContent = '';
+      document.getElementById('ch-fb').textContent = '';
+      document.getElementById('ch-input').value = '';
+      speakWord(chCur.w);
+      clearInterval(chInt); chTime = 30;
+      document.getElementById('ch-timer').textContent = '30s';
+      chInt = setInterval(() => {
+        chTime -= 1; document.getElementById('ch-timer').textContent = chTime + 's';
+        if (chTime <= 0) clearInterval(chInt);
+      }, 1000);
+    }
+    function repeatChallenge() { speakWord(chCur.w); }
+    function lifeline(t) {
+      const el = document.getElementById('ch-life');
+      if (t === 'repeat') { el.textContent = 'Repitiendo audio...'; speakWord(chCur.w); }
+      if (t === 'def') el.textContent = 'Definición: ' + chCur.def;
+      if (t === 'sent') el.textContent = 'Oración: ' + chCur.ex;
+    }
+    function checkChallenge() {
+      clearInterval(chInt);
+      const ans = (document.getElementById('ch-input').value || '').trim();
+      const ok = ans === chCur.w && document.getElementById('chk-sss').checked && document.getElementById('chk-nd').checked;
+      state.attempts += 1;
+      const fb = document.getElementById('ch-fb');
+      if (ok) { state.hits += 1; state.points += 20; markMastered(chCur.n); fb.style.color = 'var(--ok)'; fb.textContent = `✓ Correcto (${chCur.w}). +20 pts`; }
+      else { markError(chCur.n); fb.style.color = 'var(--err)'; fb.textContent = `✕ Revisa ortografía o reglas. Respuesta: ${chCur.w}`; }
+      saveState(); renderKpis();
     }
 
-    function speakById(id) {
-      const w = WORDS.find(x => x.id === id);
-      if (w) speakWordObj(w);
+    function drawOrder(mode) {
+      const list = ROSTER.filter(r => r.role === 'alumno' && (mode === 'all' || r.group === mode));
+      const sh = [...list].sort(() => Math.random() - 0.5);
+      document.getElementById('order-list').innerHTML = sh.map((r, i) => `<span class="order-item">#${i + 1} ${r.group} · ${r.code}</span>`).join('');
     }
-
-    async function speakWordObj(w) {
-      stopAudio();
-      const token = playToken;
-      const padded = String(w.id).padStart(3, '0');
-      const ok = await playMp3(`audio/words/${padded}.mp3`, token) ||
-                 await playMp3(`audio/letters/${padded}.mp3`, token);
-      if (!ok && token === playToken) speakText(w.word);
+    function drawWord() {
+      uWord = WORDS[Math.floor(Math.random() * WORDS.length)];
+      document.getElementById('u-num').textContent = '#' + uWord.n;
+      document.getElementById('u-word').textContent = uWord.w;
+      document.getElementById('u-meta').textContent = uWord.def;
+      speakWord(uWord.w);
     }
+    function speakUrna() { if (uWord) speakWord(uWord.w); }
 
-    function spellById(id) {
-      const w = WORDS.find(x => x.id === id);
-      if (w) spellWordObj(w);
+    function renderKpis() {
+      document.getElementById('k-mastered').textContent = `${state.mastered.length} / ${WORDS.length}`;
+      document.getElementById('k-phase').textContent = `Palabras dominadas · ${CONFIG.phase}`;
+      document.getElementById('k-points').textContent = `${state.points} pts`;
+      document.getElementById('k-streak').textContent = `Puntaje · Racha: ${state.streak}`;
+      document.getElementById('k-errors').textContent = String(state.errors.length);
+      const acc = state.attempts ? Math.round((state.hits / state.attempts) * 100) : 0;
+      document.getElementById('k-acc').textContent = `${acc}%`;
+      document.getElementById('k-att').textContent = `Precisión · ${state.attempts} intentos`;
+      document.getElementById('streak-chip').textContent = `🔥 ${state.streak} Días`;
     }
+    function renderTables() {
+      const rows = ROSTER.filter(r => r.role === 'alumno').map(r => {
+        let st = { mastered: [], points: 0, streak: 0, attempts: 0, hits: 0 };
+        try { const raw = localStorage.getItem(`sbt2027_${CONFIG.cct}_${r.code}`); if (raw) st = JSON.parse(raw); } catch (e) {}
+        const acc = st.attempts ? Math.round((st.hits / st.attempts) * 100) : 0;
+        return `<tr><td>${r.group}</td><td>${r.code}</td><td>${r.nip}</td><td>${st.mastered.length}</td><td>${st.points}</td><td>${st.streak}</td><td>${acc}%</td></tr>`;
+      }).join('');
+      document.getElementById('teacher-tbody').innerHTML = rows;
+      document.getElementById('nip-tbody').innerHTML = ROSTER.map(r => `<tr><td>${r.group}</td><td>${r.code}</td><td>${r.role}</td><td>${r.nip}</td></tr>`).join('');
+    }
+    function exportCsv() {
+      const lines = [['Grupo','Codigo','NIP','Dominadas','Puntaje','Racha','Precision']];
+      ROSTER.filter(r => r.role === 'alumno').forEach(r => {
+        let st = { mastered: [], points: 0, streak: 0, attempts: 0, hits: 0 };
+        try { const raw = localStorage.getItem(`sbt2027_${CONFIG.cct}_${r.code}`); if (raw) st = JSON.parse(raw); } catch (e) {}
+        const acc = st.attempts ? Math.round((st.hits / st.attempts) * 100) : 0;
+        lines.push([r.group, r.code, r.nip, st.mastered.length, st.points, st.streak, `${acc}%`]);
+      });
+      const blob = new Blob([lines.map(l => l.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `reporte-1A-1B-${CONFIG.cct}.csv`; a.click();
+    }
+    function resetProgress() {
+      state = { mastered: [], errors: [], points: 0, streak: 0, lastDay: '', attempts: 0, hits: 0 };
+      saveState(); renderAll();
+    }
+    function openModal(id) { renderTables(); document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', next);
+      const lbl = next === 'dark' ? 'Modo Claro' : 'Modo Oscuro';
+      ['auth-theme-btn', 'app-theme-btn'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = lbl; });
+      try { localStorage.setItem('sbt-demo-theme', next); } catch (e) {}
+    }
+    function renderAll() { renderKpis(); renderVocab(); renderFc(); renderTables(); }
 
-    async function spellWordObj(w) {
-      stopAudio();
-      const token = playToken;
-      const queue = [];
-      for (const ch of w.word) {
-        if (ch === ' ') queue.push({ src: 'audio/letters/space.mp3', txt: 'space' });
-        else if (ch === '-') queue.push({ src: 'audio/letters/hyphen.mp3', txt: 'hyphen' });
-        else if (ch === "'") queue.push({ src: 'audio/letters/apostrophe.mp3', txt: 'apostrophe' });
-        else {
-          if (ch >= 'A' && ch <= 'Z') {
-            queue.push({ src: 'audio/letters/capital-letter.mp3', txt: 'capital letter' });
-          }
-          const lower = ch.toLowerCase();
-          queue.push({ src: `audio/letters/${lower}.mp3`, txt: lower === 'y' ? 'why' : lower });
-        }
+    document.addEventListener('DOMContentLoaded', () => {
+      const keyInput = document.getElementById('group-key-input');
+      const nipInput = document.getElementById('nip-input');
+      if (keyInput) {
+        keyInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); verifyKey(); }
+        });
       }
-      for (const item of queue) {
-        if (token !== playToken) break;
-        const ok = await playMp3(item.src, token);
-        if (!ok && token === playToken && 'speechSynthesis' in window) {
-          await new Promise(res => {
-            const u = new SpeechSynthesisUtterance(item.txt);
-            u.lang = 'en-US';
-            u.rate = 0.9;
-            u.onend = res;
-            u.onerror = res;
-            window.speechSynthesis.speak(u);
-          });
-        }
+      if (nipInput) {
+        nipInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); loginUser(); }
+        });
       }
-    }
+    });
 
-    function openRules() { document.getElementById('rulesModal').classList.add('open'); }
-    function closeRules() { document.getElementById('rulesModal').classList.remove('open'); }
-
-    updateStats();
-    renderVocab();
+    (function init() {
+      try {
+        const saved = localStorage.getItem('sbt-demo-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+          const lbl = saved === 'dark' ? 'Modo Claro' : 'Modo Oscuro';
+          ['auth-theme-btn', 'app-theme-btn'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = lbl; });
+        }
+      } catch (e) {}
+      if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = () => pickBestEnglishVoice();
+    })();
   </script>
 </body>
 </html>
