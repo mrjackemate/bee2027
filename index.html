@@ -1298,6 +1298,21 @@
     }
     function renderAll() { renderKpis(); renderVocab(); renderFc(); renderTables(); }
 
+    document.addEventListener('DOMContentLoaded', () => {
+      const keyInput = document.getElementById('group-key-input');
+      const nipInput = document.getElementById('nip-input');
+      if (keyInput) {
+        keyInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); verifyKey(); }
+        });
+      }
+      if (nipInput) {
+        nipInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); loginUser(); }
+        });
+      }
+    });
+
     (function init() {
       try {
         const saved = localStorage.getItem('sbt-demo-theme');
